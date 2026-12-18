@@ -19,6 +19,7 @@ import GaScripts from './(seo)/ga-scripts';
 import { APP_VERSION } from '../config/version';
 import { LANGUAGE_CODE_PATTERN } from '../config/languages';
 import { serializeJsonLd } from '../config/jsonld';
+import GoogleAnalytics from '@/components/google-analytics';
 
 export { metadata, viewport };
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <GaScripts />
       </head>
       <body id="app-body">
+        <GoogleAnalytics />
         {/* 首屏本地化脚本：在 DOM 解析阶段即按 localStorage 设置 <html> 的 lang / dir / .dark，
             避免 16 语言站刷新后的语言声明错误、RTL 布局跳动与深色模式闪白（T-UI-01/02）。
             script-src 已在 next.config.js 的 CSP 中允许 'unsafe-inline'。 */}
