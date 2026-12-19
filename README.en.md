@@ -2,9 +2,9 @@
 
 ![DNS Shield](public/logo.svg)
 
-<!-- Last reviewed: 2026-11-27 (aligned with package.json v3.22.6) -->
+<!-- Last reviewed: 2026-12-19 (aligned with package.json v3.22.7) -->
 
-[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.22.6-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.22.7-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Router-level DNS-based ad blocking filter list with a web management tool. It both **generates** rule lists from a unified domain source and **converts** existing lists between different formats.
 
@@ -110,7 +110,7 @@ npm run lint        # lint
 npm run test        # unit tests (Vitest)
 ```
 
-## Project Status (v3.22.6 · 2026-11-27)
+## Project Status (v3.22.7 · 2026-12-19)
 
 - **Latest changes** — Vercel configuration hardening at v3.22.6: deploy token is no longer passed on the command line, GA4 configuration is split between Vercel project env and EdgeOne GitHub Secret, `.vercel/` is gitignored, and stale comments/whitelist entries were removed. Previously: task ledger review at v3.22.5 with 0 open tasks and a complete archive; CI → Deploy → Release green with automatic `v3.22.4` tag / Release (14 assets); axe-core + Playwright a11y gate in CI; three-tier router compatibility mapping; Node constraint `>=24.15.0 <25`; all 13 optimization items archived. Full history: [CHANGELOG.md](CHANGELOG.md).
 - **Known boundaries** — production CSP keeps `'unsafe-inline'` for the first-paint script (Trusted Types assessment: not enabling, see [CSP assessment](docs/05-security-assessment-csp.md)); some ad domains hardcode HTTPS and some devices cap hosts-file size; production Service Worker is registered but offline regression is not automated yet; `/api/` in `robots.txt` is declarative only — there is **no business REST API**.
@@ -135,4 +135,4 @@ MIT License
 
 ## Version
 
-Current version: v3.22.6. See [CHANGELOG.md](CHANGELOG.md) for the full history.
+Current version: v3.22.7. See [CHANGELOG.md](CHANGELOG.md) for the full history.

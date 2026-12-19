@@ -5,7 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-11-27（与 package.json v3.22.6 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-19（与 package.json v3.22.7 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.22.7] - 2026-12-19
+
+### Fixed
+- npm 11 安装脚本治理：`package.json` 新增 `allowScripts.esbuild@0.28.2`，放行 esbuild 的 `postinstall` 以就位原生二进制，消除 `npm ci` 的 install-scripts 告警并避免 vitest 运行期缺二进制；`package-lock.json` 同步版本号
+
+### Changed
+- 版本同步：`package.json`（权威源）/ `package-lock.json` / `src/config/version.ts` / README / README.en / `docs/README.md` / CHANGELOG 统一至 v3.22.7
 
 ## [Unreleased]
 

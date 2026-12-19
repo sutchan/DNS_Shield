@@ -1,7 +1,10 @@
 {
   "name": "dns-shield",
-  "version": "3.22.6",
+  "version": "3.22.7",
   "private": true,
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
     "build": "next build",
