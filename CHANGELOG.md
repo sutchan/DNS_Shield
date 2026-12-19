@@ -5,7 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-19（与 package.json v3.22.7 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-19（与 package.json v3.22.8 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.22.8] - 2026-12-19
+
+### Added
+- 根目录新增 `PROMPT.md`：把通用「项目接力执行指令」适配为本项目的唯一执行者手册——任务唯一来源改为 `docs/tasks.md`（归档 `docs/tasks-done.md`）、明确本项目无 `docs/STATE.md` 且不得新建第二份状态文档、补全 SPEC §5.3 任务型表述回流与数据实算纪律、CI 等价验收命令清单及本机 Node/npm/Playwright 环境坑；`check-root-clean.mjs` 白名单同步收录该根级文档，避免门禁假红
+
+### Changed
+- 版本同步：`package.json`（权威源）/ `package-lock.json` / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 11 个规则产物头统一至 v3.22.8
 
 ## [3.22.7] - 2026-12-19
 

@@ -22,7 +22,7 @@ const ALLOWED = new Set([
   'LICENSE', 'next-env.d.ts', 'next.config.js', 'package.json',
   // 包管理器锁文件属于工程配置，不是临时产物；CI 以 package-lock.json 做 npm ci
   'package-lock.json',
-  'playwright.config.ts', 'postcss.config.js', 'README.en.md', 'README.md',
+  'playwright.config.ts', 'postcss.config.js', 'PROMPT.md', 'README.en.md', 'README.md',
   'tailwind.config.js', 'tsconfig.json', 'vitest.bench.config.ts', 'vitest.config.ts',
   // 目录
   '.github', 'docs', 'e2e', 'openwrt-package', 'prototype', 'public', 'scripts', 'src',
