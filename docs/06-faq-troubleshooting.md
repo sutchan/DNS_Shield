@@ -119,7 +119,7 @@ flowchart TD
 | 部分设备对 hosts 文件大小有限制 | 产品限制，建议改用 dnsmasq / AdGuard 格式 | [SPEC §6.2](./SPEC.md#62-规则文件导入无原生一键脚本) |
 | `AppProvider value` | 已用 `useMemo` 稳定，消费者不再全量重渲染 | [tasks-done.md](./tasks-done.md) |
 | Node / npm 约束 | `.npmrc` 已启用 `engine-strict=true`；Node ≥24.15.0 / npm ≥11 已完成实机验证 | [tasks-done T-COMPAT-01](./tasks-done.md) |
-| 域名计数 | `public/domains.txt` 当前 127188 条（从 `af976b8` 恢复后实算）；旧值 644 已失效，以 `node scripts/count-domains.mjs` 为准 | [tasks.md](./tasks.md) 实时指标 |
+| 域名计数 | `public/domains.txt` 当前 877 条（黑名单 645 + 白名单 232，从 `316bebb` 恢复后实算）；旧值 127188 / 644 已失效，以 `node scripts/count-domains.mjs` 为准 | [tasks.md](./tasks.md) 实时指标 |
 | 测试规模 | 实测 61 套件 / 381 用例全绿（2026-11-26 `npm test`） | [tasks.md](./tasks.md) 实时指标 |
 
 ## 3. 仍未解决的问题

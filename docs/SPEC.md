@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-19（与 package.json v3.22.8 对齐） · 文档集版本：v3.22.8
+> 最后审查：2026-12-19（与 package.json v3.22.9 对齐） · 文档集版本：v3.22.8
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`prototype/`、`public/brand-colors.md`、`docs/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,8 +48,8 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源（历史 fork 托管） | https://github.com/sutchan/DNS_Shield（raw 预设源，见 §9.3，勿改） |
 | 演示地址 | https://dns.ewuse.com/ |
-| 当前版本 | v3.22.8 |
-| 拦截域名 | **127188 条**（黑名单 127188 + 白名单 0），2026-11-26 `node scripts/count-domains.mjs` 实算；2026-11-25 曾记录 644 条（回退态），已从 `af976b8` 恢复，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
+| 当前版本 | v3.22.9 |
+| 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/count-domains.mjs` 实算；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 14 + React 18 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
 | 通知组件 | sonner |
@@ -359,7 +359,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.22.8 |
+| 版本号 | 3.22.9 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |

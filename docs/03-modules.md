@@ -187,7 +187,7 @@ flowchart LR
 
 ```bash
 node scripts/gen-format-files.mjs   # 从 domains.txt 派生 11 个格式文件
-node scripts/count-domains.mjs      # 实算域名数（2026-11-26 实算 127188，以脚本输出为准）
+node scripts/count-domains.mjs      # 实算域名数（2026-12-19 实算 877，以脚本输出为准；历史值 127188 已失效）
 node scripts/check-locales.mjs      # 16 语键一致性（214 递归点分键，zh-cn 顶层 144 键）
 node scripts/sync-facts.mjs --check # 版本展示位（12 处）
 node scripts/check-root-clean.mjs   # 根目录洁净度

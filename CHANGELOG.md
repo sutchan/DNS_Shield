@@ -5,7 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-19（与 package.json v3.22.8 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-19（与 package.json v3.22.9 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.22.9] - 2026-12-19
+
+### Fixed
+- 域名数据源纠错：`public/domains.txt` 从 `af976b8` 聚合态（127188 条，含 `0.0.0.0` 错拼行）回退至 `316bebb`（11-06 最终版，911 行）的干净数据；12 个格式产物同步重建，头部版本对齐 v3.22.9
+
+### Changed
+- 域名口径修正：活跃文档当前域名数由 127188 改为实算 877（黑名单 645 + 白名单 232），历史值保留标注；版本同步 `package.json`（权威源）/ `package-lock.json` / `src/config/version.ts` / README / README.en / `docs/` 当前态展示位统一至 v3.22.9
 
 ## [3.22.8] - 2026-12-19
 

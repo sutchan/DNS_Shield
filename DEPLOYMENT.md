@@ -2,7 +2,7 @@
 
 本指南将帮助你了解如何部署 DNS Shield 项目的 Web 管理工具，使其可以在生产环境中使用。
 
-> 当前版本：v3.22.8
+> 当前版本：v3.22.9
 > 最后审查：2026-12-19（与 package.json v3.22.8 对齐；权威版本源为 `package.json`）
 
 ## 目录
@@ -264,7 +264,7 @@ git push
 ### 5. 规则文件漂移（硬门禁）
 
 `public/*.txt|conf|db` 由 `scripts/gen-format-files.mjs` 从 `public/domains.txt` 生成，文件头带版本号与生成日期。
-规则产物的头部版本与域名计数由生成脚本写入（当前 **127188 条规则**，以 `node scripts/count-domains.mjs` 实算为准；`package.json` 为版本单一来源（由 `sync-facts.mjs` / `gen-format-files.mjs` 自动派生，勿在此硬编码））。改动数据源后须运行 `node scripts/gen-format-files.mjs` 重建产物。
+规则产物的头部版本与域名计数由生成脚本写入（当前 **877 条规则**（黑名单 645 + 白名单 232），以 `node scripts/count-domains.mjs` 实算为准；`package.json` 为版本单一来源（由 `sync-facts.mjs` / `gen-format-files.mjs` 自动派生，勿在此硬编码））。改动数据源后须运行 `node scripts/gen-format-files.mjs` 重建产物。
 
 CI 中的漂移检测是**硬门禁**（产物与数据源不一致即 `exit 1` 阻断流水线）；比对时自动剔除产物头部的
 「更新::」日期行（每天变化，属噪声），仅对「版本::」与实际内容漂移拦截。补齐方式：
@@ -289,7 +289,7 @@ git add public && git commit -m "chore: 同步生成规则文件"
 |----------|------|--------|
 | `NODE_ENV` | 运行环境 | production |
 | `NEXT_PUBLIC_BUILD_ID` | 页脚构建编号（`yymmddhhmm`，由 `next.config.js` 构建期生成并注入，见 SPEC §8.1） | 构建时生成 |
-| `version` | 构建期注入的展示版本（`next.config.js` 从 `package.json` 派生到 `env.version`；应用内版本常量以 `src/config/version.ts` 为准，均非外部可配环境变量） | 3.22.8 |
+| `version` | 构建期注入的展示版本（`next.config.js` 从 `package.json` 派生到 `env.version`；应用内版本常量以 `src/config/version.ts` 为准，均非外部可配环境变量） | 3.22.9 |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 衡量 ID（须形如 `G-XXXXXXXXXX`；留空或格式非法则不启用统计，详见 `.env.example`） | 空 |
 | `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Google Search Console 站点验证 meta 值（见 `.env.example`） | 空 |
 | `NEXT_PUBLIC_DOMAINS_URL` | 运行时统一域名数据源地址（留空用 `src/config/index.ts` 内置默认） | 空 |

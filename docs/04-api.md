@@ -143,7 +143,7 @@ curl -fsSL https://dns.ewuse.com/category-index.txt | head -n 5
 | `utils/lineCount.ts` | `countLines` | `(text: string) → number` | 非分配计数，语义等同 `split('\n').length` |
 | `utils/fileUtils.ts` | `downloadOutput` | `(content: string, filename: string) → void` | 内部经 `sanitizeFilename` 净化文件名，去路径分隔符防穿越 |
 | `utils/fileUtils.ts` | `fetchFromUrls` | `(urls: string[], timeout?: number) → Promise<FetchUrlsResult>` | 10MB/响应、50MB/批、5 URL/批；失败 URL 随 `failedUrls` 返回 |
-| `scripts/count-domains.mjs` | CLI | 无参 | 实算域名数（2026-11-26 实算 127188），禁止手写数字 |
+| `scripts/count-domains.mjs` | CLI | 无参 | 实算域名数（2026-12-19 实算 877，历史值 127188 已失效），禁止手写数字 |
 
 ## 7. 规范符合性说明
 
