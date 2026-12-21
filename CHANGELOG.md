@@ -5,7 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-19（与 package.json v3.22.9 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-21（与 package.json v3.22.10 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.22.10] - 2026-12-21
+
+### Added
+- `scripts/check-container-ids.mjs`（`npm run check:container-ids`）：容器元素语义化 id 门禁——扫描 `src/**/*.tsx` 中 `div/section/main/header/footer/nav/aside/article/dialog/form` 等容器开标签，缺 `id` 即非零退出并指明文件:行；同时为 16 个文件 38 处容器补齐语义化 kebab-case id（`Badge` / `EmptyState` / `OutputPreview` 等子容器 id 由组件入参派生，保持唯一）
+- `scripts/check-task-drift.mjs`（`npm run check:task-drift`）：任务型表述 / 第二份任务清单巡检——未勾选复选框仅允许出现在 `docs/tasks.md` 与 `docs/CHECKLIST.md`（SPEC §5.3）、源码无未登记 `TODO`/`FIXME`、活跃文档无游离任务型短语（规范原文与示例文案经脚本内白名单显式豁免）
+
+### Changed
+- `docs/SPEC.md` §4.4 语义化 DOM id 约定强化为「所有容器类元素必须带语义化 id」并挂接 `check:container-ids`；§2 脚本树、§7.2 提交前门禁、`docs/README.md` 校验门禁、`docs/CHECKLIST.md` 门禁命令同步收录两条新门禁
+- CI：`lint` job 增加容器 id 门禁，`data` job 增加任务漂移巡检；`package.json` 新增 `check:container-ids` / `check:task-drift`
+- 版本同步：`package.json`（权威源）/ `package-lock.json` / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 11 个规则产物头统一至 v3.22.10
 
 ## [3.22.9] - 2026-12-19
 

@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-11-27T17:07:06+08:00**。第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
+> **本次同步时间戳：2026-12-21T22:15:00+08:00**。第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -547,3 +547,17 @@
 - **修复**：`37b6db4` 同步 `APP_VERSION`、CI `data` job 安装依赖、`build` job 固定 `ubuntu-24.04`、`summary` job 增加「CI success + 同仓库 main push」前置、`release.yml` 改判上游 `event == 'workflow_run'`；`18d1887` 给 `#script-target-select` 补 `aria-label`，并将 a11y 导航改为 `domcontentloaded` + 主内容可见等待。
 - **验收实证**：CI run [45852491146](https://github.com/sutchan/DNS_Shield/actions/runs/45852491146) = success；Deploy run [45852865912](https://github.com/sutchan/DNS_Shield/actions/runs/45852865912) = success；Release run [45852893336](https://github.com/sutchan/DNS_Shield/actions/runs/45852893336) = success。`git ls-remote origin refs/tags/v3.22.4` 指向 `18d1887`；[Release v3.22.4](https://github.com/sutchan/DNS_Shield/releases/tag/v3.22.4) 已发布，含 14 个资产（zip + 13 个规则产物）。本地复跑 61 套件 / 381 用例全绿、lint / tsc / doc-facts / locales / openapi / root-clean / security-headers 全通过。
 - **归档时间**：2026-11-27（任务治理批次）。
+
+## 十三、2026-12-21 工程门禁补强归档（v3.22.10）
+
+本轮来源：全局规则「容器需带语义化 id」与「任务文档单一来源」的工程化落地，共两项门禁脚本 + 一处规范写入，均为当日直接闭环，未登记为待办（`docs/tasks.md` 未完成任务维持 0 项）。
+
+| 交付项 | 实现 | 破坏性验证（证明门禁真实有效） | 收益 |
+|---|---|---|---|
+| 容器语义化 id 门禁 | 新增 `scripts/check-container-ids.mjs` + `npm run check:container-ids`：扫描 `src/**/*.tsx`（跳过 `.test.tsx`）中 `div/section/main/header/footer/nav/aside/article/dialog/form` 开标签，缺 `id` 即报文件 + 行号并非零退出；跳过首字母大写的自定义组件标签（`<Header>`/`<Footer>` 不再误判） | 临时新增 `src/components/__id_probe.tsx`（含 `<div className="probe" />`）→ 退出码 1，输出「L2 `<div>` 缺少语义化 id」；删除后恢复为「39 个 tsx 文件的容器元素均带语义化 id」退出码 0 | 调试定位依赖稳定节点，id 不再随手漏写；CI 阻断 |
+| 补齐 38 处容器 id | 16 个文件补齐：`about/page.tsx`、`error.tsx`、`layout.tsx`、`loading.tsx`、`FlowViz.tsx`、`GuideModal.tsx`、`Header.tsx`、`InputPanel.tsx`、`OutputPanel.parts.tsx`、`OutputPreview.tsx`、`RuleTesterModal.tsx`、`ScriptGeneratorModal.tsx`、`SeoContent.tsx`、`UrlSection.tsx`、`ui/EmptyState.tsx`、`ui/Badge.tsx`；`Badge` 的 `BadgeProps` 新增必传 `id: string` 并透传到根 `<div>` | `tsc --noEmit` 退出码 0（若调用方漏传 `id` 直接类型报错） | 门禁上线即全仓零违规 |
+| 任务文档漂移巡检 | 新增 `scripts/check-task-drift.mjs` + `npm run check:task-drift`，三项检查：① 未勾选 `- [ ]` 仅允许出现在 `docs/tasks.md` 与 `docs/CHECKLIST.md`；② `src`/`scripts`/`e2e` 代码禁 `TODO`/`FIXME`；③ 活跃文档禁任务型表述（`待评估`/`待验证`/`未闭环`/`未实现`/`未修复`/`未实施`/`修：`），豁免 `tasks-done.md`、审计快照与 4 条既有允许条目 | 向 `docs/06-faq-troubleshooting.md` 追加 `- [ ]` → 退出码 1 并定位文件:行；新增含 `// TODO` 的 `scripts/__drift_probe.mjs` → 退出码 1；两者移除后退出码 0 | 堵住「第二份任务清单」与伪待办回流，与 SPEC §5.3 一致 |
+| 规范与 CI 接入 | `docs/SPEC.md` §4.4 增加「所有容器类元素必须带语义化 id（2026-12-21 起）」、§2 脚本树补两条脚本、§7.2 提交前必跑门禁补两条命令；`docs/README.md` 校验门禁行、`docs/CHECKLIST.md` 门禁块同步；`.github/workflows/ci.yml` 在 `lint` job 加「Verify container semantic ids」、`data` job 加「Verify task doc drift」 | `node scripts/check-task-drift.mjs` 输出「docs/tasks.md 为唯一任务来源（登记未完成任务 0 项）」 | 规则可执行、可回归 |
+| 版本校准 | `package.json` / `package-lock.json`(2 处) / `src/config/version.ts` 升至 3.22.10；`sync-facts.mjs` 同步 12 处文档展示位；`gen-format-files.mjs` 重建 11 个规则产物头（644 个唯一域名）；`CHANGELOG.md` 增 `## [3.22.10] - 2026-12-21` | `sync-facts --check` 显示「与 package.json(3.22.10) 一致」；`check-openapi` 版本 3.22.10 通过；`check-locales` 16 语 / 214 键通过 | 版本三源与产物单一来源不漂移 |
+
+验收实跑（2026-12-21）：`tsc --noEmit` 0、`next lint` 无告警、`check-container-ids` 通过、`check-task-drift` 通过、`check-locales` 16 语 214 键通过、`check-root-clean` 通过、`check-security-headers` 8 项通过、`sync-facts --check` 通过、`check-openapi` 通过、`count-domains` 877（黑 645 / 白 232）；全量 `vitest run` 61 套件 / 381 用例（单套件并行负载下 `i18n.test.ts` 的异步加载用例曾 5s 超时，单独重跑 328ms 通过，判定为环境抖动）。
