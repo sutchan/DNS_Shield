@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-19（与 package.json v3.22.9 对齐） · 文档集版本：v3.22.8
+> 最后审查：2026-12-21（与 package.json v3.22.10 对齐） · 文档集版本：v3.22.10
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`prototype/`、`public/brand-colors.md`、`docs/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源（历史 fork 托管） | https://github.com/sutchan/DNS_Shield（raw 预设源，见 §9.3，勿改） |
 | 演示地址 | https://dns.ewuse.com/ |
-| 当前版本 | v3.22.9 |
+| 当前版本 | v3.22.10 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/count-domains.mjs` 实算；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 14 + React 18 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -91,6 +91,8 @@ dns-shield/
 │   └── AUDIT-REPORT-v3.19.0.md     # 三路代码审查汇总（v3.19.0 冻结快照）
 ├── scripts/                        # 构建/校验脚本
 │   ├── check-locales.mjs           # 国际化键覆盖校验（npm run check:locales）
+│   ├── check-container-ids.mjs     # 容器元素语义化 id 门禁（npm run check:container-ids）
+│   ├── check-task-drift.mjs        # 任务型表述 / 第二份任务清单巡检（npm run check:task-drift）
 │   ├── check-doc-facts.mjs         # 文档数字权威化门禁（npm run check:doc-facts）
 │   ├── check-openapi.mjs           # OpenAPI 结构 / 版本 / path / $ref 校验
 │   ├── check-root-clean.mjs        # 根目录洁净度门禁（CI rootclean job；唯一合法位置根 .tmp/）
@@ -359,7 +361,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.22.9 |
+| 版本号 | 3.22.10 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -371,7 +373,7 @@ dns-shield/
 
 | 约定 | 说明 |
 |------|------|
-| 语义化 DOM id | 所有可定位元素使用 kebab-case 语义 id（如 `source-editor` / `share-btn` / `guide-modal`），与 `prototype/` 的 id 保持一一对应；`htmlFor` / `aria-*` / JS 选择器必须同步，禁止 camelCase 与无语义命名（如 `div1`）；不得出现重复 id |
+| 语义化 DOM id | 所有可定位元素使用 kebab-case 语义 id（如 `source-editor` / `share-btn` / `guide-modal`），与 `prototype/` 的 id 保持一一对应；`htmlFor` / `aria-*` / JS 选择器必须同步，禁止 camelCase 与无语义命名（如 `div1`）；不得出现重复 id。**所有容器类元素**（div / section / main / header / footer / nav / aside / article / dialog / form）必须带语义化 id，由 `npm run check:container-ids` 门禁校验（2026-12-21 起） |
 | 弹窗 Escape | 所有弹窗统一经 `useModalEscape` 注册到弹窗栈，一次 Escape 只关闭栈顶弹窗，避免叠放弹窗被同一个按键全部关闭 |
 | 滚动锁 | 弹窗打开期间锁定 `body` 滚动，统一使用 `utils/scrollLock` 的引用计数实现，禁止直接写 `document.body.style.overflow`，避免内层弹窗关闭时解除外层锁定 |
 | 异步竞态 | Worker 解析/排序/去重等异步结果落地前必须校验请求序号与输入快照，过期结果直接丢弃；Worker 卸载时须结算全部挂起任务，不得让调用方 `await` 永挂 |
@@ -502,6 +504,8 @@ dns-shield/
 node scripts/check-root-clean.mjs      # 根目录临时文件洁净度
 node scripts/sync-facts.mjs --check    # 12 处文档版本展示位
 npm run check:locales                     # 16 语 / 214 键一致
+npm run check:container-ids            # 容器元素语义化 id
+npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检
 node scripts/count-domains.mjs         # 域名计数（改动 domains.txt 时）
 npm run lint && npx tsc --noEmit && npm run test
 ```

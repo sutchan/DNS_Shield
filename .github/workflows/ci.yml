@@ -82,6 +82,10 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      # 容器元素必须带语义化 id（SPEC §4.4，2026-12-21 起）
+      - name: Verify container semantic ids
+        run: node scripts/check-container-ids.mjs
+
   # ----------------------------------------------------------- typecheck
   typecheck:
     name: TypeScript
@@ -200,6 +204,10 @@ jobs:
       # 因此必须在 CI 阶段拦住漏翻。
       - name: Check locale key parity
         run: node scripts/check-locales.mjs
+
+      # 任务型表述 / 第二份任务清单巡检（SPEC §5.3，2026-12-21 起）
+      - name: Verify task doc drift
+        run: node scripts/check-task-drift.mjs
 
       # 单一数据源 public/domains.txt 的黑名单 / 白名单计数
       - name: Count domains

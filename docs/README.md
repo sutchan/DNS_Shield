@@ -1,6 +1,6 @@
 # DNS Shield 文档中心
 
-> 最后审查：2026-12-19（与 package.json v3.22.8 对齐） · 文档集版本：v3.22.8
+> 最后审查：2026-12-21（与 package.json v3.22.10 对齐） · 文档集版本：v3.22.10
 > 权威级别：索引 · 事实源：`package.json` 为版本权威源，`next.config.js` 的 `env.version` 在构建期由其派生，`src/config/version.ts` 的 `APP_VERSION` 为运行时展示常量（由 `src/config/version.test.ts` 守护）。
 > 本文档集随产品版本演进；每次变更按 [§4 版本控制](#4-版本控制) 更新头部信息。
 
@@ -70,7 +70,7 @@
 | 产品版本 | SemVer，唯一权威源 `package.json`；`src/config/version.ts` 与 `next.config.js` 的 `env.version` 由其派生，`sync-facts.mjs` 仅同步 12 处文档展示位（不覆盖这两个源码文件） |
 | 文档版本 | 每篇文档头部统一为两行：`最后审查：YYYY-MM-DD（与 package.json vX.Y.Z 对齐） · 文档集版本：vX.Y.Z` + `权威级别 / 事实源`；产品 bump 时只更新头部与展示位，历史小节与冻结快照不回填 |
 | 变更记录 | 用户可见变更写入 `CHANGELOG.md`；规范约束变更写入 `SPEC.md`；未完成任务写入 `tasks.md`，闭环证据写入 `tasks-done.md` |
-| 校验门禁 | `npm run check:doc-facts`（套件/用例、键数、域名数、展示位、超行数、格式数）、`node scripts/sync-facts.mjs --check`（版本展示位）、`npm run check:locales`（16 语 / 214 递归键）、`node scripts/check-openapi.mjs`（7 路径）、`npm run check:api-contract`（契约冒烟）、`npm run check:a11y`（axe 无障碍）、`npm run check:root-clean`（根目录洁净） |
+| 校验门禁 | `npm run check:doc-facts`（套件/用例、键数、域名数、展示位、超行数、格式数）、`node scripts/sync-facts.mjs --check`（版本展示位）、`npm run check:locales`（16 语 / 214 递归键）、`node scripts/check-openapi.mjs`（7 路径）、`npm run check:api-contract`（契约冒烟）、`npm run check:a11y`（axe 无障碍）、`npm run check:root-clean`（根目录洁净）、`npm run check:container-ids`（容器语义化 id）、`npm run check:task-drift`（任务型表述 / 第二份任务清单巡检） |
 | 冻结快照 | `prototype/` 为设计留档，除语义化 id 外不回填功能；`docs/AUDIT-REPORT-v3.19.0.md`、`docs/STRUCTURE-REVIEW.md` 等按当时状态保留，头部标注「冻结快照声明」并指向当前权威 |
 
 ## 5. 文档维护规则
