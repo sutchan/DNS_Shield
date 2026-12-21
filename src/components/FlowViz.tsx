@@ -32,8 +32,8 @@ const FlowViz: React.FC<FlowVizProps> = React.memo(function FlowViz({ onStart, o
 
   return (
     <section className="hero" id="hero">
-      <div className="hero-inner">
-        <div className="hero-copy">
+      <div className="hero-inner" id="hero-inner">
+        <div className="hero-copy" id="hero-copy">
           <span className="hero-kicker" id="hero-kicker">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path d="M12 2 4 5v7c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5l-8-3z" /></svg>
             <span id="hero-kicker-txt">{t.heroKicker}</span>
@@ -66,14 +66,14 @@ const FlowViz: React.FC<FlowVizProps> = React.memo(function FlowViz({ onStart, o
 
         <div className="quickstart" id="quickstart-panel" aria-label={t.usageTitle}>
           <h2 className="usage-guide-title" id="howto">{t.usageTitle}</h2>
-          <div className="usage-steps">
+          <div className="usage-steps" id="usage-steps">
             <a
               className="usage-step"
               href="#source-editor"
               onClick={(e) => { e.preventDefault(); focusTarget('source-editor'); }}
             >
               <span className="step-number" aria-hidden="true">1</span>
-              <div className="step-content">
+              <div className="step-content" id="step-content-1">
                 <span className="step-title">{t.step1t}</span>
                 <span className="step-desc">{t.step1d}</span>
               </div>
@@ -84,7 +84,7 @@ const FlowViz: React.FC<FlowVizProps> = React.memo(function FlowViz({ onStart, o
               onClick={(e) => { e.preventDefault(); focusTarget('output-format-select-btn'); }}
             >
               <span className="step-number" aria-hidden="true">2</span>
-              <div className="step-content">
+              <div className="step-content" id="step-content-2">
                 <span className="step-title">{t.step2t}</span>
                 <span className="step-desc">{t.step2d}</span>
               </div>
@@ -95,7 +95,7 @@ const FlowViz: React.FC<FlowVizProps> = React.memo(function FlowViz({ onStart, o
               onClick={(e) => { e.preventDefault(); focusTarget('download-btn'); }}
             >
               <span className="step-number" aria-hidden="true">3</span>
-              <div className="step-content">
+              <div className="step-content" id="step-content-3">
                 <span className="step-title">{t.step3t}</span>
                 <span className="step-desc">{t.step3d}</span>
               </div>

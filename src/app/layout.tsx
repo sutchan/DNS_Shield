@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           {/* 不执行 JavaScript 的抓取器 / 浏览器仍可获得事实文本与可直接订阅的规则文件 */}
           <noscript>
-            <div className="seo-noscript" lang="zh-CN">
+            <div className="seo-noscript" lang="zh-CN" id="seo-noscript">
               <p><strong>DNS Shield - 路由器级广告过滤规则生成工具</strong></p>
               <p>
                 本站需要 JavaScript 才能生成规则。无需脚本也可直接下载预生成的规则文件：

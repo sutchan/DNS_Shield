@@ -20,7 +20,7 @@ export default function Error({ error, reset }: ErrorPageProps) {
       {error.digest && (
         <code className="rounded bg-muted px-2 py-1 text-xs" id="error-digest">{error.digest}</code>
       )}
-      <div className="flex gap-3">
+      <div className="flex gap-3" id="error-actions">
         <button
           type="button"
           id="error-retry"

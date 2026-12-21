@@ -28,11 +28,14 @@ const badgeVariants = cva(
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
+    VariantProps<typeof badgeVariants> {
+  /** 语义化容器 id（SPEC §4.4：容器类元素必须带语义化 id） */
+  id: string
+}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
+function Badge({ className, variant, id, ...props }: BadgeProps) {
   return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+    <div id={id} className={cn(badgeVariants({ variant }), className)} {...props} />
   )
 }
 

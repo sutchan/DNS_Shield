@@ -23,7 +23,7 @@ export default function SeoContent({ standalone = false }: { standalone?: boolea
         <a href="#faq">常见问题</a>
       </nav>
 
-      <div className="seo-grid">
+      <div className="seo-grid" id="seo-grid">
         <section id="howto-static" aria-labelledby="howto-static-heading">
           <h2 id="howto-static-heading">三步生成广告过滤规则</h2>
           <ol className="seo-steps">
@@ -65,7 +65,7 @@ export default function SeoContent({ standalone = false }: { standalone?: boolea
         <section id="faq" aria-labelledby="faq-heading">
           <h2 id="faq-heading">常见问题</h2>
           {/* 折叠问答：默认收起答案，缩短长页面；内容仍在 SSR HTML 中供 GEO 抓取 */}
-          <div className="seo-faq">
+          <div className="seo-faq" id="seo-faq">
             {FAQ_ITEMS.map((item) => (
               <details className="seo-faq-item" key={item.q}>
                 <summary>{item.q}</summary>

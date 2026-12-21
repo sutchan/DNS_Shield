@@ -20,7 +20,7 @@ export function EmptyState({ id, icon, title, description, mono = false }: Empty
       role="status"
     >
       {icon && (
-        <div className="mb-4 text-muted-foreground" aria-hidden="true">
+        <div className="mb-4 text-muted-foreground" aria-hidden="true" id={`${id}-icon`}>
           {icon}
         </div>
       )}

@@ -66,7 +66,7 @@ const GuideModal: React.FC<GuideModalProps> = ({ open, onClose }) => {
           {steps.map((s, i) => (
             <li className="guide-step" id={`guide-step-${i + 1}`} key={i}>
               <span className="guide-step-badge" aria-hidden="true">{i + 1}</span>
-              <div className="guide-step-body">
+              <div className="guide-step-body" id={`guide-step-body-${i + 1}`}>
                 <p className="guide-step-title">{s.t}</p>
                 <p className="guide-step-desc">{s.d}</p>
               </div>

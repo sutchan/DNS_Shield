@@ -53,10 +53,11 @@ export const PresetTags: React.FC<PresetTagsProps> = ({
   const t = useT();
   return (
     <div className="preset-section" id="preset-section">
-      <div className="preset-tags" role="group" aria-label={t.presetLabel}>
+      <div className="preset-tags" role="group" aria-label={t.presetLabel} id="preset-tags">
         {PRESETS.map((preset) => (
           <Badge
             key={preset}
+            id={`preset-tag-${preset}`}
             variant={activePreset === preset ? 'default' : 'outline'}
             className="preset-tag cursor-pointer"
             onClick={() => loadPreset(preset)}
@@ -101,7 +102,7 @@ const UrlSection: React.FC<UrlSectionProps> = ({
         role="progressbar"
         aria-hidden={!isLoading}
       >
-        <div className="loading-bar-fill" />
+        <div className="loading-bar-fill" id="url-loading-fill" />
       </div>
       <div className="url-input-row" id="url-input-row">
         <label htmlFor="url-input" className="sr-only">{t.urlPlaceholder}</label>

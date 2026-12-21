@@ -34,7 +34,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutJsonLd) }}
       />
-      <header className="about-header">
+      <header className="about-header" id="about-header">
         <Link href="/" className="about-back" aria-label="返回规则生成器">
           ← 返回工具
         </Link>
@@ -46,7 +46,7 @@ export default function AboutPage() {
 
       <SeoContent standalone />
 
-      <footer className="about-footer">
+      <footer className="about-footer" id="about-footer">
         <Link href="/">返回规则生成器 →</Link>
       </footer>
     </main>

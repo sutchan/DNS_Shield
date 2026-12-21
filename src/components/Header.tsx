@@ -35,7 +35,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenSettings }) => {
       <div className="header-top" id="header-top">
         <div className="header-brand" id="header-brand">
           {/* 品牌图标：统一引用品牌单一来源 /logo.svg（与 brand/logo.svg 同源） */}
-          <div className="brand-icon" aria-hidden="true">
+          <div className="brand-icon" aria-hidden="true" id="brand-icon">
             <Image
               src="/logo.svg"
               alt="DNS Shield"
@@ -45,7 +45,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenSettings }) => {
               unoptimized
             />
           </div>
-          <div>
+          <div id="header-brand-text">
             {/* 品牌名用 p 而非 h1：页面唯一主标题是 Hero 的 hero-title，避免双 h1（a11y/SEO） */}
             <p className="app-title" aria-describedby="app-subtitle">DNS Shield</p>
             <p className="app-subtitle" id="app-subtitle">

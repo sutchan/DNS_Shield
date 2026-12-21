@@ -70,7 +70,7 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
         onClick={(e) => e.stopPropagation()}
       >
         <div className="guide-modal-header" id="script-generator-header">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" id="script-generator-title-row">
             <Terminal className="w-5 h-5 text-primary" aria-hidden="true" />
             <h2 className="guide-modal-title text-lg font-semibold" id="script-generator-modal-title">
               {t.routerScriptTitle}
@@ -93,7 +93,7 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
         <div className="guide-modal-body space-y-4 pt-2" id="script-generator-body">
           <p className="text-sm text-muted-foreground">{t.routerScriptDesc}</p>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3" id="script-generator-target-row">
             <span className="text-sm font-medium shrink-0">{t.routerScriptTargetLabel}:</span>
             <Select value={target} onValueChange={(v) => setTarget(v as RouterScriptTarget)}>
               <SelectTrigger className="w-[180px]" id="script-target-select" aria-label={t.routerScriptTargetLabel}>
@@ -109,7 +109,7 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
             </Select>
           </div>
 
-          <div className="relative">
+          <div className="relative" id="script-generator-preview-wrap">
             <pre className="p-3 bg-muted/70 border border-border rounded-xl text-xs font-mono overflow-x-auto max-h-60 leading-relaxed select-all">
               {scriptContent}
             </pre>

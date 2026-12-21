@@ -57,10 +57,10 @@ export const OutputPreview: FC<OutputPreviewProps> = ({
       role="tabpanel"
       aria-label={ariaLabel}
     >
-      <div className="preview-virtual" style={{ height: totalHeight }}>
-        <div className="preview-virtual-rows" style={{ transform: 'translateY(' + offsetY + 'px)' }}>
+      <div className="preview-virtual" style={{ height: totalHeight }} id={`${id}-virtual`}>
+        <div className="preview-virtual-rows" style={{ transform: 'translateY(' + offsetY + 'px)' }} id={`${id}-virtual-rows`}>
           {visible.map((line, index) => (
-            <div className="preview-line" key={startIndex + index}>
+            <div className="preview-line" key={startIndex + index} id={`${id}-line-${startIndex + index}`}>
               {line}
             </div>
           ))}

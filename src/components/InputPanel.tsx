@@ -53,7 +53,7 @@ const InputPanel: React.FC<InputPanelProps> = ({
     <section className="panel input-section" id="input-panel" aria-labelledby="input-title">
       {/* 卡片头：标题 + 图标（对齐原型 .card-head / .card-title） */}
       <div className="panel-header" id="input-section-header">
-        <div className="panel-title">
+        <div className="panel-title" id="input-panel-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
           <h2 id="input-title">{t.inputTitle}</h2>
         </div>
@@ -123,12 +123,13 @@ const InputPanel: React.FC<InputPanelProps> = ({
         <div className="process-progress" id="process-progress" role="status" aria-live="polite">
           <div
             className="process-progress-track"
+            id="process-progress-track"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={percent}
           >
-            <div className="process-progress-bar" style={{ width: `${percent}%` }} />
+            <div className="process-progress-bar" style={{ width: `${percent}%` }} id="process-progress-bar" />
           </div>
           <span className="process-progress-text">
             {String(t.toast.loading)} {percent}%{elapsedLabel}

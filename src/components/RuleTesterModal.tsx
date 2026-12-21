@@ -61,7 +61,7 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
         onClick={(e) => e.stopPropagation()}
       >
         <div className="guide-modal-header" id="rule-tester-header">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" id="rule-tester-title-row">
             <SearchCheck className="w-5 h-5 text-primary" aria-hidden="true" />
             <h2 className="guide-modal-title text-lg font-semibold" id="rule-tester-modal-title">
               {t.ruleTesterTitle}
@@ -84,7 +84,7 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
         <div className="guide-modal-body space-y-4 pt-2" id="rule-tester-body">
           <p className="text-sm text-muted-foreground">{t.ruleTesterDesc}</p>
 
-          <form onSubmit={handleTest} className="flex gap-2">
+          <form onSubmit={handleTest} className="flex gap-2" id="rule-tester-form">
             <Input
               value={queryInput}
               onChange={(e) => setQueryInput(e.target.value)}
@@ -111,7 +111,7 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
               }`}
               id="rule-tester-result-card"
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3" id="rule-tester-result-row">
                 {matchResult.action === 'blocked' && (
                   <ShieldAlert className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
                 )}
@@ -125,8 +125,8 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
                   <HelpCircle className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
                 )}
 
-                <div className="space-y-1.5 flex-1">
-                  <div className="font-semibold flex items-center justify-between">
+                <div className="space-y-1.5 flex-1" id="rule-tester-result-detail">
+                  <div className="font-semibold flex items-center justify-between" id="rule-tester-result-head">
                     <span>
                       {matchResult.action === 'blocked' && t.ruleTesterActionBlocked}
                       {matchResult.action === 'whitelisted' && t.ruleTesterActionWhitelisted}
@@ -137,7 +137,7 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
                   </div>
 
                   {matchResult.matchedRule && (
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-xs text-muted-foreground" id="rule-tester-matched-rule">
                       <span className="font-medium">{t.ruleTesterMatchedRuleLabel}: </span>
                       <code className="bg-background/80 px-1.5 py-0.5 rounded border border-border font-mono">
                         {matchResult.matchedRule}
@@ -146,7 +146,7 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
                   )}
 
                   {matchResult.targetIp && (
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-xs text-muted-foreground" id="rule-tester-target-ip">
                       <span className="font-medium">{t.ruleTesterTargetIpLabel}: </span>
                       <code className="bg-background/80 px-1.5 py-0.5 rounded border border-border font-mono">
                         {matchResult.targetIp}

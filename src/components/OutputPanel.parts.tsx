@@ -75,8 +75,8 @@ export const OutputToolbar: FC<OutputToolbarProps> = ({
   children,
 }) => (
   <div className="output-toolbar flex items-center gap-1.5" id="output-toolbar">
-    <div className="output-format-slot flex-1 min-w-0 flex items-center">{children}</div>
-    <div className="output-tool-actions flex items-center gap-1.5 flex-shrink-0">
+    <div className="output-format-slot flex-1 min-w-0 flex items-center" id="output-format-slot">{children}</div>
+    <div className="output-tool-actions flex items-center gap-1.5 flex-shrink-0" id="output-tool-actions">
       <Button
         type="button"
         variant={'outline' as const}
