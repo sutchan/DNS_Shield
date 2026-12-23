@@ -222,6 +222,11 @@ jobs:
           fi
           echo "分类索引已入库：$(wc -l < public/category-index.txt) 行"
 
+      # 索引非空还不够：必须覆盖全部黑名单域名（v3.22.13 起）。
+      # 生成逻辑退化时索引仍非空，线上却会静默漏域名，故按集合比对。
+      - name: Verify category index covers all blocked domains
+        run: npm run check:category-index
+
       # 文档版本展示位与 package.json 一致性（硬门禁）。
       # 版本号曾分散在 40+ 处手工维护，prototype/ 一度停在 3.9.3、DEPLOYMENT 停在 3.8.8。
       # 修复方式：本地执行 node scripts/sync-facts.mjs 后提交。

@@ -1,6 +1,6 @@
 {
   "name": "dns-shield",
-  "version": "3.22.12",
+  "version": "3.22.13",
   "private": true,
   "allowScripts": {
     "esbuild@0.28.2": true
@@ -16,6 +16,7 @@
     "test:coverage": "vitest run --coverage",
     "check:locales": "node scripts/check-locales.mjs",
     "check:container-ids": "node scripts/check-container-ids.mjs",
+    "check:category-index": "node scripts/check-category-index.mjs",
     "check:task-drift": "node scripts/check-task-drift.mjs",
     "check:doc-facts": "node scripts/check-doc-facts.mjs",
     "check:api-contract": "node scripts/smoke-openapi.mjs",

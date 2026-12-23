@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-23T13:40:00+08:00**。第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
+> **本次同步时间戳：2026-12-23T16:15:00+08:00**。第三十四轮 分类索引覆盖门禁（2026-12-23）：本轮交付（`check:category-index` 门禁 + CI 接入）随实现直接闭环，归档至下方 §十五；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.13。上一轮（2026-12-23T13:40:00+08:00）第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -578,3 +578,17 @@
 | 版本校准 | `package.json` / `package-lock.json`(2 处) / `src/config/version.ts` 升至 3.22.12；`sync-facts.mjs` 同步 12 处文档展示位；`gen-format-files.mjs` 重建 11 个规则产物头与分类索引 | `sync-facts --check`、`check-openapi`（7 路径 / 7 操作）、`check-doc-facts` 通过 |
 
 验收实跑（2026-12-23）：`check-root-clean` / `check-task-drift` / `check-container-ids` / `check-locales` / `sync-facts --check` / `check-doc-facts` / `tsc --noEmit` 全绿；`count-domains` 877（黑 645 / 白 232）。本轮未执行 `npm run build`，构建与打包按约定交由 CI。
+
+## 十五、2026-12-23 分类索引覆盖门禁归档（v3.22.13）
+
+本轮来源：v3.22.12 的索引修复只保证「文件存在」，未保证「覆盖全部黑名单域名」——生成逻辑若再次退化（例如丢掉 `curated` 兜底），CI 仍会绿，线上分类筛选却静默漏域名。本轮把该校验补成硬门禁。
+
+| 交付项 | 实现 | 验证 |
+|---|---|---|
+| 覆盖门禁脚本 | 新增 `scripts/check-category-index.mjs`（`npm run check:category-index`）：读 `public/domains.txt` 取黑名单域名集合，读 `public/category-index.txt` 解析 `<source> <domain>` 并去重，两侧集合必须完全相等；一域多源多行属正常，不算重复违规；缺失/多余各列前 10 条并非零退出，索引行格式非法直接失败 | 正常：黑名单 644 / 索引去重 644，通过；破坏性：删除末行 → 报「缺失 1 个黑名单域名 `zeus-api.vemarsdev.com`」且 exit=1，恢复后复绿 |
+| CI 接入 | `.github/workflows/ci.yml` data job 在「Assert category index is shipped」之后新增 `Verify category index covers all blocked domains`（`npm run check:category-index`），非空断言保留：非空只证明文件在，集合比对才证明覆盖全 | 本地同命令执行 exit=0；CI 侧随本次推送首次实跑 |
+| 门禁清单同步 | `docs/SPEC.md` §2 脚本树与 §7.2 提交前必跑门禁、`docs/README.md` 校验门禁表、`docs/CHECKLIST.md` 门禁命令块、`docs/tasks.md` 静态门禁指标各补一条 | `check-doc-facts` / `check-task-drift` 通过 |
+| CHANGELOG 锚点补齐 | 底部链接定义区补 `[3.22.13]`、`[3.22.12]` 两条并把 `[Unreleased]` 比较基准移到 v3.22.13；v3.22.8~v3.22.11 为未发布空档，锚点有意不提供，避免指向不存在的 tag | 小节与锚点成对，无失效链接 |
+| 版本校准 | `package.json` / `package-lock.json`(2 处) / `src/config/version.ts` 升至 3.22.13；`sync-facts.mjs` 同步 12 处展示位；`gen-format-files.mjs` 重建 11 个规则产物头 + 分类索引（644 行，全覆盖） | `sync-facts --check` 显示「与 package.json(3.22.13) 一致」 |
+
+验收实跑（2026-12-23）：`check-root-clean` / `check-task-drift` / `check-container-ids` / `check-category-index` / `check-locales` / `sync-facts --check` / `check-doc-facts` / `check-openapi` / `tsc --noEmit` / `npm run test` 全绿；构建与打包按约定交由 CI。

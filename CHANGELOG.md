@@ -5,10 +5,20 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-23（与 package.json v3.22.12 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-23（与 package.json v3.22.13 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
 > **发布空档说明（v3.22.8 ~ v3.22.11）**：这四个版本号存在于代码与文档中，但**没有对应的 git tag 与 GitHub Release**，不要按"已发布"引用。原因：`public/category-index.txt` 在 `0d6b596`（数据回退至精选集）时被删除，而 CI 的 data job 非空断言与 `smoke-openapi` 的 `/category-index.txt` 200 断言仍要求其存在，导致 `Data Integrity` → `Next.js Build` → `CI Gate` 连锁失败，Deploy 与 Release 因此被跳过，最后一个成功发布是 `v3.22.7`。该问题已在 `v3.22.12` 修复（生成脚本保证索引覆盖全部黑名单域名、未命中上游者标 `curated`）并完成发布，发布链路随之恢复。
 
+## [3.22.13] - 2026-12-23
+
+### Added
+- `scripts/check-category-index.mjs`（`npm run check:category-index`）：分类索引覆盖门禁——按集合比对 `public/category-index.txt` 与 `domains.txt` 黑名单，索引去重后的域名集合必须与黑名单域名集合完全相等；同一域名命中多个上游源产生的多行属正常，不算重复违规；缺失或多余各列前 10 条并非零退出，索引行格式非法（非 `<source> <domain>`）直接失败
+- CI data job 新增 `Verify category index covers all blocked domains` 步骤（`npm run check:category-index`），与既有「索引非空」断言并存：非空只能证明文件在，集合比对才能证明覆盖全
+
+### Changed
+- 门禁清单同步：`docs/SPEC.md` §2 脚本树与 §7.2 提交前必跑门禁、`docs/README.md` 校验门禁表、`docs/CHECKLIST.md` 门禁命令块、`docs/tasks.md` 静态门禁指标
+- `CHANGELOG` 底部锚点补 `[3.22.13]` / `[3.22.12]` 两条并更新 `[Unreleased]` 比较基准；v3.22.8~v3.22.11 为未发布空档，其锚点有意不提供，避免指向不存在的 tag
+- 版本同步：`package.json`（权威源）/ `package-lock.json`(2 处) / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 规则产物头统一至 v3.22.13
 ## [3.22.12] - 2026-12-23
 
 ### Fixed
@@ -2040,7 +2050,9 @@
 - 项目文档（README.md, README_CN.md）
 - OpenSpec 文档（SPEC.md, TASKS.md, CHECKLIST.md）
 
-[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.22.6...HEAD
+[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.22.13...HEAD
+[3.22.13]: https://github.com/sutchan/DNS_Shield/compare/v3.22.12...v3.22.13
+[3.22.12]: https://github.com/sutchan/DNS_Shield/compare/v3.22.7...v3.22.12
 [3.22.6]: https://github.com/sutchan/DNS_Shield/compare/v3.22.5...v3.22.6
 [3.22.5]: https://github.com/sutchan/DNS_Shield/compare/v3.22.4...v3.22.5
 [3.22.4]: https://github.com/sutchan/DNS_Shield/compare/v3.22.3...v3.22.4
