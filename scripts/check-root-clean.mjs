@@ -18,6 +18,9 @@ const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
 const ALLOWED = new Set([
   // 文件
   '.env.example', '.eslintrc.json', '.gitattributes', '.gitignore', '.npmrc',
+  // Node 版本提示文件（fnm / nvm 进目录自动切换）：版本须与 package.json engines 对齐，
+  // 属工程配置而非临时产物；与已被忽略的 .nvmdrc 区分开，本文件入库以便团队统一运行时。
+  '.node-version',
   'CHANGELOG.md', 'DEPLOYMENT.md', 'DNS_Shield.code-workspace', 'edgeone.json',
   'LICENSE', 'next-env.d.ts', 'next.config.js', 'package.json',
   // 包管理器锁文件属于工程配置，不是临时产物；CI 以 package-lock.json 做 npm ci
