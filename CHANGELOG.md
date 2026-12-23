@@ -5,9 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-23（与 package.json v3.23.0 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-23（与 package.json v3.23.1 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
 > **发布空档说明（v3.22.8 ~ v3.22.11）**：这四个版本号存在于代码与文档中，但**没有对应的 git tag 与 GitHub Release**，不要按"已发布"引用。原因：`public/category-index.txt` 在 `0d6b596`（数据回退至精选集）时被删除，而 CI 的 data job 非空断言与 `smoke-openapi` 的 `/category-index.txt` 200 断言仍要求其存在，导致 `Data Integrity` → `Next.js Build` → `CI Gate` 连锁失败，Deploy 与 Release 因此被跳过，最后一个成功发布是 `v3.22.7`。该问题已在 `v3.22.12` 修复（生成脚本保证索引覆盖全部黑名单域名、未命中上游者标 `curated`）并完成发布，发布链路随之恢复。
+
+## [3.23.1] - 2026-12-23
+
+### Changed
+- **`src/hooks/useRules.ts` 派生化（消除渲染期副作用）**：规则文本改为 `useMemo` 计算（`parsedData` + `settings` + `t` + `currentFormat` 的纯派生值），不再在 effect 里 `setState` 回写；「生成」按钮只负责 toast 反馈，不再重复计算同口径文本（大输入下每次点击省一次 O(n) 生成）。全仓最后一处 `react-hooks/set-state-in-effect` 定向豁免随之删除
+- 「生效后统计」回调改在提交阶段 effect 中触发（仅在有可渲染数据时），与导出变换口径保持一致；`useRules.interaction.test.ts` 断言同步为「挂载生成一次、点击不再重算」
+
+### Note
+- 覆盖率随代码收敛小幅变化：语句 91.13 / 分支 84.35 / 函数 92.6 / 行 93.39（原 91.16/84.35/92.6/93.41），门槛与用例数不变（65 套件 / 423 用例）
 
 ## [3.23.0] - 2026-12-23
 
@@ -2097,7 +2106,8 @@
 - 项目文档（README.md, README_CN.md）
 - OpenSpec 文档（SPEC.md, TASKS.md, CHECKLIST.md）
 
-[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.23.0...HEAD
+[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.23.1...HEAD
+[3.23.1]: https://github.com/sutchan/DNS_Shield/compare/v3.23.0...v3.23.1
 [3.23.0]: https://github.com/sutchan/DNS_Shield/compare/v3.22.14...v3.23.0
 [3.22.14]: https://github.com/sutchan/DNS_Shield/compare/v3.22.13...v3.22.14
 [3.22.13]: https://github.com/sutchan/DNS_Shield/compare/v3.22.12...v3.22.13

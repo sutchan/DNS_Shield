@@ -54,11 +54,14 @@ describe('useRules · 交互回调', () => {
     );
     // 自动生成不提示
     expect(showToast).not.toHaveBeenCalled();
+    // v3.23.0：规则文本为 useMemo 派生，挂载时生成一次
+    expect(generateSingleFormatMock).toHaveBeenCalledTimes(1);
 
     act(() => {
       result.current.generateRules();
     });
-    expect(generateSingleFormatMock).toHaveBeenCalledTimes(2);
+    // 点击只做用户反馈，不再重复生成同口径文本（避免 O(n) 重复计算）
+    expect(generateSingleFormatMock).toHaveBeenCalledTimes(1);
     expect(showToast).toHaveBeenCalledWith('rulesGenerated');
     unmount();
   });
