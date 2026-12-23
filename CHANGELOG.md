@@ -5,9 +5,27 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-23（与 package.json v3.22.13 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-23（与 package.json v3.22.14 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
 > **发布空档说明（v3.22.8 ~ v3.22.11）**：这四个版本号存在于代码与文档中，但**没有对应的 git tag 与 GitHub Release**，不要按"已发布"引用。原因：`public/category-index.txt` 在 `0d6b596`（数据回退至精选集）时被删除，而 CI 的 data job 非空断言与 `smoke-openapi` 的 `/category-index.txt` 200 断言仍要求其存在，导致 `Data Integrity` → `Next.js Build` → `CI Gate` 连锁失败，Deploy 与 Release 因此被跳过，最后一个成功发布是 `v3.22.7`。该问题已在 `v3.22.12` 修复（生成脚本保证索引覆盖全部黑名单域名、未命中上游者标 `curated`）并完成发布，发布链路随之恢复。
+
+## [3.22.14] - 2026-12-23
+
+### Security
+- `postcss` 直接依赖 `^8.4.38` → `^8.5.35`：修复 4 条 high 级问题（CSS stringify 未转义 `</style>` 导致 XSS、`sourceMappingURL` 任意 `.map` 读取与路径穿越）。构建期依赖，运行时不加载，但 `npm audit --omit=dev` 会将其计入生产依赖
+- **未修复并明确记录**：`next@14.2.x` 自身存在 1 critical + 数条 high 级 advisory（Windows 主机 RCE、Image Optimization AVIF/SVG RCE、Server Actions DoS、Server Function 端点未鉴权、响应注入），advisory 的修复版本为 `next@16.5.3`（跨两个大版本，需同步 React 19）。当前暴露面已由项目形态收窄：`output: 'standalone'` 静态导出部署于 Linux/EdgeOne、无 Server Actions / Server Functions、`images.unoptimized: true` 关闭图片优化端点；`next start` 仅用于本地与 CI 的契约冒烟。升级路线待决策，未在本次变更内动 Next 版本
+
+### Fixed
+- `ruleLines.blockedRuleLines('bind')`：输入域名已带 `*.` 前缀时（关闭「去除通配符」开关）原实现无条件拼 `*.${domain}`，生成 `*.*.example.com CNAME .` 非法 RPZ 记录导致区域文件加载报错；现已有通配前缀时只输出单条
+- `autosaveStorage.writeAutosave`：IndexedDB 正文写入成功但时间戳写入失败时，旧时间戳仍留在库中，读取侧会显示错误时间；现降级用 localStorage 覆盖兜底
+- `useUrlManager.addUrl`：同一 URL 可重复添加，多 URL 抓取时产生重复下载批次；现按 `prev.includes` 去重
+- `formatGenerators.buildBlockedRules` / `buildCustomDnsRules`：规则行存在**双份实现**——本文件内联拼一份、`formatGenerators.single` 走 `ruleLines` 又一份，违反 T-AUD-M15 的「单一实现」约定。修 bind 通配后 `formatGenerators.single.test.ts` 立即捕获两侧字节差异（报「格式 bind 输出不一致」）。现两侧统一复用 `ruleLines` 的 `blockedRuleLines` / `customDnsRuleLine`，预览与全量导出字节一致由该测试逐格式守护
+- `useCategoryIndex`：拉取无超时，离线/网络挂起时 `loading` 永不结束；现加 10s `AbortController` 超时并在卸载时中止。同时纠正头部注释——索引自 v3.22.12 起由 `scripts/gen-format-files.mjs` 生成（非 `aggregate-upstream.mjs`），并由 `check:category-index` 保证覆盖全部黑名单域名
+
+### Changed
+- `scripts/check-container-ids.mjs` 门禁从「仅容器」扩展为「容器 + 交互元素」：原生 `button/input/select/textarea` 与 `Button/Input/Textarea/SelectTrigger` 组件调用均必须有语义化 id；`src/components/ui/*` 基础组件层豁免（id 由调用方透传）；Radix `<Select>` 根组件不渲染 DOM，改为检查 `<SelectTrigger>`。破坏性验证：移除 `FlowViz` 的 `cta-settings` id 后门禁即报 `L55 <Button> 交互元素缺少 id`
+- 源码尾部空行规范化：`src/` 与 `scripts/` 下 28 个文件的文件末多余空行统一为单个换行（纯格式，不改逻辑与文件头版本）
+- 版本同步：`package.json`（权威源）/ `package-lock.json`(2 处) / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 规则产物头统一至 v3.22.14；本轮有实质逻辑改动的源文件头同步 bump（`ruleLines` / `formatGenerators` / `autosaveStorage` / `useUrlManager` / `useCategoryIndex` / `fileUtils` / `check-container-ids`）
 
 ## [3.22.13] - 2026-12-23
 
@@ -2050,7 +2068,8 @@
 - 项目文档（README.md, README_CN.md）
 - OpenSpec 文档（SPEC.md, TASKS.md, CHECKLIST.md）
 
-[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.22.13...HEAD
+[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.22.14...HEAD
+[3.22.14]: https://github.com/sutchan/DNS_Shield/compare/v3.22.13...v3.22.14
 [3.22.13]: https://github.com/sutchan/DNS_Shield/compare/v3.22.12...v3.22.13
 [3.22.12]: https://github.com/sutchan/DNS_Shield/compare/v3.22.7...v3.22.12
 [3.22.6]: https://github.com/sutchan/DNS_Shield/compare/v3.22.5...v3.22.6

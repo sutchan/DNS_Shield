@@ -32,7 +32,3 @@ export const useAppContext = (): AppContextValue => {
 
 /** 便捷 Hook：直接获取翻译表 t */
 export const useT = (): Translation => useAppContext().t;
-
-
-
-

@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// scripts/check-container-ids.mjs — 容器元素语义化 id 门禁
+// scripts/check-container-ids.mjs v3.22.14 — 语义化 DOM id 门禁（容器 + 交互元素）
 //
 // 约定：docs/SPEC.md §4.4「语义化 DOM id」与全局用户规则第 3 条：
-//   代码中所有容器类元素（div / section / main / header / footer / nav / aside /
-//   article / dialog / form）必须带语义化 kebab-case id，便于调试定位；
-//   禁止无意义编号或空 id。
+//   1) 容器类元素（div / section / main / header / footer / nav / aside /
+//      article / dialog / form）必须带语义化 kebab-case id，便于调试定位；
+//   2) 交互元素（原生 button / input / select / textarea，以及 Button / Input /
+//      Select / Textarea 组件调用）同样必须带 id，供自动化断言与调试定位；
+//   3) 基础组件层 src/components/ui/* 例外——其 id 由调用方透传，自身不硬编码；
+//   4) 禁止无意义编号或空 id。
 //
 // 用法：node scripts/check-container-ids.mjs
-// 退出码：0 全部容器均带 id；1 存在缺 id 的容器（打印明细）
+// 退出码：0 全部达标；1 存在缺 id 的元素（打印明细）
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,8 +22,14 @@ const CONTAINER_TAGS = new Set([
   'div', 'section', 'main', 'header', 'footer',
   'nav', 'aside', 'article', 'dialog', 'form',
 ]);
+const INTERACTIVE_TAGS = new Set(['button', 'input', 'select', 'textarea']);
+const INTERACTIVE_COMPONENTS = new Set(['Button', 'Input', 'Textarea', 'SelectTrigger']);
+// 注：Radix Select 的根组件 <Select> 不渲染 DOM，可定位的 id 落在 <SelectTrigger> 上，
+// 因此这里检查 SelectTrigger 而不是 Select，避免对复合组件的结构误判。
 
 const SKIP_RE = /\.(test|spec)\.tsx$|node_modules/;
+/** 基础组件层：id 由调用方透传，自身实现不硬编码 */
+const BASE_UI_RE = /[\\/]components[\\/]ui[\\/]/;
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -31,9 +40,10 @@ function walk(dir, out = []) {
   return out;
 }
 
-/** 扫描源码中缺 id 的容器开标签，返回 [{ tag, line }] */
+/** 扫描源码中缺 id 的元素开标签，返回 [{ tag, line, kind }] */
 function scanFile(file) {
   const code = fs.readFileSync(file, 'utf8');
+  const skipBaseUi = BASE_UI_RE.test(file);
   const hits = [];
   for (let i = 0; i < code.length; i++) {
     if (code[i] !== '<') continue;
@@ -42,10 +52,22 @@ function scanFile(file) {
     let name = '';
     while (j < code.length && /[a-zA-Z0-9]/.test(code[j])) { name += code[j]; j++; }
     if (!name) continue;
-    // 首字母大写为 React 组件（<Header>/<Footer> 等），非原生 DOM 容器，跳过
-    if (/^[A-Z]/.test(name)) continue;
-    const tag = name.toLowerCase();
-    if (!CONTAINER_TAGS.has(tag)) continue;
+
+    let kind;
+    if (/^[A-Z]/.test(name)) {
+      // React 组件：仅检查交互类组件调用（<Button>/<Input>/<Select>/<Textarea>）
+      if (!INTERACTIVE_COMPONENTS.has(name)) continue;
+      kind = 'interactive-component';
+    } else {
+      const tag = name.toLowerCase();
+      if (CONTAINER_TAGS.has(tag)) kind = 'container';
+      else if (INTERACTIVE_TAGS.has(tag)) kind = 'interactive';
+      else continue;
+      // 基础组件层的原生元素由调用方透传 id，豁免
+      if (skipBaseUi) continue;
+    }
+    if (skipBaseUi && kind === 'interactive-component') continue;
+
     const next = code[j];
     if (next && !/[\s>/]/.test(next)) continue;
     // 扫描到当前开标签的结束 '>'（跳过引号与 {} 表达式，避免被箭头函数 / 字符串中的 > 截断）
@@ -69,7 +91,7 @@ function scanFile(file) {
     const attrs = code.slice(j, end);
     if (!/(?:^|\s)id\s*=/.test(attrs)) {
       const line = code.slice(0, i).split('\n').length;
-      hits.push({ tag, line });
+      hits.push({ tag: name, line, kind });
     }
     i = end;
   }
@@ -78,21 +100,33 @@ function scanFile(file) {
 
 const files = walk(SRC);
 const violations = [];
+let containerTotal = 0;
+let interactiveTotal = 0;
 for (const file of files) {
   const hits = scanFile(file);
   if (hits.length) violations.push({ file: path.relative(ROOT, file).split(path.sep).join('/'), hits });
+  for (const h of hits) {
+    if (h.kind === 'container') containerTotal++;
+    else interactiveTotal++;
+  }
 }
 
 if (violations.length) {
-  const total = violations.reduce((n, v) => n + v.hits.length, 0);
-  console.error(`✗ 容器语义化 id 门禁失败：${violations.length} 个文件、共 ${total} 个容器元素缺少 id`);
+  const total = containerTotal + interactiveTotal;
+  console.error(`✗ 语义化 id 门禁失败：${violations.length} 个文件、共 ${total} 个元素缺少 id`
+    + `（容器 ${containerTotal}、交互 ${interactiveTotal}）`);
   for (const v of violations) {
     console.error(`  ${v.file}`);
-    for (const h of v.hits) console.error(`    L${h.line} <${h.tag}> 缺少语义化 id`);
+    for (const h of v.hits) {
+      const label = h.kind === 'container' ? '容器' : '交互元素';
+      console.error(`    L${h.line} <${h.tag}> ${label}缺少语义化 id`);
+    }
   }
-  console.error('\n请为上述容器元素补充语义化 kebab-case id（见 docs/SPEC.md §4.4）。');
+  console.error('\n请为上述元素补充语义化 kebab-case id（见 docs/SPEC.md §4.4）。');
   process.exit(1);
 }
 
-console.log(`✓ 容器语义化 id 门禁通过：${files.length} 个 tsx 文件的容器元素均带语义化 id`);
+console.log(
+  `✓ 语义化 id 门禁通过：${files.length} 个 tsx 文件的容器与交互元素均带语义化 id`
+);
 process.exit(0);

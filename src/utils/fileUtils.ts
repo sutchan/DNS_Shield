@@ -1,4 +1,4 @@
-// src/utils/fileUtils.ts v3.20.1
+// src/utils/fileUtils.ts v3.22.14
 import { logger } from './logger';
 
 const MAX_URL_LENGTH = 2048;
@@ -183,7 +183,3 @@ export const fetchFromUrls = async (urls: string[], timeout = 10000): Promise<Fe
   }
   return { content: allContent, failedUrls };
 };
-
-
-
-

@@ -193,5 +193,3 @@ describe('generateRules', () => {
     expect(adguardHeader).not.toMatch(/header\.\w+Usage/);
   });
 });
-
-

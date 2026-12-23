@@ -137,6 +137,3 @@ export const useRules = (
     syncOutputScroll
   };
 };
-
-
-

@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-23T16:15:00+08:00**。第三十四轮 分类索引覆盖门禁（2026-12-23）：本轮交付（`check:category-index` 门禁 + CI 接入）随实现直接闭环，归档至下方 §十五；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.13。上一轮（2026-12-23T13:40:00+08:00）第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
+> **本次同步时间戳：2026-12-23T19:45:00+08:00**。第三十五轮 代码审查与缺陷修复（2026-12-23）：本轮交付（4 个缺陷修复 + id 门禁扩展 + postcss 安全升级 + 28 文件格式规范化）随实现直接闭环，归档至下方 §十六；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.14。上一轮（2026-12-23T16:15:00+08:00）第三十四轮 分类索引覆盖门禁（2026-12-23）：本轮交付（`check:category-index` 门禁 + CI 接入）随实现直接闭环，归档至下方 §十五；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.13。上一轮（2026-12-23T13:40:00+08:00）第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -592,3 +592,24 @@
 | 版本校准 | `package.json` / `package-lock.json`(2 处) / `src/config/version.ts` 升至 3.22.13；`sync-facts.mjs` 同步 12 处展示位；`gen-format-files.mjs` 重建 11 个规则产物头 + 分类索引（644 行，全覆盖） | `sync-facts --check` 显示「与 package.json(3.22.13) 一致」 |
 
 验收实跑（2026-12-23）：`check-root-clean` / `check-task-drift` / `check-container-ids` / `check-category-index` / `check-locales` / `sync-facts --check` / `check-doc-facts` / `check-openapi` / `tsc --noEmit` / `npm run test` 全绿；构建与打包按约定交由 CI。
+
+## 十六、2026-12-23 代码审查与缺陷修复归档（v3.22.14）
+
+本轮来源：按「审查 → 修复 → id/拆分 → 测试 → 文档/版本」的完整工程巡检，覆盖 `src`（74 个非测试源文件）、`scripts`（13 个）、`e2e`。
+
+| 审查项 | 发现 | 处理 |
+|---|---|---|
+| 超行文件拆分 | 全仓最大文件为 `src/components/SettingsForm.tsx` 恰 200 行（未超），其余均 <200；`src` + `scripts` + `e2e` 共 0 个 >200 行文件 | 无需拆分；「源文件 >200 行 = 0」由 `check-doc-facts` 持续守护 |
+| 语义化 id | 静态 id 234 个；无重复 DOM id（`howto` 命中来自 FlowViz 注释文本、`main-content` 为 Home 与 about 两条独立路由）；无非 kebab-case 命名；6 处「疑似缺 id」经逐处核对均为属性写在后续行（`toggle-url-section-btn` / `rule-tester-input` / `script-target-select` / `theme-seg-light` / `theme-seg-dark`），实际无缺失 | 门禁扩展为「容器 + 交互元素」，把「现在没有」变成「以后不许有」 |
+| 门禁扩展 | `check-container-ids.mjs` 原只校验 10 类容器 | 新增原生 `button/input/select/textarea` 与 `Button/Input/Textarea/SelectTrigger` 组件调用校验；`src/components/ui/*` 豁免（id 由调用方透传）；Radix `<Select>` 根组件不渲染 DOM，改查 `<SelectTrigger>`。破坏性验证：移除 `cta-settings` 后报 `L55 <Button> 交互元素缺少 id`，恢复即绿 |
+| 生成逻辑缺陷 | `ruleLines.blockedRuleLines('bind')` 无条件拼 `*.${domain}`：关闭「去除通配符」且输入为 `*.example.com` 时产出 `*.*.example.com CNAME .`，RPZ 区域文件语法非法 | 已有 `*.` 前缀时只输出单条 |
+| 持久化缺陷 | `writeAutosave` 只检查正文写入结果，时间戳写入失败时旧时间戳残留，读侧显示错误时间 | 时间戳写入失败改用 localStorage 兜底覆盖 |
+| 输入体验缺陷 | `addUrl` 不去重，同一 URL 可多次加入，多 URL 抓取产生重复下载批次 | 按 `prev.includes` 去重 |
+| 网络鲁棒性 | `useCategoryIndex` 拉取无超时，离线/挂起时 `loading` 永不结束；头部注释把索引来源写成 `aggregate-upstream`（v3.22.12 起实为 `gen-format-files`） | 加 10s `AbortController` 超时 + 卸载中止；注释与 `check:category-index` 覆盖口径对齐 |
+| 架构级重复实现 | `formatGenerators.buildBlockedRules` / `buildCustomDnsRules` 内联拼一份规则行，`formatGenerators.single` 走 `ruleLines` 又一份；修 bind 通配后 `formatGenerators.single.test.ts` 立即报「格式 bind 输出不一致」，暴露双份实现已漂移（违反 T-AUD-M15 单一实现约定） | 两侧统一复用 `ruleLines` 的 `blockedRuleLines` / `customDnsRuleLine`，逐格式字节一致性由 7 条一致性断言守护；全量 61 套件 / 381 用例复绿 |
+| 依赖安全 | `npm audit`（官方源 + 局域网代理，镜像不实现 audit 端点）：生产依赖 1 critical + 1 high | `postcss` 升 `^8.4.38 → ^8.5.35` 修 4 条 high；`next@14.2.x` 的 critical/high 需 `next@16.5.3` + React 19，跨两个大版本，本轮**不改动**，暴露面收窄依据（静态导出 / 无 Server Actions / `images.unoptimized`）写入 CHANGELOG，升级路线待决策 |
+| 代码规范 | 28 个源文件文件末存在 1~4 行多余空行（`fileUtils` / `useUrlManager` / `sortDedupe` / ui 组件等） | 统一为单个换行；纯格式改动不 bump 文件头版本，有实质逻辑改动的 6 个文件头同步 bump 至 v3.22.14 |
+| 危险模式扫描 | `dangerouslySetInnerHTML` 仅 2 处（FOUC 内联脚本、JSON-LD）；`serializeJsonLd` 已转义 `<` 防 `</script>` 逃逸；无 `eval` / `new Function` / 生产 `console.log` / `any` / `@ts-ignore` | 无改动，结论记录 |
+| 安全头与 SSRF 护栏 | `next.config.js` CSP / HSTS / COOP / CORP / X-Frame-Options 单点维护；`fetchGuards` 强制 https + host 白名单 + 32MB 上限 + 重定向上限 | 无改动，`check-security-headers` 与既有单测覆盖 |
+
+验收实跑（2026-12-23）：`check-root-clean` / `check-task-drift` / `check-container-ids`（扩展后）/ `check-category-index` / `check-locales` / `sync-facts --check` / `check-doc-facts` / `check-openapi` / `tsc --noEmit` / `npm run lint` / `npm run test` 全绿；构建与打包按约定交由 CI。

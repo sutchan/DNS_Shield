@@ -1,11 +1,21 @@
-// src/utils/formatGenerators.ts v3.12.0
+// src/utils/formatGenerators.ts v3.22.14
 // 12 种输出格式的单行规则拼接逻辑，从 rulesGenerator.ts 拆分以保持生成器主文件聚焦编排。
-// 每个 helper 返回 OutputContent（9 个格式字段），调用方按阶段累加。
+// 每个 helper 返回 OutputContent（12 个格式字段），调用方按阶段累加。
+// v3.22.14：黑名单与自定义 DNS 改为复用 ruleLines 的单一实现（T-AUD-M15 约定）——
+// 此前本文件内联拼一份、formatGenerators.single 走 ruleLines 又一份，两侧改动不同步
+// 时预览与全量导出会出现字节差异（bind 通配修复即因此被一致性测试捕获）。
 import type { Settings, CustomDnsEntry, OutputContent, Translation, RegexRule } from '../types';
 import { generateHeader } from './rulesGenerator';
 import { toAdGuardRegex, toPiHoleRegex } from './regexRules';
+import { blockedRuleLines, customDnsRuleLine } from './ruleLines';
 
 type Contents = OutputContent;
+/** 需要生成规则的格式（白名单文件不参与黑名单/自定义 DNS 输出） */
+type RuleFormat = Exclude<keyof Contents, 'whitelist'>;
+const RULE_FORMATS: readonly RuleFormat[] = [
+  'dnsmasq', 'hosts', 'adguard', 'unbound', 'pihole',
+  'domains', 'bind', 'smartdns', 'mosdns', 'clash', 'coredns',
+];
 
 function emptyContents(): Contents {
   return {
@@ -15,57 +25,29 @@ function emptyContents(): Contents {
   };
 }
 
-/** 黑名单域名的 9 格式规则（含可选 IPv6 黑洞） */
+/** 黑名单域名的 11 格式规则（含可选 IPv6 黑洞），逐格式复用 ruleLines 单一实现 */
 export function buildBlockedRules(
   blockedDomains: string[],
   settings: Settings
 ): Contents {
   const out = emptyContents();
   blockedDomains.forEach((domain) => {
-    out.dnsmasq += `address=/${domain}/${settings.ipv4}\n`;
-    out.hosts += `${settings.ipv4} ${domain}\n`;
-    out.adguard += `||${domain}^\n`;
-    // Unbound: refuse 同时拒绝 A 与 AAAA（协议无关），无需单独处理 IPv6。
-    out.unbound += `local-zone: "${domain}" refuse\n`;
-    // Pi-hole (gravity 兼容格式)：0.0.0.0 domain
-    out.pihole += `0.0.0.0 ${domain}\n`;
-    // 纯域名列表
-    out.domains += `${domain}\n`;
-    // Bind RPZ：将域名与其子域均 CNAME 到根（.）实现拦截
-    out.bind += `${domain} CNAME .\n`;
-    out.bind += `*.${domain} CNAME .\n`;
-    // SmartDNS：address /domain/# 返回空地址（等效拦截）
-    out.smartdns += `address /${domain}/#\n`;
-    // Mosdns domain-set：domain: 匹配域名及其子域
-    out.mosdns += `domain:${domain}\n`;
-    // Clash Meta DNS 规则：DOMAIN-SUFFIX 命中后 reject
-    out.clash += `DOMAIN-SUFFIX,${domain},reject\n`;
-    // CoreDNS hosts 插件格式：0.0.0.0 domain
-    out.coredns += `0.0.0.0 ${domain}\n`;
-    if (settings.blockIPv6) {
-      out.dnsmasq += `address=/${domain}/${settings.ipv6}\n`;
-      out.hosts += `${settings.ipv6} ${domain}\n`;
-      out.coredns += `${settings.ipv6} ${domain}\n`;
+    for (const format of RULE_FORMATS) {
+      out[format] += blockedRuleLines(format, domain, settings);
     }
   });
   return out;
 }
 
-/** 自定义 DNS 的 9 格式规则（dnsmasq/hosts/adguard/pihole/smartdns 生效） */
+/** 自定义 DNS 的 11 格式规则（dnsmasq/hosts/adguard/pihole/smartdns/coredns 生效，其余返回空串） */
 export function buildCustomDnsRules(
   customDns: CustomDnsEntry[]
 ): Contents {
   const out = emptyContents();
   customDns.forEach((item) => {
-    out.dnsmasq += `address=/${item.domain}/${item.ip}\n`;
-    out.hosts += `${item.ip} ${item.domain}\n`;
-    out.adguard += `||${item.domain}^\n`;
-    // Pi-hole 自定义解析：ip domain
-    out.pihole += `${item.ip} ${item.domain}\n`;
-    // SmartDNS 自定义上游：server /domain/ip
-    out.smartdns += `server /${item.domain}/${item.ip}\n`;
-    // CoreDNS hosts 插件格式：ip domain（自定义解析生效）
-    out.coredns += `${item.ip} ${item.domain}\n`;
+    for (const format of RULE_FORMATS) {
+      out[format] += customDnsRuleLine(format, item.domain, item.ip);
+    }
   });
   return out;
 }

@@ -27,7 +27,3 @@ export const useSettings = () => {
     setSettings
   };
 };
-
-
-
-

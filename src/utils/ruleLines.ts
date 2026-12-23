@@ -1,4 +1,4 @@
-// src/utils/ruleLines.ts v3.22.4
+// src/utils/ruleLines.ts v3.22.14
 // 框架无关的规则行单一实现（T-AUD-M15）：运行时惰性生成器与构建期产物生成器共用。
 // 仅覆盖「黑名单 / 自定义 DNS」这两类两侧语义完全一致的行；白名单因发布产物
 // 兼容历史格式（pihole/bind 等带注释）仍由各侧保留适配层，避免改变既有产物字节。
@@ -33,7 +33,12 @@ export function blockedRuleLines(
     case 'domains':
       return `${domain}\n`;
     case 'bind':
-      return `${domain} CNAME .\n*.${domain} CNAME .\n`;
+      // 关闭「去除通配符」时输入可能已是 *.example.com：此前无条件拼 *.${domain}
+      // 会生成 *.*.example.com CNAME .（非法 RPZ 记录，区域文件加载报错）。
+      // 已有通配前缀时只输出一条，由该行自身表达子域语义。
+      return domain.startsWith('*.')
+        ? `${domain} CNAME .\n`
+        : `${domain} CNAME .\n*.${domain} CNAME .\n`;
     case 'smartdns':
       return `address /${domain}/#\n`;
     case 'mosdns':

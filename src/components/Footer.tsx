@@ -107,7 +107,3 @@ const Footer = React.memo(function Footer({
 });
 
 export default Footer;
-
-
-
-

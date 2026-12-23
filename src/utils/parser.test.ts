@@ -76,7 +76,3 @@ describe('sortDomains', () => {
     expect(domainLines).toEqual(['a.example.com', 'b.example.com', 'c.example.com']);
   });
 });
-
-
-
-

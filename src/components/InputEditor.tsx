@@ -46,7 +46,3 @@ const InputEditor: React.FC<InputEditorProps> = ({
 };
 
 export default InputEditor;
-
-
-
-

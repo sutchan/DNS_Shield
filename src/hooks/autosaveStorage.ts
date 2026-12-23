@@ -1,4 +1,4 @@
-// src/hooks/autosaveStorage.ts v3.22.0
+// src/hooks/autosaveStorage.ts v3.22.14
 // 自动保存存储层：以 IndexedDB 为主（突破 LocalStorage 5MB 上限，支撑超长规则列表），
 // 不可用时（SSR / 隐私模式 / 配额超限）自动降级 localStorage，保证功能不中断。
 // 读取时若 IndexedDB 尚无数据而 localStorage 存有旧草稿，会一次性迁移到 IndexedDB。
@@ -111,7 +111,10 @@ export const writeAutosave = async (text: string): Promise<AutosaveWriteResult> 
   const now = Date.now().toString();
   const stored = await idbSet(STORE_KV, AUTOSAVE_KEY, text);
   if (stored) {
-    await idbSet(STORE_KV, AUTOSAVE_TIME_KEY, now);
+    // 时间戳写入失败不应否定正文已保存，但也不能让旧时间戳留在原处：
+    // 读取侧优先取 IndexedDB，若旧值仍在会显示错误的时间。失败时用 localStorage 覆盖兜底。
+    const timeStored = await idbSet(STORE_KV, AUTOSAVE_TIME_KEY, now);
+    if (!timeStored) lsSet(AUTOSAVE_TIME_KEY, now);
     return { ok: true };
   }
   // 降级路径仅能承载 5MB：超长内容明确返回 oversize，不再静默丢弃

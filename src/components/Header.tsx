@@ -94,7 +94,3 @@ const Header: React.FC<HeaderProps> = ({ onOpenSettings }) => {
 };
 
 export default Header;
-
-
-
-

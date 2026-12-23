@@ -91,6 +91,3 @@ export interface Language {
   // 是否为从右到左书写语言（如阿拉伯语），用于切换 <html dir="rtl"> 布局。
   rtl?: boolean;
 }
-
-
-

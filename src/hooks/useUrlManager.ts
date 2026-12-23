@@ -1,4 +1,4 @@
-// src/hooks/useUrlManager.ts v3.22.4
+// src/hooks/useUrlManager.ts v3.22.14
 import { useState, useCallback } from 'react';
 import { fetchFromUrls, type FetchUrlsResult } from '../utils/fileUtils';
 import { fetchWithCache } from '../utils/cachedFetch';
@@ -105,7 +105,8 @@ export const useUrlManager = (
       return;
     }
 
-    setUrls((prev: string[]) => [...prev, url]);
+    // 同一 URL 重复添加会产生重复下载批次（多 URL 抓取时白耗带宽），此处去重
+    setUrls((prev: string[]) => (prev.includes(url) ? prev : [...prev, url]));
     setUrlInput('');
     showToast('urlAdded');
   }, [validateUrlInput, setUrls, setUrlInput, showToast]);
@@ -169,6 +170,3 @@ export const useUrlManager = (
     setUrls
   };
 };
-
-
-

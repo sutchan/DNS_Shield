@@ -188,7 +188,3 @@ describe('parseDomainLine', () => {
     expect(r2.domain).toBe('good.example.com');
   });
 });
-
-
-
-

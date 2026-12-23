@@ -31,6 +31,3 @@ export const config = {
 // 预设镜像数组类型（按优先级降序，首个为主源）
 export type PresetName = keyof typeof PRESET_MIRRORS;
 export const presetMirrors = PRESET_MIRRORS;
-
-
-
