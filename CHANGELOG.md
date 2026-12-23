@@ -5,7 +5,21 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-23（与 package.json v3.22.11 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-23（与 package.json v3.22.12 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.22.12] - 2026-12-23
+
+### Fixed
+- `public/category-index.txt` 恢复生成（T-REL-01 回归）：该文件在 `0d6b596`（数据回退至精选集）时被删除，而 CI data job 的非空断言、`smoke-openapi` 的 `/category-index.txt` 200 断言仍要求其存在，导致 `Data Integrity` → `Next.js Build` → `CI Gate` 连锁失败、Deploy/Release 被跳过（v3.22.8~v3.22.11 因此未发布，tag 停在 v3.22.7）
+- `scripts/gen-format-files.mjs` 生成分类索引并纳入 `ARTIFACT_FILES`（Release 资产清单）：真实命中上游者按 `aggregate-upstream.mjs` 的 5 个源写入，未命中任何上游的黑名单域名标为 `curated`（本地精选），索引始终覆盖全部黑名单域名；产物无日期行，可稳定参与 CI 漂移比对
+
+### Added
+- 第 6 个分类键 `curated`（`src/utils/domainCategory.ts` 与 16 个语言文件的 `category.curated`）：未运行聚合时分类筛选仍可用，当前全部黑名单域名归入该类；分类计数与筛选逻辑沿用既有实现，无新增分支
+
+### Changed
+- 语言键数 214 → 215（`scripts/locale-baseline.json` 同步刷新），`DEPLOYMENT` / `docs/README` / `SPEC` / `tasks` / `CHECKLIST` 中的键数指标同步校准
+- 文档：`04-api` 端点表与 §7.1 验证状态、`openapi.yaml` 的 `/category-index.txt` 描述、`SPEC` §11 数据文件说明改为「生成脚本保证全覆盖 + `curated` 兜底」
+- 版本同步：`package.json`（权威源）/ `package-lock.json`(2 处) / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 11 个规则产物头统一至 v3.22.12
 
 ## [3.22.11] - 2026-12-23
 

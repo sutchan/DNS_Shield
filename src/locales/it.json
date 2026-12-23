@@ -220,7 +220,8 @@
     "easylist": "EasyList",
     "neohosts": "neoHosts",
     "stevenblack": "StevenBlack",
-    "youslist": "YouSList"
+    "youslist": "YouSList",
+    "curated": "Selezionati"
   },
   "refreshPreview": "Aggiorna anteprima",
   "urlImportToggle": "Importa URL",

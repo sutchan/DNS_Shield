@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-25T10:05:02.994Z",
+  "generatedAt": "2026-12-23T06:35:02.497Z",
   "source": "src/locales/zh-cn.json",
-  "keyCount": 214,
+  "keyCount": 215,
   "keys": [
     "aboutLink",
     "addUrl",
@@ -15,6 +15,7 @@
     "blockIPv6",
     "builtinAd",
     "category.adguard",
+    "category.curated",
     "category.easylist",
     "category.neohosts",
     "category.stevenblack",

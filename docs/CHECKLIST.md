@@ -1,6 +1,6 @@
 # 质量检查清单
 
-> 最后审查：2026-11-27（与 package.json v3.22.11 对齐；第十九轮 UI 改进新增可读性与对比度、CTA 与统计口径、引导与 FAQ 折叠等验收项；第十八轮全量文档核查同步组件/依赖删除与 CI npm 门禁、语言/主题切换位置；冻结快照按声明保留） · 文档集版本：v3.22.10
+> 最后审查：2026-11-27（与 package.json v3.22.12 对齐；第十九轮 UI 改进新增可读性与对比度、CTA 与统计口径、引导与 FAQ 折叠等验收项；第十八轮全量文档核查同步组件/依赖删除与 CI npm 门禁、语言/主题切换位置；冻结快照按声明保留） · 文档集版本：v3.22.10
 > 权威级别：发布验收规范 · 任务状态见 `docs/tasks.md`，本文只作逐项核验、不维护任务条目。
 
 ## 目录
@@ -26,7 +26,7 @@
 node scripts/check-root-clean.mjs      # 根目录洁净度
 node scripts/sync-facts.mjs --check    # 12 处版本展示位
 npm run check:doc-facts                # 套件/用例、键数、域名数、展示位、超行数、格式数
-npm run check:locales                  # 16 语 / 214 递归键
+npm run check:locales                  # 16 语 / 215 递归键
 npm run check:container-ids            # 容器元素语义化 id
 npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检
 node scripts/check-openapi.mjs         # OpenAPI 7 路径

@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-23（与 package.json v3.22.11 对齐） · 文档集版本：v3.22.11
+> 最后审查：2026-12-23（与 package.json v3.22.12 对齐） · 文档集版本：v3.22.12
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`prototype/`、`public/brand-colors.md`、`docs/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源（历史 fork 托管） | https://github.com/sutchan/DNS_Shield（raw 预设源，见 §9.3，勿改） |
 | 演示地址 | https://dns.ewuse.com/ |
-| 当前版本 | v3.22.11 |
+| 当前版本 | v3.22.12 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/count-domains.mjs` 实算；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 14 + React 18 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -361,7 +361,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.22.11 |
+| 版本号 | 3.22.12 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -503,7 +503,7 @@ dns-shield/
 ```bash
 node scripts/check-root-clean.mjs      # 根目录临时文件洁净度
 node scripts/sync-facts.mjs --check    # 12 处文档版本展示位
-npm run check:locales                     # 16 语 / 214 键一致
+npm run check:locales                     # 16 语 / 215 键一致
 npm run check:container-ids            # 容器元素语义化 id
 npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检
 node scripts/count-domains.mjs         # 域名计数（改动 domains.txt 时）
@@ -609,7 +609,7 @@ GitHub Release 由 CI 自动发布，不要求手动打 tag。当 `main` 分支�
 - 需要定期更新规则以应对新广告形式
 - **锁文件与 `.npmrc`（原 BLOCKER，v3.19.0 审计 B-01，2026-11-25 已修复）**：`package-lock.json` 为唯一锁文件（`pnpm-lock.yaml` 已删除，统一 npm）；`.npmrc` 已恢复并启用 `engine-strict=true`（npm 场景不适用 `package-manager-strict`）。CI 以 `npm ci` 安装并在 setup 复合动作中显式断言锁文件存在。历史问题证据见 `docs/AUDIT-REPORT-v3.19.0.md`（冻结快照）；当前状态以本节为准。
 - **Service Worker 注册（原未启用，2026-11-25 已修复）**：`src/components/ServiceWorkerRegistrar.tsx` 在生产环境注册 `/service-worker.js`（dev 跳过以免 HMR 命中旧缓存），缓存白名单仍由 SW 自管；§12.2 的策略现为已生效行为。
-- **`public/category-index.txt`（原未入库，2026-11-25 已修复）**：已从真实聚合分支恢复该文件，`aggregate.yml` 的 `add-paths` 显式列出、`release.yml` 资产清单与 zip 均包含，CI data job 增非空断言；线上分类筛选不再 404。
+- **`public/category-index.txt`（原未入库，2026-11-25 已修复；2026-12-23 补精选兜底）**：`aggregate.yml` 的 `add-paths` 显式列出、`release.yml` 资产清单与 zip 均包含，CI data job 增非空断言。数据回退到精选集后由 `scripts/gen-format-files.mjs` 保证索引覆盖全部黑名单域名——真实命中上游者按聚合源写入，未命中任何上游者标为 `curated`（本地精选，与前端 `CategoryKey` 一致），因此索引不会因未跑聚合而空缺，线上分类筛选不再 404。
 
 ## 12. 安全规范
 

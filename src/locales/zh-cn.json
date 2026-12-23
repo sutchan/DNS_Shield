@@ -220,7 +220,8 @@
     "easylist": "EasyList",
     "neohosts": "neoHosts",
     "stevenblack": "StevenBlack",
-    "youslist": "YouSList"
+    "youslist": "YouSList",
+    "curated": "精选"
   },
   "refreshPreview": "刷新预览",
   "urlImportToggle": "URL 导入",

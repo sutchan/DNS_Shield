@@ -1,6 +1,6 @@
 # 04 API 接口文档
 
-> 最后审查：2026-12-23（与 package.json v3.22.11 对齐） · 文档集版本：v3.22.11
+> 最后审查：2026-12-23（与 package.json v3.22.12 对齐） · 文档集版本：v3.22.12
 > 权威级别：权威说明 · 事实源：`src/app/` 路由与 `public/` 产物；机器可读定义见 [openapi.yaml](./openapi.yaml)（OpenAPI 3.1.0），离线校验 `node scripts/check-openapi.mjs`。
 
 ## 目录
@@ -33,7 +33,7 @@
 | `/robots.txt` | GET | `src/app/robots.ts` | `text/plain` | 爬虫规则，声明 sitemap 与生成式引擎准入 |
 | `/sitemap.xml` | GET | `src/app/sitemap.ts` | `application/xml` | 站点地图，仅含 `/` 与 `/about/`（锚点 URL 已移除） |
 | `/llms.txt` | GET | `src/app/llms.txt/route.ts` | `text/plain; charset=utf-8` | 面向生成式引擎的站点简报，构建期静态预渲染 |
-| `/category-index.txt` | GET | `public/` 静态文件 | `text/plain` | 域名分类索引（`<source> <domain>`），供分类筛选使用，已纳入 aggregate / release / CI 清单 |
+| `/category-index.txt` | GET | `public/` 静态文件 | `text/plain` | 域名分类索引（`<source> <domain>`），供分类筛选使用；由 `scripts/gen-format-files.mjs` 保证覆盖全部黑名单域名，未命中任何上游源者标为 `curated`（本地精选），已纳入 aggregate / release / CI 清单 |
 | `/domains.txt` 等 12 个规则文件 | GET | `public/` 静态文件 | `text/plain` / `application/octet-stream` | 1 个数据源 + 11 个派生产物，均可作为订阅 URL 使用；`domains.txt` 为唯一事实来源 |
 
 ## 3. 端点详情
@@ -102,7 +102,7 @@ curl -fsSL https://dns.ewuse.com/robots.txt
 curl -fsSL https://dns.ewuse.com/sitemap.xml
 curl -fsSL https://dns.ewuse.com/llms.txt | head -n 20
 
-# 分类索引（每行 = 上游来源 + 域名，供前端分类筛选）
+# 分类索引（每行 = 来源 + 域名；来源为 5 个上游之一，或 curated 表示本地精选）
 curl -fsSL https://dns.ewuse.com/category-index.txt | head -n 5
 ```
 
@@ -149,12 +149,12 @@ curl -fsSL https://dns.ewuse.com/category-index.txt | head -n 5
 
 [openapi.yaml](./openapi.yaml) 遵循 OpenAPI 3.1.0：包含 `info`（版本与许可）、`servers`（生产 / 本地）、`paths`（7 条真实端点：2 页面 + 3 元数据 + 分类索引 + 规则文件模板）、`components.schemas`（纯文本 / XML / HTML 响应体）与 `components.responses`（404 / 403 / 429 / 5XX 标准错误）。`node scripts/check-openapi.mjs` 已纳入 CI data job，校验版本一致性、`operationId` 唯一与本地 `$ref` 可解析。由于无业务 API，文档中**没有** `requestBody`、认证 scheme 或业务错误码 schema；这是有意为之，不是遗漏。
 
-### 7.1 验证状态与边界（v3.22.11 · 2026-12-23）
+### 7.1 验证状态与边界（v3.22.12 · 2026-12-23）
 
 | 项 | 当前状态 |
 |----|----------|
-| 规范校验 | `node scripts/check-openapi.mjs` 实跑：7 路径 / 7 操作，版本 3.22.10，通过 |
+| 规范校验 | `node scripts/check-openapi.mjs` 实跑：7 路径 / 7 操作，版本 3.22.12，通过 |
 | 契约冒烟 | `npm run check:api-contract` 对 7 端点发本地请求，断言状态码 200 与 `Content-Type`，已接入 CI build job |
-| 已实现能力 | `/category-index.txt` 域名分类索引（`<source> <domain>`）已纳入 aggregate / release / CI 清单，缺失时前端控件降级隐藏 |
+| 已实现能力 | `/category-index.txt` 域名分类索引（`<source> <domain>`）已纳入 aggregate / release / CI 清单；数据回退到精选集后由 `gen-format-files.mjs` 为未命中上游的黑名单补 `curated` 行，索引始终覆盖全部黑名单域名，分类控件保持可用 |
 | 已知边界 | 无业务 REST API、无认证与自定义错误码；`robots.txt` 的 `Disallow: /api/` 是声明性路径，不代表存在该接口；规则文件内容由浏览器本地生成，服务端只提供静态文件 |
 | 端点变更规则 | 新增 / 修改 HTTP 端点须先改代码，再同步本文与 `openapi.yaml`，并在 `docs/tasks.md` 登记；不得两处手写不同域名或版本 |

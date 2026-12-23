@@ -3,8 +3,8 @@
 // 不引入任何虚构类别或估算数据。上游清单见 scripts/aggregate-upstream.mjs。
 // 每个上游源对应一个可解释的语义分类，用户可据此打标、筛选与选择性导出。
 
-/** 分类键：与上游源一一对应 */
-export type CategoryKey = 'adguard' | 'easylist' | 'neohosts' | 'stevenblack' | 'youslist';
+/** 分类键：5 个上游源 + 1 个本地精选（未命中任何上游的人工维护黑名单） */
+export type CategoryKey = 'adguard' | 'easylist' | 'neohosts' | 'stevenblack' | 'youslist' | 'curated';
 
 /** 分类定义（labelKey 为 i18n 键，由 UI 层翻译） */
 export interface CategoryDefinition {
@@ -20,7 +20,10 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
   { key: 'easylist', labelKey: 'category.easylist', note: 'EasyList 广告与跟踪规则' },
   { key: 'neohosts', labelKey: 'category.neohosts', note: 'neoHosts 广告域名库' },
   { key: 'stevenblack', labelKey: 'category.stevenblack', note: 'StevenBlack 统一广告 hosts' },
-  { key: 'youslist', labelKey: 'category.youslist', note: 'YouSList 主机与广告列表' }
+  { key: 'youslist', labelKey: 'category.youslist', note: 'YouSList 主机与广告列表' },
+  // 本地精选：仓库内人工维护的 domains.txt 条目，未命中任何上游源时归入此类。
+  // 依据为 category-index.txt 中真实写入的 `<source> <domain>` 行，不虚构分类。
+  { key: 'curated', labelKey: 'category.curated', note: '本地精选 / 人工维护黑名单' }
 ] as const;
 
 /** 分类键集合 */
