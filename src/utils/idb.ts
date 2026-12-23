@@ -1,4 +1,4 @@
-// src/utils/idb.ts v3.22.0
+// src/utils/idb.ts v3.23.2
 // 轻量 IndexedDB 封装：Promise 化读写，供自动保存与远程规则源缓存使用。
 // 设计要点：
 //   - 非浏览器环境（SSR）、隐私模式或配额禁用时统一降级为 null，由调用方回退 localStorage；
@@ -76,14 +76,17 @@ export const idbGet = async <T>(storeName: string, key: string): Promise<T | nul
   });
 };
 
-/** 写入键值；成功返回 true，配额超限等失败返回 false（调用方据此降级） */
-export const idbSet = async (storeName: string, key: string, value: unknown): Promise<boolean> => {
+/** 执行写事务：事务完成返回 true，出错 / 中止 / 不可用统一降级为 false（永不 reject） */
+const runWriteTx = async (
+  storeName: string,
+  mutate: (store: IDBObjectStore) => void
+): Promise<boolean> => {
   const db = await openDb();
   if (!db) return false;
   return new Promise<boolean>((resolve) => {
     try {
       const tx = db.transaction(storeName, 'readwrite');
-      tx.objectStore(storeName).put(value, key);
+      mutate(tx.objectStore(storeName));
       tx.oncomplete = () => resolve(true);
       tx.onerror = () => resolve(false);
       tx.onabort = () => resolve(false);
@@ -93,22 +96,13 @@ export const idbSet = async (storeName: string, key: string, value: unknown): Pr
   });
 };
 
+/** 写入键值；成功返回 true，配额超限等失败返回 false（调用方据此降级） */
+export const idbSet = (storeName: string, key: string, value: unknown): Promise<boolean> =>
+  runWriteTx(storeName, (store) => store.put(value, key));
+
 /** 删除键值；成功返回 true */
-export const idbDelete = async (storeName: string, key: string): Promise<boolean> => {
-  const db = await openDb();
-  if (!db) return false;
-  return new Promise<boolean>((resolve) => {
-    try {
-      const tx = db.transaction(storeName, 'readwrite');
-      tx.objectStore(storeName).delete(key);
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = () => resolve(false);
-      tx.onabort = () => resolve(false);
-    } catch {
-      resolve(false);
-    }
-  });
-};
+export const idbDelete = (storeName: string, key: string): Promise<boolean> =>
+  runWriteTx(storeName, (store) => store.delete(key));
 
 /** 仅供测试：重置连接单例，避免用例间共享连接 */
 export const __resetIdbForTest = (): void => {

@@ -1,4 +1,4 @@
-// src/components/Footer.tsx v3.22.2
+// src/components/Footer.tsx v3.23.2
 // v3.20.0：新增「关于与 FAQ」入口，指向 /about/ 独立事实页。
 // v3.22.2：页脚排版重构——链接按「站内帮助 / 项目社区」分组，版本与构建号独立第二行。
 'use client';
@@ -11,6 +11,15 @@ interface FooterProps {
   version?: string;
   onOpenGuide?: () => void;
 }
+
+/** 外部链接箭头图标（GitHub / 更新日志共用） */
+const ExternalLinkIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+    <polyline points="15 3 21 3 21 9"></polyline>
+    <line x1="10" y1="14" x2="21" y2="3"></line>
+  </svg>
+);
 
 const Footer = React.memo(function Footer({
   version = APP_VERSION,
@@ -59,11 +68,7 @@ const Footer = React.memo(function Footer({
               title={t.starPrompt}
             >
               GitHub
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
+              <ExternalLinkIcon />
             </a>
             <a
               href="https://github.com/sutchan/DNS_Shield/blob/main/CHANGELOG.md"
@@ -74,11 +79,7 @@ const Footer = React.memo(function Footer({
               aria-label={t.changelogLinkAria}
             >
               {t.changelogLabel ?? '更新日志'}
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
+              <ExternalLinkIcon />
             </a>
             <a
               href="https://github.com/sutchan/DNS_Shield"

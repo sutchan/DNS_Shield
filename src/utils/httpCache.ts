@@ -1,8 +1,8 @@
-// src/utils/httpCache.ts v3.22.0
+// src/utils/httpCache.ts v3.23.2
 // 远程规则源的增量缓存：记录正文 + ETag + 抓取时间，
 // 供条件请求（If-None-Match）复用与离线兜底，避免重复下载大体量规则文件。
 
-import { idbGet, idbSet, idbDelete, STORE_HTTP } from './idb';
+import { idbGet, idbSet, STORE_HTTP } from './idb';
 
 export interface HttpCacheRecord {
   text: string;
@@ -40,6 +40,3 @@ export const putCachedResponse = async (
   etag: string | null
 ): Promise<boolean> =>
   idbSet(STORE_HTTP, url, { text, etag, fetchedAt: Date.now() } satisfies HttpCacheRecord);
-
-/** 清除指定 URL 的缓存（内容失效或用户主动刷新时使用） */
-export const clearCachedResponse = (url: string): Promise<boolean> => idbDelete(STORE_HTTP, url);

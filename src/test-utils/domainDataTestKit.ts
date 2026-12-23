@@ -1,4 +1,4 @@
-// src/test-utils/domainDataTestKit.ts v3.22.0
+// src/test-utils/domainDataTestKit.ts v3.23.2
 // useDomainData 测试套件共享装置：mock 实例与异步辅助函数。
 // 为满足单文件 ≤200 行约束，原 useDomainData.test.ts 按关注点拆分为
 // parse / sources / actions 三个测试文件，共用本装置。
@@ -24,7 +24,7 @@ export const readAutosaveMock = vi.mocked(readAutosave);
 export const readAutosaveTimeMock = vi.mocked(readAutosaveTime);
 
 /** 造一份合法草稿（非空字符串），其余一律判为非法 */
-export const withValidAutosave = (): void => {
+const withValidAutosave = (): void => {
   isValidAutosaveMock.mockImplementation((v): v is string => typeof v === 'string' && v.length > 0);
 };
 

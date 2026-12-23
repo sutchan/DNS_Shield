@@ -1,4 +1,4 @@
-// src/components/RuleTesterModal.tsx v3.20.1
+// src/components/RuleTesterModal.tsx v3.23.2
 // 域名拦截匹配独立测试弹窗：支持实时输入任意域名或 URL 进行规则匹配分析
 'use client';
 import * as React from 'react';
@@ -9,6 +9,7 @@ import { Input } from './ui/Input';
 import { ParsedData } from '../types';
 import { matchDomainRule, RuleMatchResult } from '../utils/ruleMatcher';
 import { useModalA11y } from '../hooks/useModalA11y';
+import { useModalExitMount } from '../hooks/useModalExitMount';
 
 interface RuleTesterModalProps {
   open: boolean;
@@ -18,22 +19,9 @@ interface RuleTesterModalProps {
 
 export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose, parsedData }) => {
   const t = useT();
-  const [mounted, setMounted] = React.useState(open);
+  const mounted = useModalExitMount(open);
   const [queryInput, setQueryInput] = React.useState('');
   const [matchResult, setMatchResult] = React.useState<RuleMatchResult | null>(null);
-
-  // 关闭后延迟卸载以播放退出动画
-  React.useEffect(() => {
-    if (open) {
-      // 退出动画固有模式：open 变 true 时必须立即置 mounted，
-      // 但 open 变 false 后还要保留 200ms 才卸载，纯派生值无法表达这段延迟期。
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- 退出动画延迟卸载，纯派生值无法表达
-      setMounted(true);
-      return;
-    }
-    const timer = setTimeout(() => setMounted(false), 200);
-    return () => clearTimeout(timer);
-  }, [open]);
 
   // v3.20.1：统一无障碍 hook —— 焦点陷阱 + 关闭后焦点恢复（诊断 P1-6）
   const { dialogRef, closeBtnRef } = useModalA11y(open, onClose);

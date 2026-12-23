@@ -1,4 +1,4 @@
-// src/components/GuideModal.tsx v3.20.1
+// src/components/GuideModal.tsx v3.23.2
 // 使用指南独立弹窗（对齐原型 #guide-modal52：页脚 linkGuide 触发）
 'use client';
 import * as React from 'react';
@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { useT } from '../context/AppContext';
 import { Button } from './ui/Button';
 import { useModalA11y } from '../hooks/useModalA11y';
+import { useModalExitMount } from '../hooks/useModalExitMount';
 
 interface GuideModalProps {
   open: boolean;
@@ -14,20 +15,7 @@ interface GuideModalProps {
 
 const GuideModal: React.FC<GuideModalProps> = ({ open, onClose }) => {
   const t = useT();
-  const [mounted, setMounted] = React.useState(open);
-
-  // 关闭后延迟卸载以播放退出动画
-  React.useEffect(() => {
-    if (open) {
-      // 退出动画固有模式：open 变 true 时必须立即置 mounted，
-      // 但 open 变 false 后还要保留 200ms 才卸载，纯派生值无法表达这段延迟期。
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- 退出动画延迟卸载，纯派生值无法表达
-      setMounted(true);
-      return;
-    }
-    const timer = setTimeout(() => setMounted(false), 200);
-    return () => clearTimeout(timer);
-  }, [open]);
+  const mounted = useModalExitMount(open);
 
   // v3.20.1：统一无障碍 hook —— 滚动锁 + Esc（栈顶）+ 焦点陷阱 + 关闭后焦点恢复（诊断 P1-6）
   const { dialogRef, closeBtnRef } = useModalA11y(open, onClose);

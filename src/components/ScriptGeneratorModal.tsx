@@ -1,4 +1,4 @@
-// src/components/ScriptGeneratorModal.tsx v3.22.4
+// src/components/ScriptGeneratorModal.tsx v3.23.2
 // 路由器与 DNS 守护进程同步脚本生成弹窗
 'use client';
 import * as React from 'react';
@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { copyToClipboard } from '../utils/fileUtils';
 import { generateRouterScript, RouterScriptTarget } from '../utils/scriptGenerator';
 import { useModalA11y } from '../hooks/useModalA11y';
+import { useModalExitMount } from '../hooks/useModalExitMount';
 
 interface ScriptGeneratorModalProps {
   open: boolean;
@@ -18,22 +19,9 @@ interface ScriptGeneratorModalProps {
 
 export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open, onClose, showToast }) => {
   const t = useT();
-  const [mounted, setMounted] = React.useState(open);
+  const mounted = useModalExitMount(open);
   const [target, setTarget] = React.useState<RouterScriptTarget>('openwrt');
   const [copied, setCopied] = React.useState(false);
-
-  // 关闭后延迟卸载以播放退出动画
-  React.useEffect(() => {
-    if (open) {
-      // 退出动画固有模式：open 变 true 时必须立即置 mounted，
-      // 但 open 变 false 后还要保留 200ms 才卸载，纯派生值无法表达这段延迟期。
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- 退出动画延迟卸载，纯派生值无法表达
-      setMounted(true);
-      return;
-    }
-    const timer = setTimeout(() => setMounted(false), 200);
-    return () => clearTimeout(timer);
-  }, [open]);
 
   // v3.20.1：统一无障碍 hook —— 焦点陷阱 + 关闭后焦点恢复（诊断 P1-6）
   const { dialogRef, closeBtnRef } = useModalA11y(open, onClose);

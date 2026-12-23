@@ -1,4 +1,4 @@
-// src/context/AppContext.tsx v3.9.0
+// src/context/AppContext.tsx v3.23.2
 // 应用级上下文：集中提供跨层共享的只读数据（当前为 i18n 翻译 t），
 // 避免将 t 逐层透传（prop drilling）到每个子组件，降低耦合。
 'use client';
@@ -22,7 +22,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ value, children }) => 
 );
 
 /** 读取应用上下文，未包裹 Provider 时抛错，便于早期发现使用错误 */
-export const useAppContext = (): AppContextValue => {
+const useAppContext = (): AppContextValue => {
   const ctx = React.useContext(AppContext);
   if (!ctx) {
     throw new Error('useAppContext 必须在 <AppProvider> 内使用');

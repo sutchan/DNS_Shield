@@ -1,4 +1,4 @@
-// src/utils/domainPrimitives.ts v3.22.0
+// src/utils/domainPrimitives.ts v3.23.2
 // 域名/IP 校验与规范化原始能力，供 domainValidator 编排及各格式解析器复用。
 // 解析结果类型 ParseResult/ParseStats 统一在 types/formats.ts 定义，此处仅做类型引用。
 
@@ -14,7 +14,7 @@ const IPV4_REGEX = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d
  * 规则：最多一个 `::`；按组拆分后每组 1~4 位十六进制；
  * 尾部 IPv4 折算 2 组；无压缩时必须恰好 8 组，有压缩时少于 8 组。
  */
-export const isValidIpv6 = (ip: string): boolean => {
+const isValidIpv6 = (ip: string): boolean => {
   if (!ip || ip.includes(':::') || ip.split('::').length > 2) return false;
   let tail = ip;
   let ipv4Groups = 0;
