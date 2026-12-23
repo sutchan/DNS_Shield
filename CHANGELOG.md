@@ -5,9 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-23（与 package.json v3.23.1 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-23（与 package.json v3.23.2 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
 > **发布空档说明（v3.22.8 ~ v3.22.11）**：这四个版本号存在于代码与文档中，但**没有对应的 git tag 与 GitHub Release**，不要按"已发布"引用。原因：`public/category-index.txt` 在 `0d6b596`（数据回退至精选集）时被删除，而 CI 的 data job 非空断言与 `smoke-openapi` 的 `/category-index.txt` 200 断言仍要求其存在，导致 `Data Integrity` → `Next.js Build` → `CI Gate` 连锁失败，Deploy 与 Release 因此被跳过，最后一个成功发布是 `v3.22.7`。该问题已在 `v3.22.12` 修复（生成脚本保证索引覆盖全部黑名单域名、未命中上游者标 `curated`）并完成发布，发布链路随之恢复。
+
+## [3.23.2] - 2026-12-23
+
+### Refactored
+- 代码冗余清理（外部行为不变）：`src/app/page.tsx` 移除未使用的 `React` 导入；`src/utils/httpCache.ts` 移除无调用方的 `clearCachedResponse` 及 `idbDelete` 导入；`src/context/AppContext.tsx`、`src/utils/domainPrimitives.ts`、`src/test-utils/domainDataTestKit.ts` 三个仅内部使用的导出收敛为私有
+- 重复实现合并：`src/utils/idb.ts` 提取 `runWriteTx` 统一 `idbSet` / `idbDelete` 写事务；新增 `src/hooks/useModalExitMount.ts` 替换三个弹窗中相同的 200ms 退出挂载 effect；`src/components/Footer.tsx` 提取 `ExternalLinkIcon` 复用两处相同 SVG；`src/test-utils/rulesGeneratorTestKit.ts` 由 `rulesTestKit.baseSettings` 派生而非重复 22 行配置
+
+### Changed
+- 版本同步：`package.json`（权威源）/ `package-lock.json` / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 11 个规则产物头统一至 v3.23.2
 
 ## [3.23.1] - 2026-12-23
 
