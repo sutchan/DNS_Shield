@@ -1,6 +1,6 @@
 # 04 API 接口文档
 
-> 最后审查：2026-12-21（与 package.json v3.22.10 对齐） · 文档集版本：v3.22.10
+> 最后审查：2026-12-23（与 package.json v3.22.11 对齐） · 文档集版本：v3.22.11
 > 权威级别：权威说明 · 事实源：`src/app/` 路由与 `public/` 产物；机器可读定义见 [openapi.yaml](./openapi.yaml)（OpenAPI 3.1.0），离线校验 `node scripts/check-openapi.mjs`。
 
 ## 目录
@@ -149,7 +149,7 @@ curl -fsSL https://dns.ewuse.com/category-index.txt | head -n 5
 
 [openapi.yaml](./openapi.yaml) 遵循 OpenAPI 3.1.0：包含 `info`（版本与许可）、`servers`（生产 / 本地）、`paths`（7 条真实端点：2 页面 + 3 元数据 + 分类索引 + 规则文件模板）、`components.schemas`（纯文本 / XML / HTML 响应体）与 `components.responses`（404 / 403 / 429 / 5XX 标准错误）。`node scripts/check-openapi.mjs` 已纳入 CI data job，校验版本一致性、`operationId` 唯一与本地 `$ref` 可解析。由于无业务 API，文档中**没有** `requestBody`、认证 scheme 或业务错误码 schema；这是有意为之，不是遗漏。
 
-### 7.1 验证状态与边界（v3.22.10 · 2026-12-21）
+### 7.1 验证状态与边界（v3.22.11 · 2026-12-23）
 
 | 项 | 当前状态 |
 |----|----------|

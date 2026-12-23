@@ -5,7 +5,17 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-21（与 package.json v3.22.10 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-23（与 package.json v3.22.11 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.22.11] - 2026-12-23
+
+### Added
+- `.node-version`（`24.24.0`）：与 `package.json` 的 `engines: >=24.15.0 <25` 对齐的版本提示文件，供 fnm / nvm 进入目录自动切换运行时；`scripts/check-root-clean.mjs` 白名单同步登记该文件，避免根目录洁净度门禁把它判为散落条目（与已被忽略的 `.nvmdrc` 区分）
+
+### Changed
+- 仓库整洁度：清理本地未入库产物体积约 263MB——`.tmp/`（165.9MB，含一次性下载的 node24 运行时、`next-build-backup-*` 旧构建备份与 11 月调试日志）、`.next/`（96.2MB）、`coverage/`（0.8MB）；以 `npm run tmp:clean` 逐文件清理规避 IDE 删除钩子超时。受控文件零改动，`prototype/`、`docs/AUDIT-REPORT-v3.19.0.md`、`docs/STRUCTURE-REVIEW.md` 按冻结快照声明保留
+- 本地运行环境：fnm 1.39.0 + Node v24.24.0 + npm 11.21.3 设为默认，用户 PATH / `FNM_DIR` 持久化，PowerShell 5.1 与 7 双 profile 初始化；沙箱内置 Node 22 不再满足 `engines` 约束，本地门禁改由 Node 24 执行
+- 版本同步：`package.json`（权威源）/ `package-lock.json`(2 处) / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 11 个规则产物头统一至 v3.22.11
 
 ## [3.22.10] - 2026-12-21
 

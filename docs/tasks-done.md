@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-21T22:15:00+08:00**。第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
+> **本次同步时间戳：2026-12-23T13:40:00+08:00**。第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.11。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -561,3 +561,19 @@
 | 版本校准 | `package.json` / `package-lock.json`(2 处) / `src/config/version.ts` 升至 3.22.10；`sync-facts.mjs` 同步 12 处文档展示位；`gen-format-files.mjs` 重建 11 个规则产物头（644 个唯一域名）；`CHANGELOG.md` 增 `## [3.22.10] - 2026-12-21` | `sync-facts --check` 显示「与 package.json(3.22.10) 一致」；`check-openapi` 版本 3.22.10 通过；`check-locales` 16 语 / 214 键通过 | 版本三源与产物单一来源不漂移 |
 
 验收实跑（2026-12-21）：`tsc --noEmit` 0、`next lint` 无告警、`check-container-ids` 通过、`check-task-drift` 通过、`check-locales` 16 语 214 键通过、`check-root-clean` 通过、`check-security-headers` 8 项通过、`sync-facts --check` 通过、`check-openapi` 通过、`count-domains` 877（黑 645 / 白 232）；全量 `vitest run` 61 套件 / 381 用例（单套件并行负载下 `i18n.test.ts` 的异步加载用例曾 5s 超时，单独重跑 328ms 通过，判定为环境抖动）。
+
+---
+
+## 十四、2026-12-23 环境与仓库整洁度归档（v3.22.11）
+
+本轮来源：仓库冗余审查（非产品功能改动）——清理本地构建/临时产物并把本地 Node 运行时固定到项目要求版本，`docs/tasks.md` 未完成任务维持 0 项。
+
+| 交付项 | 实现 | 验证 |
+|---|---|---|
+| 冗余产物清理 | `npm run tmp:clean` 清空 `.tmp/`（含一次性下载的 node24 运行时、旧构建备份 `next-build-backup-*` 与 11 月调试日志），并清除 `.next/`、`coverage/` | 合计回收约 263MB（`.tmp` 165.9 / `.next` 96.2 / `coverage` 0.8）；324 个受控文件零改动，`git status` 干净 |
+| 审查结论 | 受控文件无 `*.bak/old/copy` 类残留；`prototype/`、`docs/AUDIT-REPORT-v3.19.0.md`、`docs/STRUCTURE-REVIEW.md` 为声明式冻结快照，按声明保留 | `check-root-clean` / `check-task-drift` / `check-doc-facts` 通过 |
+| 本地 Node 运行时 | fnm 1.39.0（`%LOCALAPPDATA%\fnm`）+ Node v24.24.0 + npm 11.21.3 设为 default；用户 PATH、`FNM_DIR`、PowerShell 5.1 / 7 双 profile 持久化 | 新终端 `node -v` = v24.24.0；Node 24 下 `check-container-ids`（39 tsx）、`check-locales`（16 语 214 键）、`tsc --noEmit` 全绿 |
+| 版本提示入库 | 新增 `.node-version`（24.24.0，与 `engines: >=24.15.0 <25` 对齐）；`scripts/check-root-clean.mjs` 白名单登记该文件 | 登记前门禁报「文件 ".node-version" 不应出现在仓库根目录」，登记后通过 |
+| 版本校准 | `package.json` / `package-lock.json`(2 处) / `src/config/version.ts` 升至 3.22.11；`sync-facts.mjs` 同步 12 处文档展示位；`gen-format-files.mjs` 重建 11 个规则产物头 | `sync-facts --check`、`check-openapi`（7 路径 / 7 操作）、`check-doc-facts`（61 套件 / 381 用例、877 域名、12 格式）通过 |
+
+验收实跑（2026-12-23）：`check-root-clean` / `check-task-drift` / `check-container-ids` / `check-locales` / `sync-facts --check` / `check-doc-facts` / `tsc --noEmit` 全绿；`count-domains` 877（黑 645 / 白 232）。本轮未执行 `npm run build`，构建与打包按约定交由 CI。
