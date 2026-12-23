@@ -14,7 +14,7 @@ type ShowToast = (key: string, params?: { [key: string]: string | number }) => v
 interface DomainSourceArgs {
   setSourceInput: React.Dispatch<React.SetStateAction<string>>;
   parseSourceData: (text?: string) => void;
-  lineNumbersRef: React.RefObject<HTMLDivElement>;
+  lineNumbersRef: React.RefObject<HTMLDivElement | null>;
   sourceInputRef: React.MutableRefObject<string>;
   autosaveRestoredRef: React.MutableRefObject<boolean>;
   showToastRef: React.MutableRefObject<ShowToast>;
@@ -67,6 +67,9 @@ export const useDomainSources = ({
   }, [loadLocalDomains, autosaveRestoredRef, sourceInputRef, showToastRef]);
 
   useEffect(() => {
+    // 异步数据获取：loadDomainData 内所有 setState 都发生在 await 之后，
+    // 不会造成同步级联渲染；规则对 Promise 边界无法判定。
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- setState 在 await 之后
     loadDomainData();
   }, [loadDomainData]);
 

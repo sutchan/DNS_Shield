@@ -25,6 +25,9 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
   // 关闭后延迟卸载以播放退出动画
   React.useEffect(() => {
     if (open) {
+      // 退出动画固有模式：open 变 true 时必须立即置 mounted，
+      // 但 open 变 false 后还要保留 200ms 才卸载，纯派生值无法表达这段延迟期。
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 退出动画延迟卸载，纯派生值无法表达
       setMounted(true);
       return;
     }

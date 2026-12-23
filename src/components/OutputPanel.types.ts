@@ -13,8 +13,8 @@ export interface OutputPanelProps {
   parsedData: ParsedData;
   /** 分类过滤后的数据，用于统计口径与产物一致 */
   effectiveData?: ParsedData;
-  outputPreviewRef: React.RefObject<HTMLDivElement>;
-  outputLineNumbersRef: React.RefObject<HTMLDivElement>;
+  outputPreviewRef: React.RefObject<HTMLDivElement | null>;
+  outputLineNumbersRef: React.RefObject<HTMLDivElement | null>;
   setFormat: (format: FormatType) => void;
   generateRules: () => void;
   downloadOutput: () => void;

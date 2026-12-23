@@ -5,9 +5,38 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-23（与 package.json v3.22.14 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-23（与 package.json v3.23.0 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
 > **发布空档说明（v3.22.8 ~ v3.22.11）**：这四个版本号存在于代码与文档中，但**没有对应的 git tag 与 GitHub Release**，不要按"已发布"引用。原因：`public/category-index.txt` 在 `0d6b596`（数据回退至精选集）时被删除，而 CI 的 data job 非空断言与 `smoke-openapi` 的 `/category-index.txt` 200 断言仍要求其存在，导致 `Data Integrity` → `Next.js Build` → `CI Gate` 连锁失败，Deploy 与 Release 因此被跳过，最后一个成功发布是 `v3.22.7`。该问题已在 `v3.22.12` 修复（生成脚本保证索引覆盖全部黑名单域名、未命中上游者标 `curated`）并完成发布，发布链路随之恢复。
+
+## [3.23.0] - 2026-12-23
+
+### Security
+- **框架层漏洞全部消除**：`next` `^14.2.25` → `^16.5.3`，`react`/`react-dom` `^18` → `^19.3.1`。v3.22.14 记录的 1 critical + 数条 high 级 advisory（Windows 主机 RCE、Image Optimization AVIF/SVG RCE、Server Actions DoS、Server Function 端点未鉴权、跨客户端响应注入）全部落在修复版本内，`npm audit --omit=dev` 不再报生产依赖漏洞
+- `lucide-react` `^0.312.0` → `^1.96.0`：旧版本 peer 只到 React 18，且图标集按 React 19 重新编译；`@types/react`/`@types/react-dom` 同步升至 `^19`
+
+### Changed
+- **测试运行时 vitest 3.2.7 → 5.1.2**（配套 vite 8）：消除 dev 侧 tinypool critical；`vitest.config.ts`/`vitest.bench.config.ts` 改名为 `.mts`（vite 8 的原生配置加载器要求 ESM，否则每次运行都告警），`tsconfig.json` 的 include 增加 `**/*.mts` 以保留类型守护
+- **覆盖率口径随 v5 变更**：v5 删除了 `coverage.all`，`coverage.include` 变成「必须纳入统计的文件集合」——匹配到的文件即使从未被 import 也按 0% 计入分母（等价于旧版 all:true）。因此显式排除 `*.bench.ts` / `*.types.ts`，并按用户决策把 Worker 基础设施（`useWorkerPool` / `useRuleWorker` / `useRuleWorker.parallel` / `workerPoolFinalize`）排除在覆盖率统计外（jsdom 无真实 Worker，只能验证协议，真并发由浏览器链路覆盖）；其余门槛保持 80/75/85/80 与 hooks 80/75/80/80、utils 85/85/85/85 不变
+- **ESLint 迁移到 flat config**：Next 16 移除 `next lint` 与 next.config 的 `eslint` 选项，`eslint-config-next@16` 要求 ESLint 9+。删除 `.eslintrc.json`，新增 `eslint.config.mjs`（`next/core-web-vitals` + `next/typescript`，等价迁移原 ignorePatterns），`npm run lint` 改为 `eslint .`
+- React 19 类型迁移：`useRef<T>(null)` 返回 `RefObject<T | null>`，组件 props 与 `generateLineNumbers`/`useVirtualList` 等签名统一改为可空；`src/hooks/useDomainData.ts` 的 latest-ref 同步从渲染期改为 `useEffect` 提交阶段（`react-hooks/refs` 不再允许渲染期写 ref）
+- `src/components/UrlSection.tsx`：React 19 已正式支持 `inert` 布尔属性，删除 React 18 时期的 `InertDivProps` 垫片与空字符串写法，直接传 `inert={isCollapsed}`
+- `next.config.js` / `tsconfig.json`：`next build` 自动把 `jsx` 由 `preserve` 改为 `react-jsx` 并追加 `.next/dev/types/**/*.ts`（Next 16 强制要求）；`devIndicators` / `onDemandEntries` 经构建校验仍被接受，未做改动
+- 新增 `eslint.config.mjs` 后 `check-root-clean.mjs` 白名单同步（根目录工程配置）
+
+### Added
+- `src/utils/domainMatch.ts`：域名匹配的单一实现（`normalizeRuleDomain` / `isSameOrSubdomainOf` / `buildDomainSet` / `isCoveredByWhitelist`），供规则测试器与规则生成共用
+- 测试补齐 3 个套件 / 27 个用例：`src/utils/idb.test.ts`（IndexedDB 封装的降级、读写删、打开失败重置单例，用最小 fake 实现）、`src/utils/cachedFetch.test.ts`（ETag 304 复用、200 写缓存、空正文与失败回退）、`src/utils/domainMatch.test.ts`（全等/子域/后缀误伤/空值）
+
+### Fixed
+- **`src/utils/idb.ts` 同步抛错时的 TDZ 崩溃**：`indexedDB.open` 同步抛出（安全策略/隐私模式）时，`catch → settle` 里读取尚未初始化的 `attempt` 常量触发 `ReferenceError: Cannot access 'attempt' before initialization`，异常直接逃出「永不 reject」的契约；改为失败时只清空单例，并用 `failedSync` 标记阻止函数末尾把已失败的 attempt 写回。由新增的 idb 测试暴露，此前该分支从未执行
+- **白名单子域语义统一（行为变更）**：生成侧 `prepareRuleData` 原按全等剔除白名单，而测试器 `ruleMatcher.isDomainMatch` 按子域匹配，出现「测试器说已豁免、导出产物仍拦截子域」；现两侧共用 `domainMatch`，白名单 `example.com` 同时豁免其所有子域，且带 `*.` 前缀的黑名单项同样按归一化后的域名判定
+- `src/app/error.tsx`：`<a href="/">` 保留整页重载语义（错误边界内 router 可能已损坏），以定向 `eslint-disable` + 理由说明替代 `@next/next/no-html-link-for-pages`
+- `public/service-worker.js`：未使用的 `catch (error)` 改为可选 catch 绑定；`scripts/gen-icons.mjs` 删除未使用的 `SRC` 常量
+
+### Note
+- 6 处 `react-hooks/set-state-in-effect` 采用定向 `eslint-disable` + 说明（退出动画延迟卸载 ×3、挂载后读 localStorage 初始化主题、异步数据加载、派生规则生成夹带 toast/统计副作用）；后者的 useMemo 化重构列为后续优化方向（日常维护清单，不阻塞发布）
+- `src/utils/rulesGenerator.test.ts` 增至 211 行后按关注点拆分：基础格式与白名单语义留在本体，后增格式与 header 断言迁至 `rulesGenerator.formats.test.ts`，共享设置抽到 `src/test-utils/rulesGeneratorTestKit.ts`（用例总数不变，仍 423）
 
 ## [3.22.14] - 2026-12-23
 
@@ -2068,7 +2097,8 @@
 - 项目文档（README.md, README_CN.md）
 - OpenSpec 文档（SPEC.md, TASKS.md, CHECKLIST.md）
 
-[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.22.14...HEAD
+[Unreleased]: https://github.com/sutchan/DNS_Shield/compare/v3.23.0...HEAD
+[3.23.0]: https://github.com/sutchan/DNS_Shield/compare/v3.22.14...v3.23.0
 [3.22.14]: https://github.com/sutchan/DNS_Shield/compare/v3.22.13...v3.22.14
 [3.22.13]: https://github.com/sutchan/DNS_Shield/compare/v3.22.12...v3.22.13
 [3.22.12]: https://github.com/sutchan/DNS_Shield/compare/v3.22.7...v3.22.12

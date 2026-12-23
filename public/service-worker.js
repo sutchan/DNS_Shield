@@ -110,7 +110,7 @@ async function syncDomains() {
         headers: { 'Content-Type': 'text/plain' }
       }));
     }
-  } catch (error) {
+  } catch {
     // 静默处理错误
   }
 }

@@ -14,6 +14,9 @@ export const useTheme = () => {
     let savedTheme = '';
     try { savedTheme = localStorage.getItem('theme') ?? ''; } catch { /* 隐私模式不可用 */ }
     if (savedTheme === 'dark' || savedTheme === 'light') {
+      // 首屏主题已由 layout 内联脚本写入 <html>，但 SSR 阶段读不到 localStorage，
+      // React 状态只能在挂载后的 effect 里同步。
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- SSR 无法读取 localStorage
       setTheme(savedTheme);
     } else {
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;

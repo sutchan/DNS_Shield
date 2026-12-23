@@ -1,7 +1,10 @@
-// src/utils/ruleMatcher.ts v3.10.1
+// src/utils/ruleMatcher.ts v3.23.0
 // 域名规则匹配分析器：根据当前黑名单、白名单与自定义 DNS 配置，
 // 实时测试给定目标域名是否被拦截、豁免或重定向，并返回匹配的具体规则与判定逻辑。
+// v3.23.0：匹配语义抽到 domainMatch（单一实现），与规则生成侧的白名单剔除共用，
+// 保证「测试器判定」与「导出产物」不会互相矛盾。
 import { ParsedData } from '../types';
+import { isSameOrSubdomainOf, normalizeRuleDomain } from './domainMatch';
 
 export interface RuleMatchResult {
   query: string;
@@ -40,12 +43,9 @@ export function normalizeQueryDomain(input: string): string {
  */
 export function isDomainMatch(queryDomain: string, ruleDomain: string): boolean {
   if (!queryDomain || !ruleDomain) return false;
-  const cleanRule = ruleDomain.trim().toLowerCase().replace(/^\*\./, '').replace(/^\.+|\.+$/g, '');
+  const cleanRule = normalizeRuleDomain(ruleDomain);
   if (!cleanRule) return false;
-  
-  if (queryDomain === cleanRule) return true;
-  if (queryDomain.endsWith(`.${cleanRule}`)) return true;
-  return false;
+  return isSameOrSubdomainOf(normalizeRuleDomain(queryDomain), cleanRule);
 }
 
 /**

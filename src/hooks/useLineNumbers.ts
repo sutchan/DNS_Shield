@@ -8,7 +8,7 @@ import { countLines } from '../utils/lineCount';
 const renderedLineCounts = new WeakMap<HTMLElement, number>();
 
 // 生成行号 - 使用 textContent，避免 XSS 风险和不必要的布局回流
-export const generateLineNumbers = (text: string, ref: React.RefObject<HTMLDivElement>): void => {
+export const generateLineNumbers = (text: string, ref: React.RefObject<HTMLDivElement | null>): void => {
   const el = ref.current;
   if (!el) return;
   // 与既有实现保持一致：空文本同样显示 1 行行号

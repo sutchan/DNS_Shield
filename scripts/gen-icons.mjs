@@ -8,7 +8,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), '../..');
-const SRC = path.join(ROOT, 'public/favicon.svg');
 const OUT_DIR = path.join(ROOT, 'public/assets/icons');
 
 const SIZES = [72, 96, 128, 144, 152, 192, 384, 512];

@@ -1,6 +1,6 @@
 # 01 项目概述
 
-> 最后审查：2026-12-23（与 package.json v3.22.14 对齐） · 文档集版本：v3.22.14
+> 最后审查：2026-12-23（与 package.json v3.23.0 对齐） · 文档集版本：v3.23.0
 > 权威级别：权威说明 · 事实源：`package.json`、`src/config/version.ts`、`docs/SPEC.md`；数字以脚本实算为准（见 [文档中心 §4](./README.md#4-版本控制)）。
 
 ## 目录
@@ -43,12 +43,12 @@ DNS Shield 解决三个具体问题：
 
 | 层次 | 选型 | 选型理由 | 版本 / 约束 |
 |------|------|----------|-------------|
-| 框架 | Next.js App Router | 静态预渲染 + Route Handler 覆盖 Vercel / EdgeOne；SEO 元数据与 `llms.txt` 可构建期生成 | `^14.2.25` |
-| UI | React + TypeScript strict | 组件化与类型安全；`tsc --noEmit` 为 CI 门禁 | React `^18`，TS 5 |
+| 框架 | Next.js App Router（Turbopack） | 静态预渲染 + Route Handler 覆盖 Vercel / EdgeOne；SEO 元数据与 `llms.txt` 可构建期生成；14.x 的生产依赖 advisory 在 16.5.3 前无修复 | `^16.5.3` |
+| UI | React + TypeScript strict | 组件化与类型安全；`tsc --noEmit` 为 CI 门禁 | React `^19.3.1`，TS 5 |
 | 样式 | Tailwind CSS + shadcn/ui（Radix） | 原子类与可访问原语；避免自研弹窗 / 下拉的无障碍缺陷 | Tailwind 3.4 |
 | 通知 | sonner | 统一 toast，减少自研状态 | `sonner` |
 | 计算 | Web Worker + 主线程回退 | 大文本解析不阻塞 UI；Worker 不可用时功能不降级消失 | 5000 行单 Worker / 20000 行分片池 |
-| 测试 | Vitest + jsdom + v8 coverage | 纯函数与 hooks 均可测；覆盖率门禁 80/75/85/80 | 显式 `all: false` 口径 |
+| 测试 | Vitest 5 + jsdom + v8 coverage | 纯函数与 hooks 均可测；覆盖率门禁 80/75/85/80 | `coverage.include` 即分母（v5 已删 `all`），Worker 基础设施与测试装置显式排除 |
 | 包管理 | npm | `package-lock.json` 保证可复现安装 | npm ≥ 11 |
 | 运行时 | Node 24 | 与 CI / Vercel 对齐，传递依赖要求 ≥24.15.0 | `>=24.15.0 <25` |
 
@@ -122,4 +122,4 @@ flowchart TB
 - `public/category-index.txt` 已纳入 aggregate / release / CI 清单，线上分类筛选的 404 降级风险已消除（T-REL-01 已归档）。
 - 生产 CSP 的 `script-src` 仍包含 `'unsafe-inline'`（首屏内联脚本所需），Trusted Types 未启用；评估结论为「暂不启用，待 staging + Report-Only 条件」，证据见 [CSP 评估](./05-security-assessment-csp.md)（T-SEC-01 / O-08 已归档）。
 - `parser.ts` / `sortDedupe.ts` 均已改用 `iterateLines.ts` 逐行迭代，`parseAggregate.ts` 的分片改为换行边界扫描且 `push(...arr)` 已改逐项 push；50MB 基准实测峰值约 1.0× 文本（阈值 1.5×），已纳入 `npm run benchmark:large`（T-PERF-01 / O-01 已归档）。
-- 测试实测 **61 套件 / 381 用例全绿**（2026-11-26 `npm test` 实跑），旧记录 59/376、57/364、54/349 均为历史快照。
+- 测试实测 **65 套件 / 423 用例全绿**（2026-12-23 `npm run test:coverage` 实跑，全局语句 91.16 / 分支 84.35 / 函数 92.6 / 行 93.41），旧记录 61/381、59/376、57/364、54/349 均为历史快照。

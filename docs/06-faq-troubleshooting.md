@@ -1,6 +1,6 @@
 # 06 FAQ 与故障排除
 
-> 最后审查：2026-12-23（与 package.json v3.22.14 对齐） · 文档集版本：v3.22.14
+> 最后审查：2026-12-23（与 package.json v3.23.0 对齐） · 文档集版本：v3.23.0
 > 权威级别：权威说明 · 事实源：`src/config/seo-content.ts` 的 `FAQ_ITEMS`（页面可见文本 / JSON-LD / `llms.txt` 共用）；本文补充技术类问答。
 
 ## 目录
@@ -120,7 +120,7 @@ flowchart TD
 | `AppProvider value` | 已用 `useMemo` 稳定，消费者不再全量重渲染 | [tasks-done.md](./tasks-done.md) |
 | Node / npm 约束 | `.npmrc` 已启用 `engine-strict=true`；Node ≥24.15.0 / npm ≥11 已完成实机验证 | [tasks-done T-COMPAT-01](./tasks-done.md) |
 | 域名计数 | `public/domains.txt` 当前 877 条（黑名单 645 + 白名单 232，从 `316bebb` 恢复后实算）；旧值 127188 / 644 已失效，以 `node scripts/count-domains.mjs` 为准 | [tasks.md](./tasks.md) 实时指标 |
-| 测试规模 | 实测 61 套件 / 381 用例全绿（2026-11-26 `npm test`） | [tasks.md](./tasks.md) 实时指标 |
+| 测试规模 | 实测 65 套件 / 423 用例全绿（2026-12-23 `npm run test:coverage`） | [tasks.md](./tasks.md) 实时指标 |
 
 ## 3. 仍未解决的问题
 

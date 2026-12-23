@@ -29,6 +29,9 @@ export default function Error({ error, reset }: ErrorPageProps) {
         >
           重试 / Try again
         </button>
+        {/* 错误边界内刻意整页重载：此时 App Router 的客户端状态可能已损坏，
+            用 <Link> 软导航会停留在错误状态。 */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 错误边界需整页重载 */}
         <a
           href="/"
           id="error-home"

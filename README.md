@@ -4,9 +4,9 @@
 
 # DNS Shield - 路由器广告过滤工具
 
-> 最后审查：2026-12-23（与 package.json v3.22.14 对齐）
+> 最后审查：2026-12-23（与 package.json v3.23.0 对齐）
 
-[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.22.14-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.0-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 基于 DNS 的广告过滤规则库：在路由器或 DNS 服务上配置一次，即可为全屋设备拦截广告与追踪域名。既支持从统一域名数据源**生成** 12 种格式规则，也支持把已有清单在**常见格式之间互相转换**。
 
@@ -122,15 +122,15 @@
 
 ## 开发
 
-环境要求：Node.js ≥ 24.15.0 且 < 25（锁定 Node 24 主版本，避免 Vercel 自动升级到 26.x）、npm ≥ 11（见 `package.json` 的 `engines`）。
+环境要求：Node.js ≥ 24.15.0 且 < 25（锁定 Node 24 主版本，避免 Vercel 自动升级到 26.x）、npm ≥ 11（见 `package.json` 的 `engines`）。框架侧为 **Next.js 16（Turbopack 默认构建）+ React 19**，Next 16 自身要求 Node ≥ 20.9。
 
 ```bash
 npm install          # 安装依赖
 npm run dev              # 开发模式（http://localhost:3000）
 npm run build            # 生产构建（standalone 输出）
-npm run lint             # ESLint 检查
-npm run test             # Vitest 单元测试
-npm run test:coverage    # 覆盖率报告
+npm run lint             # ESLint 检查（ESLint 9 flat config，`eslint .`）
+npm run test             # Vitest 单元测试（65 套件 / 423 用例）
+npm run test:coverage    # 覆盖率报告（门槛 80/75/85/80）
 ```
 
 维护脚本（改版本号或域名清单后需执行）：
@@ -192,4 +192,4 @@ MIT License
 
 ## 版本
 
-当前版本：v3.22.14，完整变更见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：v3.23.0，完整变更见 [CHANGELOG.md](CHANGELOG.md)。

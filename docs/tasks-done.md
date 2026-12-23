@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-23T19:45:00+08:00**。第三十五轮 代码审查与缺陷修复（2026-12-23）：本轮交付（4 个缺陷修复 + id 门禁扩展 + postcss 安全升级 + 28 文件格式规范化）随实现直接闭环，归档至下方 §十六；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.14。上一轮（2026-12-23T16:15:00+08:00）第三十四轮 分类索引覆盖门禁（2026-12-23）：本轮交付（`check:category-index` 门禁 + CI 接入）随实现直接闭环，归档至下方 §十五；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.13。上一轮（2026-12-23T13:40:00+08:00）第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
+> **本次同步时间戳：2026-12-23T19:25:00+08:00**。第三十六轮 框架大版本升级与白名单口径统一（2026-12-23）：本轮交付（Next 16.5.3 + React 19.3.1 + vite 8 + vitest 5 + ESLint 9 flat config 升级、白名单子域继承豁免统一、覆盖率口径调整、3 个新测试套件与 `idb` TDZ 真实缺陷修复、`rulesGenerator.test.ts` 拆分）随实现直接闭环，归档至下方 §十七；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.23.0。上一轮（2026-12-23T19:45:00+08:00）第三十五轮 代码审查与缺陷修复（2026-12-23）：本轮交付（4 个缺陷修复 + id 门禁扩展 + postcss 安全升级 + 28 文件格式规范化）随实现直接闭环，归档至下方 §十六；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.14。上一轮（2026-12-23T16:15:00+08:00）第三十四轮 分类索引覆盖门禁（2026-12-23）：本轮交付（`check:category-index` 门禁 + CI 接入）随实现直接闭环，归档至下方 §十五；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.13。上一轮（2026-12-23T13:40:00+08:00）第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -613,3 +613,22 @@
 | 安全头与 SSRF 护栏 | `next.config.js` CSP / HSTS / COOP / CORP / X-Frame-Options 单点维护；`fetchGuards` 强制 https + host 白名单 + 32MB 上限 + 重定向上限 | 无改动，`check-security-headers` 与既有单测覆盖 |
 
 验收实跑（2026-12-23）：`check-root-clean` / `check-task-drift` / `check-container-ids`（扩展后）/ `check-category-index` / `check-locales` / `sync-facts --check` / `check-doc-facts` / `check-openapi` / `tsc --noEmit` / `npm run lint` / `npm run test` 全绿；构建与打包按约定交由 CI。
+
+## 十七、2026-12-23 框架大版本升级与白名单口径统一归档（v3.23.0）
+
+本轮来源：上一轮遗留的 `next@14.2.x` 生产依赖 advisory（1 critical + 多条 high，修复线为 16.5.3）+ 用户已确认的三项升级决策与覆盖率口径决策。
+
+| 类别 | 变更 | 验证 |
+|---|---|---|
+| 依赖升级 | `next` 14.2.25 → **16.5.3**、`react`/`react-dom` 18 → **19.3.1**、`lucide-react` 0.312 → **1.96.0**（旧版 peer 仅到 React 18）、`vite` → 8.4.5、`vitest` 3.2.7 → **5.1.2**、`@vitest/coverage-v8` 5.1.2、`eslint` → 9.39.5、`eslint-config-next` → 16.5.3、`@types/react` → 19.3.4 | `npm install` 成功（需先升 lucide 再装其余，否则 peer 冲突）；`npm audit --omit=dev` 生产依赖告警清零 |
+| Next 16 适配 | `next lint` 移除 → 新增 `eslint.config.mjs` flat config 并删除 `.eslintrc.json`，`lint` 改 `eslint .`；Turbopack 成为默认构建（无自定义 webpack）；`tsconfig.json` 被构建自动改写为 `jsx: react-jsx` 并纳入 `.next/dev/types` | `npm run build` 30.6s 通过、7 页静态生成；`npm run lint` 0 error 0 warning；`tsc --noEmit` 0 错 |
+| React 19 迁移 | `useRef<T>(null)` 返回 `RefObject<T \| null>`：11 个文件的 ref 类型与消费签名改为可空；`makeStableToast` 显式声明返回类型（vitest 5 的 `ReturnType<typeof vi.fn>` 退化）；`UrlSection` 删除 `InertDivProps` 垫片改用布尔 `inert`，`inert` 三态测试重写 | `tsc --noEmit` 通过；`UrlSection.inert.test.ts` 覆盖 true/false/undefined 三态且无告警 |
+| vitest 5 / vite 8 | `vitest.config.ts` → `.mts`、`vitest.bench.config.ts` → `.mts`（消除 CJS 包内 ESM 配置告警）；删 `coverage.all` 与 `esbuild.jsx`，改 `oxc.jsx.runtime`；`check-root-clean` 白名单、`tsconfig` include 同步 | 默认套件与 benchmark 脚本均可运行 |
+| 覆盖率口径 | v5 的 `coverage.include` 即分母（匹配即纳入，符号为零也计入）：排除 `*.bench.ts` / `*.types.ts` / `src/test-utils/**` 与 Worker 基础设施 4 文件；按用户决策门槛不变（全局 80/75/85/80、hooks 80/75/80/80、utils 85/85/85/85） | 全局 91.16/84.35/92.6/93.41；hooks 91.2/78.22/94.73/94.94；utils 91.14/87.68/91.01/92.42 全部达标 |
+| 白名单口径统一 | 新增 `src/utils/domainMatch.ts`（归一化 / 同域与子域判定 / 域名集合 / 覆盖判定），生成侧 `prepareRuleData` 与测试器 `ruleMatcher.isDomainMatch` 共用；白名单 `example.com` 同时豁免其全部子域 | 新增子域继承用例；11 格式产物重建后 `public/` 字节无变化（现有 644 黑名单与 232 白名单无子域重叠） |
+| 测试补齐 | 新增 `idb.test.ts`（7）、`cachedFetch.test.ts`（6）、`domainMatch.test.ts`（13）；`autosaveStorage.test.ts` 扩至 18；顺带修出 `idb.ts` 的 TDZ 崩溃 | 全量 65 套件 / 423 用例全绿 |
+| 真实缺陷修复 | `src/utils/idb.ts`：`indexedDB.open` 同步抛错时 `catch` 读未初始化 `attempt` 触发 `ReferenceError`，异常逃出「永不 reject」契约 → 改 `failedSync` 标志 + 直接清 `dbPromise` | 新增失败分支用例覆盖 |
+| 拆分收口 | `src/utils/rulesGenerator.test.ts` 增至 211 行 → 拆为基础语义（本体）与后增格式/header（`rulesGenerator.formats.test.ts`），共享设置抽 `src/test-utils/rulesGeneratorTestKit.ts` | `check-doc-facts` 报「0 个超行源文件」 |
+| 文档与版本 | `CHANGELOG` 新增 `[3.23.0]` 小节与比较锚点、`[Unreleased]` 基准迁移；`SPEC` 技术栈/依赖表/文件树（`.mts`、`eslint.config.mjs`）/白名单口径；`01-overview`、`06-faq`、`07-improvements`、`README`、`tasks` 指标同步；`sync-facts` 12 处 + `gen-format-files` 11 产物头 → 3.23.0 | `sync-facts --check`、`check-doc-facts`、`check-openapi`（version 3.23.0）通过 |
+
+验收实跑（2026-12-23）：`check-root-clean` / `check-task-drift` / `check-container-ids` / `check-category-index` / `check-locales` / `sync-facts --check` / `check-doc-facts` / `check-openapi` / `check-security-headers` / `tsc --noEmit` / `npm run lint` / `npm run test:coverage` 全绿；`npm run build` 本机通过，CI/Deploy/Release 交由工作流验证。

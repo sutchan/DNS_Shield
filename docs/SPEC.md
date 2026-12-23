@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-23（与 package.json v3.22.14 对齐） · 文档集版本：v3.22.14
+> 最后审查：2026-12-23（与 package.json v3.23.0 对齐） · 文档集版本：v3.23.0
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`prototype/`、`public/brand-colors.md`、`docs/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,9 +48,9 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源（历史 fork 托管） | https://github.com/sutchan/DNS_Shield（raw 预设源，见 §9.3，勿改） |
 | 演示地址 | https://dns.ewuse.com/ |
-| 当前版本 | v3.22.14 |
+| 当前版本 | v3.23.0 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/count-domains.mjs` 实算；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
-| 技术栈 | Next.js 14 + React 18 + TypeScript 5 + Tailwind CSS 3.4 |
+| 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
 | 通知组件 | sonner |
 | 国际化 | 16 种语言；优先级规范：**简体中文（默认）→ 繁体中文 → 英语**，其余语言跟随；`supportedLanguages` 顺序与 `<html lang>` / SEO `inLanguage` 保持一致 |
@@ -261,7 +261,7 @@ dns-shield/
 │       └── interaction-standards.md  # 交互标准（模式/反馈/错误/空状态）
 ├── e2e/                            # Playwright 无障碍回归（a11y.spec.ts，npm run check:a11y）
 ├── .env.example                    # 环境变量样例（GA / 预设源等，不含真实密钥）
-├── .eslintrc.json                  # ESLint 配置
+├── eslint.config.mjs               # ESLint 9 flat config（next/core-web-vitals + next/typescript）
 ├── .gitattributes                  # Git 行尾与属性配置
 ├── .gitignore                      # Git 忽略配置（含 .tmp/、playwright-report/ 等产物目录）
 ├── .npmrc                          # engine-strict=true（必须入库）
@@ -275,8 +275,8 @@ dns-shield/
 ├── postcss.config.js               # PostCSS 配置
 ├── tailwind.config.js              # Tailwind CSS 配置
 ├── tsconfig.json                   # TypeScript 配置
-├── vitest.config.ts                # Vitest 单元测试配置
-└── vitest.bench.config.ts          # 50MB 大输入基准（npm run benchmark:large，不进入默认套件）
+├── vitest.config.mts               # Vitest 单元测试配置（.mts：vite 8 原生配置加载器要求 ESM）
+└── vitest.bench.config.mts         # 50MB 大输入基准（npm run benchmark:large，不进入默认套件）
 ```
 
 ### 2.1 目录职责与硬约束（2026-11-22 起）
@@ -303,7 +303,7 @@ dns-shield/
 
 1. `scripts/sync-facts.mjs` 硬编码读取 7 个文档（`README.md`/`README.en.md`/`DEPLOYMENT.md`/`docs/SPEC.md`/`docs/config.yaml`/`docs/tasks.md`/`docs/CHECKLIST.md`）——**这些文件不得移动或改名**，否则 CI 版本门禁直接失败。
 2. `public/` 下 11 个规则产物 + `domains.txt` 是线上订阅端点，URL 形如 `https://dns.ewuse.com/dnsmasq.conf`。
-3. 目录重构前先跑引用检索（`search_content` / `git grep`），确认无引用后再动；「搜索无 import 命中」不等于死代码——locale JSON 由 `i18n.ts` 静态 import、CSS 由 `layout.tsx` side-effect 导入、App Router 约定文件由框架按路径加载、测试装置由 `vitest.config.ts` 字符串路径引用。
+3. 目录重构前先跑引用检索（`search_content` / `git grep`），确认无引用后再动；「搜索无 import 命中」不等于死代码——locale JSON 由 `i18n.ts` 静态 import、CSS 由 `layout.tsx` side-effect 导入、App Router 约定文件由框架按路径加载、测试装置由 `vitest.config.mts` 字符串路径引用。
 
 ## 3. 域名格式规范
 
@@ -316,6 +316,8 @@ dns-shield/
 | `!` | 注释域名 | `!commented.example.com` |
 | `@` | 自定义 DNS 指向 | `@example.com=0.0.0.0` |
 | `#` | 注释行 | `# 这是注释` |
+
+**白名单匹配口径（v3.23.0 起统一）**：白名单按**同域 + 子域继承豁免**——`+example.com` 同时豁免 `example.com` 与其下所有子域（`a.b.example.com` 视为被覆盖）；带 `*.` 前缀的黑名单项与不带前缀写法等价，均先归一化为裸域名再判定。生成侧（`rulesGenerator.prepareRuleData`）与测试器（`ruleMatcher.isDomainMatch`）共用 `src/utils/domainMatch.ts` 的单一实现，禁止任一侧另写一套比较逻辑。
 
 ### 3.2 输出格式
 
@@ -362,7 +364,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.22.14 |
+| 版本号 | 3.23.0 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -554,16 +556,16 @@ GitHub Release 由 CI 自动发布，不要求手动打 tag。当 `main` 分支�
 
 | 依赖 | 版本 | 用途 |
 |------|------|------|
-| next | ^14.2.25 | Next.js 框架（已固定至含安全补丁的版本） |
-| react | ^18 | React 核心库 |
-| react-dom | ^18 | React DOM 库 |
+| next | ^16.5.3 | Next.js 框架（Turbopack 默认构建；v3.23.0 升级，14.x 全部生产依赖 advisory 在此版本修复） |
+| react | ^19.3.1 | React 核心库 |
+| react-dom | ^19.3.1 | React DOM 库 |
 | sonner | ^2.0.7 | Toast 通知 |
 | @radix-ui/react-checkbox | ^1.0.4 | Checkbox 组件 |
 | @radix-ui/react-dropdown-menu | ^2.0.6 | 下拉菜单组件 |
 | @radix-ui/react-label | ^2.0.2 | Label 组件 |
 | @radix-ui/react-select | ^2.0.0 | Select 组件 |
 | @radix-ui/react-slot | ^1.0.2 | Slot 组件 |
-| lucide-react | ^0.312.0 | 图标库 |
+| lucide-react | ^1.96.0 | 图标库（1.x 为 React 19 编译版本，0.312 的 peer 仅到 React 18） |
 | tailwind-merge | ^2.2.0 | Tailwind 类合并 |
 | class-variance-authority | ^0.7.0 | 组件变体管理 |
 | clsx | ^2.1.0 | 条件类名 |
@@ -573,18 +575,18 @@ GitHub Release 由 CI 自动发布，不要求手动打 tag。当 `main` 分支�
 | 依赖 | 版本 | 用途 |
 |------|------|------|
 | @types/node | ^24.0.0 | Node.js 类型定义（匹配运行环境 Node 24） |
-| @types/react | ^18 | React 类型定义 |
-| @types/react-dom | ^18 | React DOM 类型定义 |
-| @vitest/coverage-v8 | ^3.2.7 | Vitest v8 覆盖率 provider（门禁数据来源） |
+| @types/react | ^19.3.4 | React 19 类型定义（`useRef<T>(null)` 返回 `RefObject<T | null>`） |
+| @types/react-dom | ^19 | React DOM 类型定义 |
+| @vitest/coverage-v8 | ^5.1.2 | Vitest v8 覆盖率 provider（门禁数据来源） |
 | autoprefixer | ^10.4.19 | CSS 自动前缀 |
-| eslint | ^8 | 代码质量检查 |
-| eslint-config-next | ^14 | Next.js ESLint 配置 |
+| eslint | ^9.39.5 | 代码质量检查（flat config） |
+| eslint-config-next | ^16.5.3 | Next.js ESLint 配置（要求 ESLint 9+） |
 | jsdom | ^30.1.2 | hooks 测试用 DOM 环境（逐文件 `@vitest-environment jsdom`） |
-| postcss | ^8.4.38 | CSS 处理工具 |
+| postcss | ^8.5.35 | CSS 处理工具（v3.22.14 起升至修 4 条 high 的版本线） |
 | tailwindcss | ^3.4.3 | 实用优先 CSS 框架 |
 | tailwindcss-animate | ^1.0.7 | Tailwind 动画插件 |
 | typescript | ^5 | TypeScript 语言 |
-| vitest | ^3.2.7 | 单元测试框架（T-P4-01 升级，覆盖率 v8 provider 已修复 Windows 盘符重复统计） |
+| vitest | ^5.1.2 | 单元测试框架（v3.23.0 由 3.2.7 升级；配置文件改 `.mts`，覆盖率见 §7） |
 
 ### 9.3 预设源 URL
 

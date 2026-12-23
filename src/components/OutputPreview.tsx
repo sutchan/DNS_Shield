@@ -10,7 +10,7 @@ interface OutputPreviewProps {
   /** 当前格式的完整输出文本 */
   content: string;
   /** 滚动容器 ref：供虚拟列表读取 scrollTop，并供外部同步行号列 */
-  scrollRef: React.RefObject<HTMLDivElement>;
+  scrollRef: React.RefObject<HTMLDivElement | null>;
   onScroll: () => void;
   id: string;
   ariaLabel: string;

@@ -34,9 +34,14 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
 
   const lineNumbersRef = useRef<HTMLDivElement>(null);
   const showToastRef = useRef(showToast);
-  showToastRef.current = showToast;
   const sourceInputRef = useRef(sourceInput);
-  sourceInputRef.current = sourceInput;
+  // React 19 / eslint-plugin-react-hooks 6 起禁止在渲染期写 ref（react-hooks/refs）：
+  // latest-ref 同步改到提交阶段执行。ref 只被事件回调与 effect 读取，
+  // 此时本次渲染的提交已完成，语义与原先一致。
+  useEffect(() => {
+    showToastRef.current = showToast;
+    sourceInputRef.current = sourceInput;
+  }, [showToast, sourceInput]);
   // 标记挂载阶段是否已恢复本地自动保存内容：远端加载完成后不应再用远端内容
   // 覆盖用户本地草稿（否则异步返回的远端数据会覆盖刚恢复的 autosave）。
   const autosaveRestoredRef = useRef(false);

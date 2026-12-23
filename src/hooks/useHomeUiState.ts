@@ -3,7 +3,7 @@
 // 的开关、编辑器滚动同步、滚动到输入区并聚焦。与领域数据/规则生成解耦，单一职责。
 import { useState, useRef, useCallback } from 'react';
 
-export function useHomeUiState(lineNumbersRef: React.RefObject<HTMLDivElement>) {
+export function useHomeUiState(lineNumbersRef: React.RefObject<HTMLDivElement | null>) {
   // 区域折叠状态
   const [isUrlSectionCollapsed, setIsUrlSectionCollapsed] = useState(true);
   // 设置面板弹窗开关（对齐原型 settings-modal：L2 由侧栏折叠改为居中弹窗）

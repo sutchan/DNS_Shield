@@ -43,8 +43,10 @@ export const parsedData: ParsedData = {
 };
 
 /** 稳定的 showToast：生产代码中它是 useCallback，若每次渲染新建会使
- *  runGenerate 引用抖动、effect 反复触发，掩盖真实的惰性生成次数。 */
-export const makeStableToast = (): ReturnType<typeof vi.fn> => vi.fn();
+ *  runGenerate 引用抖动、effect 反复触发，掩盖真实的惰性生成次数。
+ *  vitest 5 起 `ReturnType<typeof vi.fn>` 退化为 `Mock<Procedure | Constructable>`，
+ *  不再可赋值给具体签名，故显式声明与 `Translation` 消费方一致的函数类型。 */
+export const makeStableToast = (): ((key: string, params?: { [key: string]: string | number }) => void) => vi.fn();
 
 /** renderHook 暴露的 ref 为只读 RefObject；测试需注入真实 DOM 节点，
  *  故按既有范式断言为可变引用。 */

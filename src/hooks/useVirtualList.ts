@@ -14,7 +14,7 @@ const DEFAULT_THRESHOLD = 500;
 interface UseVirtualListParams {
   itemCount: number;
   /** 滚动容器 ref，用于读取 scrollTop 与 clientHeight */
-  containerRef: RefObject<HTMLElement>;
+  containerRef: RefObject<HTMLElement | null>;
   overscan?: number;
   threshold?: number;
 }

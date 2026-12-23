@@ -1,9 +1,11 @@
-// src/utils/rulesGenerator.ts v3.15.0
+// src/utils/rulesGenerator.ts v3.23.0
 // 规则生成核心：将解析后的域名数据转换为 Dnsmasq / Hosts / AdGuard / 白名单 /
 // Unbound / Pi-hole / 纯域名 / Bind RPZ / SmartDNS 12 种格式。纯函数、可单测。
 // 头部注释配置（HEADER_CONFIGS）已拆分至 headerConfigs.ts。
+// v3.23.0：白名单剔除改为「全等 + 子域继承」，与 ruleMatcher 共用 domainMatch 的单一实现。
 import { CustomDnsEntry, Settings, OutputContent, Translation, FormatType, ParsedData, Stats, RegexRule } from '../types';
 import { HEADER_CONFIGS } from './headerConfigs';
+import { buildDomainSet, isCoveredByWhitelist } from './domainMatch';
 import { buildBlockedRules, buildCustomDnsRules, buildWhitelistRules, buildRegexRules, buildHeaders, mergeContents } from './formatGenerators';
 
 // 生成头部
@@ -96,8 +98,10 @@ export const prepareRuleData = (
   // 黑名单生成时必须剔除白名单域名：dnsmasq 的 address=/domain/IP 黑洞规则
   // 无法被后续 server=/domain/ 可靠覆盖，hosts 也无白名单语义，因此直接从拦截
   // 列表中排除白名单域名，使白名单在 dnsmasq/hosts 格式下真正生效（而非仅注释）。
-  const whitelistSet = new Set(filteredWhitelist);
-  const blockedDomains = filteredDomains.filter((domain) => !whitelistSet.has(domain));
+  // v3.23.0：与 ruleMatcher 统一为「全等 + 子域继承」语义——白名单 example.com 同样
+  // 豁免 api.example.com，否则测试器判定已豁免、导出产物仍会拦截该子域。
+  const whitelistSet = buildDomainSet(filteredWhitelist);
+  const blockedDomains = filteredDomains.filter((domain) => !isCoveredByWhitelist(domain, whitelistSet));
 
   return { filteredWhitelist, blockedDomains, customDns };
 };

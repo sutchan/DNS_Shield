@@ -65,6 +65,10 @@ export const useRules = (
   // runGenerate 依赖 currentFormat，格式切换时会自动重新生对应格式文本。
   useEffect(() => {
     if (hasRenderableData(parsedData)) {
+      // 规则文本本质是 parsedData+settings 的派生值，但生成时还要触发 toast 与
+      // onEffectiveStats 回调（副作用），不能搬进 useMemo；迁移方案记入
+      // docs/tasks.md 技术债（T-DEBT-01）。
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 派生值生成夹带 toast/统计副作用
       runGenerate(false);
     } else {
       setCurrentOutput('');

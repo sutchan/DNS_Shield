@@ -17,16 +17,18 @@ const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
 // （.env.local / .nvmdrc / .workbuddy）与临时产物不同，需单独按类型判定。
 const ALLOWED = new Set([
   // 文件
-  '.env.example', '.eslintrc.json', '.gitattributes', '.gitignore', '.npmrc',
+  '.env.example', '.gitattributes', '.gitignore', '.npmrc',
   // Node 版本提示文件（fnm / nvm 进目录自动切换）：版本须与 package.json engines 对齐，
   // 属工程配置而非临时产物；与已被忽略的 .nvmdrc 区分开，本文件入库以便团队统一运行时。
   '.node-version',
   'CHANGELOG.md', 'DEPLOYMENT.md', 'DNS_Shield.code-workspace', 'edgeone.json',
+  // ESLint 9 flat config：配置文件本身必须位于根目录（Next 16 已移除 .eslintrc 支持）
+  'eslint.config.mjs',
   'LICENSE', 'next-env.d.ts', 'next.config.js', 'package.json',
   // 包管理器锁文件属于工程配置，不是临时产物；CI 以 package-lock.json 做 npm ci
   'package-lock.json',
   'playwright.config.ts', 'postcss.config.js', 'PROMPT.md', 'README.en.md', 'README.md',
-  'tailwind.config.js', 'tsconfig.json', 'vitest.bench.config.ts', 'vitest.config.ts',
+  'tailwind.config.js', 'tsconfig.json', 'vitest.bench.config.mts', 'vitest.config.mts',
   // 目录
   '.github', 'docs', 'e2e', 'openwrt-package', 'prototype', 'public', 'scripts', 'src',
 ]);

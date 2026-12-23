@@ -9,8 +9,8 @@ export interface InputPanelProps {
   isUrlSectionCollapsed: boolean;
   stats: Stats;
   activePreset: string;
-  lineNumbersRef: React.RefObject<HTMLDivElement>;
-  sourceTextareaRef: React.RefObject<HTMLTextAreaElement>;
+  lineNumbersRef: React.RefObject<HTMLDivElement | null>;
+  sourceTextareaRef: React.RefObject<HTMLTextAreaElement | null>;
   urlInput: string;
   setUrlInput: (value: string) => void;
   toggleSection: (section: string) => void;

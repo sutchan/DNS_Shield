@@ -8,8 +8,8 @@ import { useT } from '../context/AppContext';
 
 interface InputEditorProps {
   sourceInput: string;
-  lineNumbersRef: React.RefObject<HTMLDivElement>;
-  sourceTextareaRef: React.RefObject<HTMLTextAreaElement>;
+  lineNumbersRef: React.RefObject<HTMLDivElement | null>;
+  sourceTextareaRef: React.RefObject<HTMLTextAreaElement | null>;
   handleSourceInput: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   syncScroll: () => void;
 }

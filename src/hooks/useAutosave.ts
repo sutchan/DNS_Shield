@@ -17,7 +17,7 @@ interface UseAutosaveParams {
   sourceInputRef: MutableRefObject<string>;
   setSourceInput: (value: string) => void;
   parseSourceData: (text?: string) => void;
-  lineNumbersRef: RefObject<HTMLDivElement>;
+  lineNumbersRef: RefObject<HTMLDivElement | null>;
   showToastRef: MutableRefObject<ToastFn>;
   restoredRef: MutableRefObject<boolean>;
   /** 用户真实编辑标记（远端自动填充也走 setSourceInput，不能据 ref 内容判占用） */

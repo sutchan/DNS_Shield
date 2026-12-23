@@ -20,14 +20,24 @@ const isIndexedDbAvailable = (): boolean =>
 const openDb = (): Promise<IDBDatabase | null> => {
   if (!isIndexedDbAvailable()) return Promise.resolve(null);
   if (dbPromise) return dbPromise;
+  // 同步失败（indexedDB.open 直接抛出）时，settle 会先把 dbPromise 清空；
+  // 这里用 failedSync 阻止函数末尾再用同一个已失败 attempt 覆盖回去。
+  let failedSync = false;
   const attempt = new Promise<IDBDatabase | null>((resolve) => {
     let settled = false;
     // T-AUD-M08：失败时必须重置单例，否则 dbPromise 永久 resolve(null)，
     // 后续每次读写都直接走降级路径，即使 IndexedDB 已恢复也永远不会重试。
+    // v3.23.0：不能写成 `dbPromise === attempt` —— `indexedDB.open` 同步抛出时
+    // catch 会先于 `const attempt = ...` 完成初始化执行，读 attempt 触发 TDZ
+    // ReferenceError，异常会逃出「永不 reject」的契约。进入本函数时
+    // dbPromise 必为 null（否则上面已 return），因此直接清空即可。
     const settle = (db: IDBDatabase | null, retryable = false) => {
       if (settled) return;
       settled = true;
-      if (retryable && dbPromise === attempt) dbPromise = null;
+      if (retryable) {
+        dbPromise = null;
+        failedSync = true;
+      }
       resolve(db);
     };
     try {
@@ -46,7 +56,8 @@ const openDb = (): Promise<IDBDatabase | null> => {
       settle(null, true);
     }
   });
-  dbPromise = attempt;
+  // 同步失败时 settle 已把 dbPromise 清空，这里不能再把失败的 attempt 写回单例。
+  if (!failedSync) dbPromise = attempt;
   return attempt;
 };
 
