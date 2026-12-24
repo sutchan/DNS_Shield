@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.23.11 -->
+<!-- PROMPT.md v3.23.12 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -20,7 +20,6 @@
 2. 读状态（**本项目没有 `docs/STATE.md`，不得新建第二份状态文档**）：`docs/tasks.md` 头部同步说明与 §一实时指标、`docs/tasks-done.md` 最新归档条目、`CHANGELOG.md` 顶部。
 3. **并行会话冲突预防**：先实查 `git status -sb`、`git log -5 --format="%h %ad %s" --date=format:"%H:%M:%S"`、`git diff --name-only` 与版本三源（`package.json#version` / `src/config/version.ts` / `docs/openapi.yaml`），确认是否被并行会话 bump 版本、自动提交或改名（Windows 上曾出现 `docs/TASKS.md` 大小写冲突）。若工作区已含他人未完成改动，以其版本为基准追加，不回退、不覆盖；写版本展示位前再次核对 `package.json#version`。
 4. 跑下方「验收命令」确认基线。基线红了先修基线，不接新任务。
-3. 跑下方「验收命令」确认基线。基线红了先修基线，不接新任务。
 
 ## 执行中
 
@@ -51,10 +50,13 @@ npm ci
 node scripts/checks/check-root-clean.mjs
 node scripts/checks/check-security-headers.mjs
 npm run lint
+node scripts/checks/check-container-ids.mjs
 npx tsc --noEmit
 npm run test:coverage
 node scripts/checks/check-locales.mjs
+node scripts/checks/check-task-drift.mjs
 node scripts/generators/count-domains.mjs
+node scripts/checks/check-category-index.mjs
 node scripts/sync-facts.mjs --check
 npm run check:doc-facts
 node scripts/checks/check-openapi.mjs

@@ -5,7 +5,12 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.11 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.12 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.12] - 2026-12-24
+
+### Docs
+- `PROMPT.md` 删除「每轮开始」重复的基线验收步骤并修正编号；验收命令补齐 CI 中遗漏的三项门禁（`check-container-ids.mjs`、`check-task-drift.mjs`、`check-category-index.mjs`），与 `.github/workflows/ci.yml` 对齐
 
 ## [3.23.11] - 2026-12-24
 
