@@ -14,6 +14,7 @@
 ### Refactored
 - 代码冗余清理（外部行为不变）：`src/app/page.tsx` 移除未使用的 `React` 导入；`src/utils/httpCache.ts` 移除无调用方的 `clearCachedResponse` 及 `idbDelete` 导入；`src/context/AppContext.tsx`、`src/utils/domainPrimitives.ts`、`src/test-utils/domainDataTestKit.ts` 三个仅内部使用的导出收敛为私有
 - 重复实现合并：`src/utils/idb.ts` 提取 `runWriteTx` 统一 `idbSet` / `idbDelete` 写事务；新增 `src/hooks/useModalExitMount.ts` 替换三个弹窗中相同的 200ms 退出挂载 effect；`src/components/Footer.tsx` 提取 `ExternalLinkIcon` 复用两处相同 SVG；`src/test-utils/rulesGeneratorTestKit.ts` 由 `rulesTestKit.baseSettings` 派生而非重复 22 行配置
+- 测试补齐：`src/hooks/useModalExitMount.test.ts` 新增 5 个用例覆盖立即挂载、延迟 200ms 卸载、重开取消卸载与自定义延迟，避免新 hook 计入 `src/hooks/**` 覆盖率分母后拉低分支率；全量 66 套件 / 428 用例全绿
 
 ### Changed
 - 版本同步：`package.json`（权威源）/ `package-lock.json` / `src/config/version.ts` / README / README.en / `docs/` 当前态头部与 `docs/openapi.yaml` / 11 个规则产物头统一至 v3.23.2

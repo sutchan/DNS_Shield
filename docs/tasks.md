@@ -22,7 +22,7 @@
 | 应用版本 | v3.23.2 | `package.json` version（权威源），2026-12-23 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **215** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/check-locales.mjs` 实跑「215 键」；早期 209 / 212 / 213 已过时 |
-| 测试套件 / 用例 | **65 套件 / 423 用例**（2026-12-23 `npm run test:coverage` 实跑全绿，423/423） | `vitest run` 为权威计数，由 `scripts/check-doc-facts.mjs` 从 JSON 报告自动读取；61/381、59/376、57/364、54/349 为历史快照 |
+| 测试套件 / 用例 | **66 套件 / 428 用例**（2026-12-23 `npm run test:coverage` 实跑全绿，428/428） | `vitest run` 为权威计数，由 `scripts/check-doc-facts.mjs` 从 JSON 报告自动读取；61/381、59/376、57/364、54/349 为历史快照 |
 | 覆盖率门禁 | 已生效且为真实值；含 `src/utils` + `src/hooks`，全局门槛 **语句 80 / 分支 75 / 函数 85 / 行 80** 不变，并按 glob 加设 hooks 80/75/80/80、utils 85/85/85/85；`vitest.config.mts` 的 `coverage.include` 即统计分母（vitest 5 已删除 `all`），排除 `*.test.ts` / `*.spec.ts` / `*.bench.ts` / `*.types.ts` / `src/test-utils/**` 与 Worker 基础设施（`useWorkerPool` / `useRuleWorker` / `useRuleWorker.parallel` / `workerPoolFinalize`） | `vitest run --coverage`；2026-12-23 实测：语句 91.13 / 分支 84.35 / 函数 92.6 / 行 93.39（hooks 91.2/78.22/94.73/94.94），全部达标 |
 | 组件规模 | 顶层 **17** 个 `.tsx`（含 `OutputPanel.parts.tsx` / `OutputPanel.formatSelect.tsx` / `SeoContent.tsx`）+ `OutputPanel.derived.ts` / `InputPanel.types.ts`，`ui/` 8 个 | `src/components/` 实测；v3.18.0 已清理 4 个孤儿组件 |
 | 源文件 >200 行 | **0 个**（2026-11-26 按真实换行数实扫 `src/` + `scripts/`） | `scripts/check-doc-facts.mjs` 权威指标；T-REFACTOR-01 已拆分全部超行文件 |

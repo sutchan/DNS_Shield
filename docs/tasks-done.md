@@ -652,5 +652,5 @@
 |---|---|---|
 | 未使用声明 | `src/app/page.tsx` 删未使用 `React` 导入；`src/utils/httpCache.ts` 删无调用方的 `clearCachedResponse` 与 `idbDelete` 导入；`useAppContext` / `isValidIpv6` / `withValidAutosave` 收敛为模块私有 | `tsc --noEmit --noUnusedLocals --noUnusedParameters` 0 错 |
 | 重复实现合并 | `idb.ts` 提取 `runWriteTx` 统一 `idbSet`/`idbDelete`；新增 `useModalExitMount` 替换 3 个弹窗相同的 200ms 退出挂载 effect；`Footer.tsx` 提取 `ExternalLinkIcon`；`rulesGeneratorTestKit` 基于 `rulesTestKit.baseSettings` 派生 | `npm run lint` 0 错 0 警；`eslint` React hooks 规则全绿 |
-| 行为保持 | 所有函数签名、DOM 结构与语义化 id、导出契约（除上述无调用方项）不变；调试输出与注释掉的代码扫描确认无残留（仅 `scripts/` CLI 输出与 `logger.ts` 合法） | 62 套件 / 407 用例通过；3 个因 forks worker 启动超时未执行的用例单独复验 3/3 通过（16 用例） |
+| 行为保持 | 所有函数签名、DOM 结构与语义化 id、导出契约（除上述无调用方项）不变；调试输出与注释掉的代码扫描确认无残留（仅 `scripts/` CLI 输出与 `logger.ts` 合法） | 66 套件 / 428 用例全绿（`--no-file-parallelism` 规避 forks worker 启动超时）；全局覆盖率 91.3/84.37/93.61/93.39 |
 | 版本同步 | `package.json` / `package-lock.json` / `src/config/version.ts` / 12 处文档展示位 / `docs/openapi.yaml` / 11 个规则产物头统一至 v3.23.2 | `sync-facts --check`、`check-openapi`、`check-doc-facts` 通过 |
