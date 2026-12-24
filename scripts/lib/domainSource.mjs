@@ -1,7 +1,9 @@
-// scripts/lib/domainSource.mjs v3.10.1
+// scripts/lib/domainSource.mjs v3.23.13
 // 解析 public/domains.txt 单一数据源为统一中间结构。
 // 语法约定：纯域名 = 黑名单；`+domain` = 白名单；`@domain=ip` = 自定义 DNS；`#` 开头 = 注释。
-// 纯函数，无副作用，便于独立测试。
+// v3.23.13：黑名单剔白名单改用与前端/测试器共用的 domainMatch「同域 + 子域继承豁免」，
+// 修复此前仅精确匹配导致预生成产物仍拦截 +example.com 子域（如 ad.qq.com）的口径漂移。
+import { buildDomainSet, isCoveredByWhitelist } from '../../src/utils/domainMatch.ts';
 
 /**
  * 解析统一域名数据源文本。
@@ -31,9 +33,9 @@ export function parseDomainSource(raw) {
     }
   }
 
-  // 黑名单剔除白名单域名，保证「白名单优先」语义
-  const whitelistSet = new Set(whitelist);
-  const blockedDomains = blacklist.filter((d) => !whitelistSet.has(d));
+  // 黑名单剔除白名单域名，保证「白名单优先」语义；口径与 SPEC 一致（同域 + 子域继承豁免）
+  const whitelistSet = buildDomainSet(whitelist);
+  const blockedDomains = blacklist.filter((d) => !isCoveredByWhitelist(d, whitelistSet));
 
   return { blockedDomains, whitelist, customDns };
 }

@@ -1,11 +1,13 @@
-// src/utils/rulesGenerator.ts v3.23.0
+// src/utils/rulesGenerator.ts v3.23.13
 // 规则生成核心：将解析后的域名数据转换为 Dnsmasq / Hosts / AdGuard / 白名单 /
 // Unbound / Pi-hole / 纯域名 / Bind RPZ / SmartDNS 12 种格式。纯函数、可单测。
 // 头部注释配置（HEADER_CONFIGS）已拆分至 headerConfigs.ts。
 // v3.23.0：白名单剔除改为「全等 + 子域继承」，与 ruleMatcher 共用 domainMatch 的单一实现。
+// v3.23.13：头部「演示」地址改由 SITE_URL 派生，不再硬编码旧域名。
 import { CustomDnsEntry, Settings, OutputContent, Translation, FormatType, ParsedData, Stats, RegexRule } from '../types';
 import { HEADER_CONFIGS } from './headerConfigs';
 import { buildDomainSet, isCoveredByWhitelist } from './domainMatch';
+import { SITE_URL } from '../config/site';
 import { buildBlockedRules, buildCustomDnsRules, buildWhitelistRules, buildRegexRules, buildHeaders, mergeContents } from './formatGenerators';
 
 // 生成头部
@@ -62,7 +64,7 @@ export const generateHeader = (
     }
   }
   lines.push(`${commentChar} ${t.header.project} https://github.com/sutchan/DNS_Shield`);
-  lines.push(`${commentChar} ${t.header.demo} https://dns.ewuse.com/`);
+  lines.push(`${commentChar} ${t.header.demo} ${SITE_URL}/`);
 
   return lines.join('\n') + '\n\n';
 };

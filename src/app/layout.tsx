@@ -15,7 +15,6 @@ import '../styles/feedback.css';
 import '../styles/hero.css';
 import '../styles/seo.css';
 import { metadata, viewport, jsonLd } from '../seo/site-meta';
-import GaScripts from '../seo/ga-scripts';
 import { APP_VERSION } from '../config/version';
 import { LANGUAGE_CODE_PATTERN } from '../config/languages';
 import { serializeJsonLd } from '../config/jsonld';
@@ -29,10 +28,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* icon 与 manifest 由 metadata.icons / metadata.manifest 统一输出（v3.18.0 移除手写的重复 link） */}
         <meta name="version" content={APP_VERSION} />
-        {/* Google Analytics 4（gtag）：衡量 ID 来自环境变量，缺失/非法时自动跳过注入 */}
-        <GaScripts />
       </head>
       <body id="app-body">
+        {/* Google Analytics 4（gtag）唯一注入点：由 GoogleAnalytics 负责，含 anonymize_ip 与路由级 page_view */}
         <GoogleAnalytics />
         {/* 首屏本地化脚本：在 DOM 解析阶段即按 localStorage 设置 <html> 的 lang / dir / .dark，
             避免 16 语言站刷新后的语言声明错误、RTL 布局跳动与深色模式闪白（T-UI-01/02）。

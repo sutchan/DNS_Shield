@@ -36,6 +36,8 @@ const connectSrc = [
   "'self'",
   ...[...new Set([...defaultFetchHosts, ...envFetchHosts])].map((host) => `https://${host}`),
   'https://www.google-analytics.com',
+  // v3.23.13：gtag 在 sendBeacon/图片回退外会走 fetch 到 www.google.com/g/collect，缺此源会被 CSP 拦截
+  'https://www.google.com',
 ].join(' ');
 
 const securityHeaders = [

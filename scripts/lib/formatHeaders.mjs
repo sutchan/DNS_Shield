@@ -1,8 +1,10 @@
-// scripts/lib/formatHeaders.mjs v3.15.0
+// scripts/lib/formatHeaders.mjs v3.23.13
 // 各输出格式的头部注释文案与统一头部生成器，对齐 src/utils/headerConfigs.ts。
 // 说明：Mosdns / Clash Meta / CoreDNS 为 v3.10.0 新增格式。
 // v3.15.0：补齐用法说明（usage）行并逐行加注释符，与运行时 generateHeader 对齐
 //（此前 usage 缺失或未加注释符，会使 dnsmasq/unbound 拒绝加载）。
+// v3.23.13：演示地址改由 SITE_URL 派生（默认 https://dns.appti.cn），避免产物硬编码旧域名。
+import { SITE_URL } from '../../src/config/site.ts';
 
 export const HEADER_TITLES = {
   dnsmasq: 'Dnsmasq 广告过滤列表',
@@ -88,7 +90,7 @@ export function buildHeader(format, { version, dateStr, domainCount, whitelistCo
     if (usageLine.trim()) lines.push(`${c} ${usageLine.trim()}`);
   }
   lines.push(`${c} 项目: https://github.com/sutchan/DNS_Shield`);
-  lines.push(`${c} 演示: https://dns.ewuse.com/`);
+  lines.push(`${c} 演示: ${SITE_URL}/`);
   lines.push(`${c}`);
   lines.push(`${c} ${sep}`);
 
