@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/checks/check-task-drift.mjs — 任务型表述与任务清单唯一来源巡检
+// scripts/checks/check-task-drift.mjs v3.23.7 — 任务型表述与任务清单唯一来源巡检
 //
 // 规范：docs/SPEC.md §5.3「任务记录规范（强制）」——docs/tasks.md 是未完成任务
 // 唯一来源；其他文档/代码不得另建任务清单或残留未登记的 TODO / 待评估 / 修： 等
@@ -11,6 +11,8 @@
 //   2. 源码（src / scripts / e2e）中不得残留 TODO / FIXME 标记（应先登记 tasks.md）。
 //   3. 当前态文档中不得出现「待评估 / 待验证 / 未闭环 / 未修复 / 修：」等任务型短语，
 //      规范原文与示例文案经下方 ALLOWLIST 显式豁免。
+//   4. docs/ 下不得出现与规范路径 docs/tasks.md 仅大小写不同的文件（Windows 大小写
+//      不敏感文件系统会把 TASKS.md 当成 tasks.md，导致巡检误报第二份任务清单）。
 //
 // 排除：已完成归档（tasks-done.md）、冻结快照（AUDIT-REPORT*/STRUCTURE-REVIEW）、
 // 任务唯一来源本身（tasks.md）与历史变更日志（CHANGELOG.md）。
@@ -104,6 +106,15 @@ for (const file of markdowns) {
     if (allowed) return;
     violations.push(`${r}:${i + 1} 出现任务型表述「${line.trim().slice(0, 60)}」——请先登记到 docs/tasks.md`);
   });
+}
+
+// ---- 4. 规范任务文件名大小写冲突 ----
+for (const entry of fs.readdirSync(path.join(ROOT, 'docs'), { withFileTypes: true })) {
+  if (entry.name.toLowerCase() === 'tasks.md' && entry.name !== 'tasks.md') {
+    violations.push(
+      `docs/${entry.name} 与规范路径 docs/tasks.md 大小写冲突——在大小写不敏感文件系统上会被误判为第二份任务清单，请恢复为 tasks.md`
+    );
+  }
 }
 
 // 读取任务唯一来源的当前登记数（信息性输出）
