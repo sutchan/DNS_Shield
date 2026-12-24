@@ -1,4 +1,4 @@
-// src/utils/__tests__/domainMatch.test.ts v3.23.0
+// src/utils/__tests__/domainMatch.test.ts v3.23.6
 // 覆盖「全等 + 子域继承」匹配语义：该实现同时服务规则测试器与规则生成的白名单剔除，
 // 两处一旦漂移就会出现「测试器说已豁免、导出产物仍拦截子域」（本轮统一的口径）。
 import { describe, it, expect } from 'vitest';
@@ -7,7 +7,7 @@ import {
   isSameOrSubdomainOf,
   buildDomainSet,
   isCoveredByWhitelist,
-} from '.././domainMatch';
+} from '../domainMatch';
 
 describe('domainMatch · normalizeRuleDomain', () => {
   it('去掉通配前缀、首尾点号并转小写', () => {

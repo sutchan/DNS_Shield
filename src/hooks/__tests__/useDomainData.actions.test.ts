@@ -1,11 +1,11 @@
-// src/hooks/__tests__/useDomainData.actions.test.ts v3.15.0
+// src/hooks/__tests__/useDomainData.actions.test.ts v3.23.6
 // @vitest-environment jsdom
 // 排序 / 去重 / 清空 / 输入交互契约。
 // （原 useDomainData.test.ts 按关注点拆分，本文件承接「操作」分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useDomainData } from '.././useDomainData';
+import { useDomainData } from '../useDomainData';
 import {
   clearAutosaveMock,
   resetDomainDataMocks,

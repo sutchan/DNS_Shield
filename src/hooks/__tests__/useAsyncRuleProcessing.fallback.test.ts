@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useAsyncRuleProcessing.fallback.test.ts v3.18.1
+// src/hooks/__tests__/useAsyncRuleProcessing.fallback.test.ts v3.23.6
 // @vitest-environment jsdom
 // 回归：Worker 失败 / 崩溃 / postMessage 异常会以空文本或 null 兜底，
 // 排序与去重必须回退主线程同步实现，不能把空串当成功结果写回输入框（数据丢失）。
@@ -7,8 +7,8 @@ import { renderHook } from '../../test-utils/renderHook';
 
 const { runMock } = vi.hoisted(() => ({ runMock: vi.fn() }));
 
-vi.mock('.././useRuleWorker', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('.././useRuleWorker')>();
+vi.mock('../useRuleWorker', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../useRuleWorker')>();
   return {
     ...actual,
     useRuleWorker: () => ({
@@ -20,8 +20,8 @@ vi.mock('.././useRuleWorker', async (importOriginal) => {
   };
 });
 
-import { useAsyncRuleProcessing } from '.././useAsyncRuleProcessing';
-import { WORKER_LINE_THRESHOLD } from '.././useRuleWorker';
+import { useAsyncRuleProcessing } from '../useAsyncRuleProcessing';
+import { WORKER_LINE_THRESHOLD } from '../useRuleWorker';
 
 // 超过 Worker 阈值才会走 run()；文本需非空，否则空串本身是合法结果
 const bigText = Array.from(

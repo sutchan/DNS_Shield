@@ -1,4 +1,4 @@
-// src/browser/__tests__/analytics.test.ts v3.10.3
+// src/browser/__tests__/analytics.test.ts v3.23.6
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
   GA_MEASUREMENT_ID_ENV,
@@ -8,7 +8,7 @@ import {
   normalizeGaMeasurementId,
   readGaMeasurementIdFromEnv,
   resolveGaMeasurementId,
-} from '.././analytics';
+} from '../analytics';
 
 // 测试夹具使用虚构 ID（形如 GA4 但非真实属性），真实衡量 ID 只允许存在于部署环境变量中
 const VALID_ID = 'G-TESTID0001';

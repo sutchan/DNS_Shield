@@ -1,7 +1,7 @@
-// src/utils/__tests__/httpCache.test.ts v3.22.0
+// src/utils/__tests__/httpCache.test.ts v3.23.6
 // T-AUD-M03 / T-AUD-M13：缓存层运行时类型守卫与 TTL 回归。
 import { describe, it, expect } from 'vitest';
-import { CACHE_TTL_MS, isHttpCacheRecord } from '.././httpCache';
+import { CACHE_TTL_MS, isHttpCacheRecord } from '../httpCache';
 
 describe('isHttpCacheRecord', () => {
   const valid = { text: 'ads.example.com\n', etag: '"abc123"', fetchedAt: Date.now() };

@@ -1,11 +1,11 @@
-// src/hooks/__tests__/useHomeController.contract.test.ts v3.15.0
+// src/hooks/__tests__/useHomeController.contract.test.ts v3.23.6
 // @vitest-environment jsdom
 // 聚合契约（输入/解析/规则/URL 列表与 Worker 进度）
 // （原 useHomeController.test.ts 按关注点拆分，本文件承接其中一个分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useHomeController } from '.././useHomeController';
+import { useHomeController } from '../useHomeController';
 import { getTranslation } from '../../utils/i18n';
 
 const t = getTranslation('zh-cn');

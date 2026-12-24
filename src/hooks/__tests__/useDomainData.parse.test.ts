@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useDomainData.parse.test.ts v3.15.0
+// src/hooks/__tests__/useDomainData.parse.test.ts v3.23.6
 // @vitest-environment jsdom
 // 解析编排契约（T-P1-05）：小文本（低于 Worker 阈值）立即解析以保预览实时；
 // 大文本走 300ms 防抖，避免每次按键都触发重计算；阈值边界行为明确。
@@ -7,8 +7,8 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useDomainData } from '.././useDomainData';
-import { WORKER_LINE_THRESHOLD } from '.././useRuleWorker';
+import { useDomainData } from '../useDomainData';
+import { WORKER_LINE_THRESHOLD } from '../useRuleWorker';
 import {
   fetchWithCacheMock,
   parseSourceMock,

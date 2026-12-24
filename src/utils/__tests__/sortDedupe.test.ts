@@ -1,6 +1,6 @@
-// src/utils/__tests__/sortDedupe.test.ts v3.9.0
+// src/utils/__tests__/sortDedupe.test.ts v3.23.6
 import { describe, it, expect } from 'vitest';
-import { sortDomains, dedupeDomains } from '.././sortDedupe';
+import { sortDomains, dedupeDomains } from '../sortDedupe';
 
 describe('sortDomains', () => {
   it('保留表头注释在最前，按字母序排列普通域名', () => {

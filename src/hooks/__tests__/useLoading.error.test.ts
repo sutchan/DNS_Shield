@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useLoading.error.test.ts v3.15.0
+// src/hooks/__tests__/useLoading.error.test.ts v3.23.6
 // @vitest-environment jsdom
 // 加载编排契约（失败分支）：onError 回调、errorToast 提示与参数、
 // loading → error 提示顺序；失败时 onSuccess 不得被调用且 isLoading 必须复位。
@@ -6,7 +6,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useLoading } from '.././useLoading';
+import { useLoading } from '../useLoading';
 
 describe('useLoading · 失败分支', () => {
   it('失败路径：调用 onError 并提示 errorToast，且不调用 onSuccess', async () => {

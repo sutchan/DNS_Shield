@@ -1,11 +1,11 @@
-// src/hooks/__tests__/useDomainData.autosave.priority.test.ts v3.22.4
+// src/hooks/__tests__/useDomainData.autosave.priority.test.ts v3.23.6
 // @vitest-environment jsdom
 // 自动保存编排契约（B）：草稿/远端优先级与手动保存结果反馈。
 // （T-REFACTOR-01：从 useDomainData.autosave.test.ts 按关注点拆出）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useDomainData } from '.././useDomainData';
+import { useDomainData } from '../useDomainData';
 import {
   fetchWithCacheMock,
   readAutosaveMock,

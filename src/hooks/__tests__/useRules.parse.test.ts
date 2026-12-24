@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useRules.parse.test.ts v3.15.0
+// src/hooks/__tests__/useRules.parse.test.ts v3.23.6
 // @vitest-environment jsdom
 // T-P1-05 单一解析源契约：useRules 直接复用上层传入的 parsedData，
 // 绝不二次调用 parseSource（回归守卫）。
@@ -6,7 +6,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useRules } from '.././useRules';
+import { useRules } from '../useRules';
 import { generateSingleFormat } from '../../utils/formatGenerators.single';
 import { parseSource } from '../../utils/parser';
 import { t, baseSettings, parsedData, makeStableToast } from '../../test-utils/rulesTestKit';

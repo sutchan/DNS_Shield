@@ -1,10 +1,10 @@
-// src/hooks/__tests__/useVirtualList.test.ts v3.22.0
+// src/hooks/__tests__/useVirtualList.test.ts v3.23.6
 // @vitest-environment jsdom
 // 虚拟列表的切片数学：阈值以下全量返回；阈值以上按行高换算可视区间并叠加 overscan。
 import { describe, it, expect, afterEach } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useVirtualList, LINE_HEIGHT_PX } from '.././useVirtualList';
+import { useVirtualList, LINE_HEIGHT_PX } from '../useVirtualList';
 
 afterEach(() => {
   document.body.innerHTML = '';

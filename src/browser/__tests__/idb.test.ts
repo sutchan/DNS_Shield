@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// src/browser/__tests__/idb.test.ts v3.23.0
+// src/browser/__tests__/idb.test.ts v3.23.6
 // 覆盖 IndexedDB 封装的三类路径：环境不可用降级、正常读写删、打开/事务失败重置单例。
 // jsdom 不提供 indexedDB，这里用最小 fake 实现（Map 支撑的 objectStore + 异步 request），
 // 既能验证成功路径，也能验证 T-AUD-M08 要求的「失败后重置单例可重试」。
@@ -13,7 +13,7 @@ import {
   idbSet,
   idbDelete,
   __resetIdbForTest,
-} from '.././idb';
+} from '../idb';
 
 type Handler = (() => void) | null;
 

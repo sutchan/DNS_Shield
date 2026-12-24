@@ -1,6 +1,6 @@
-// src/utils/__tests__/scriptGenerator.test.ts v3.22.0
+// src/utils/__tests__/scriptGenerator.test.ts v3.23.6
 import { describe, it, expect } from 'vitest';
-import { generateRouterScript } from '.././scriptGenerator';
+import { generateRouterScript } from '../scriptGenerator';
 
 describe('scriptGenerator', () => {
   const testUrl = 'https://example.com/dnsmasq.conf';

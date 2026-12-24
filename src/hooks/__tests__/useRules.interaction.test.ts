@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useRules.interaction.test.ts v3.15.0
+// src/hooks/__tests__/useRules.interaction.test.ts v3.23.6
 // @vitest-environment jsdom
 // 交互回调契约：生成按钮、生效后统计回传、下载文件名随格式切换、
 // 复制成功/失败降级、输出滚动同步与行号槽位刷新。
@@ -6,7 +6,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useRules } from '.././useRules';
+import { useRules } from '../useRules';
 import { downloadOutput as downloadOutputUtil, copyToClipboard } from '../../browser/fileUtils';
 import { generateSingleFormat } from '../../utils/formatGenerators.single';
 import { t, baseSettings, parsedData, makeStableToast, mutableRef } from '../../test-utils/rulesTestKit';

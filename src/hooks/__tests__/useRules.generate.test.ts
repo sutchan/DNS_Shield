@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useRules.generate.test.ts v3.15.0
+// src/hooks/__tests__/useRules.generate.test.ts v3.23.6
 // @vitest-environment jsdom
 // T-P1-06 惰性生成契约：只生成 currentFormat 一种格式的文本，不同步生成全部 12 种；
 // 内容/格式变化时自动重新生成，确保预览始终反映当前数据。
@@ -6,7 +6,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act, useState } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useRules } from '.././useRules';
+import { useRules } from '../useRules';
 import { ALL_FORMATS } from '../../types/formats';
 import type { ParsedData } from '../../types';
 import { generateSingleFormat } from '../../utils/formatGenerators.single';

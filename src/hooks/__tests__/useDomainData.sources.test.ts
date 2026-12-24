@@ -1,11 +1,11 @@
-// src/hooks/__tests__/useDomainData.sources.test.ts v3.22.0
+// src/hooks/__tests__/useDomainData.sources.test.ts v3.23.6
 // @vitest-environment jsdom
 // 远端/本地源加载契约：远端预设源优先、失败回退同源 /domains.txt、
 // 全源失败时给出用户可见告警（T-P1-09），且任何情况下都不写入非法内容。
 // （原 useDomainData.test.ts 按关注点拆分，本文件承接「源加载」分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { renderHook } from '../../test-utils/renderHook';
-import { useDomainData } from '.././useDomainData';
+import { useDomainData } from '../useDomainData';
 import {
   fetchWithCacheMock,
   isValidAutosaveMock,

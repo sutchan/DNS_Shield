@@ -1,11 +1,11 @@
-// src/hooks/__tests__/useRules.settings.test.ts v3.15.0
+// src/hooks/__tests__/useRules.settings.test.ts v3.23.6
 // @vitest-environment jsdom
 // 设置变更联动契约（T-P1-13）：设置项（IP、项目名、去通配/去重开关等）与界面语言
 // 都会影响头部注释与规则正文，变更后必须重新生成，预览与导出不得停留在旧口径。
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act, useState } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useRules } from '.././useRules';
+import { useRules } from '../useRules';
 import { generateSingleFormat } from '../../utils/formatGenerators.single';
 import { t, baseSettings, parsedData, makeStableToast } from '../../test-utils/rulesTestKit';
 

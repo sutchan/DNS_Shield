@@ -1,6 +1,6 @@
-// src/utils/__tests__/logger.test.ts v3.10.1
+// src/utils/__tests__/logger.test.ts v3.23.6
 import { describe, it, expect } from 'vitest';
-import { logger } from '.././logger';
+import { logger } from '../logger';
 
 describe('logger', () => {
   it('provides error, warn, info, and debug methods without throwing', () => {

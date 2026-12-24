@@ -1,6 +1,6 @@
-// src/utils/__tests__/parser.test.ts v3.22.0
+// src/utils/__tests__/parser.test.ts v3.23.6
 import { describe, it, expect } from 'vitest';
-import { parseSource, sortDomains, dedupeDomains } from '.././parser';
+import { parseSource, sortDomains, dedupeDomains } from '../parser';
 
 describe('parseSource', () => {
   // L-06：空输入不能被计为 1 行

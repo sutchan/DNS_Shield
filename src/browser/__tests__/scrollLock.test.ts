@@ -1,9 +1,9 @@
-// src/browser/__tests__/scrollLock.test.ts v3.15.0
+// src/browser/__tests__/scrollLock.test.ts v3.23.6
 // @vitest-environment jsdom
 // 共享滚动锁契约（T-P1-17）：多弹窗叠放时以引用计数管理 body 滚动，
 // 关闭内层弹窗不得解除外层弹窗的锁定，全部关闭后必须恢复原始 overflow。
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { lockScroll, unlockScroll, getScrollLockState } from '.././scrollLock';
+import { lockScroll, unlockScroll, getScrollLockState } from '../scrollLock';
 
 beforeEach(() => {
   document.body.style.overflow = '';

@@ -1,10 +1,10 @@
-// src/hooks/__tests__/useModalEscape.test.ts v3.15.0
+// src/hooks/__tests__/useModalEscape.test.ts v3.23.6
 // @vitest-environment jsdom
 // 弹窗栈契约（T-P1-16）：一次 Escape 只关闭栈顶弹窗，
 // 叠放的多层弹窗不会被同一个按键一次性全部关闭。
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook } from '../../test-utils/renderHook';
-import { useModalEscape, getModalStackDepth } from '.././useModalEscape';
+import { useModalEscape, getModalStackDepth } from '../useModalEscape';
 
 describe('useModalEscape', () => {
   it('未打开时不注册监听，也不响应 Escape', () => {

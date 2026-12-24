@@ -1,12 +1,12 @@
-// src/utils/__tests__/rulesGenerator.header.test.ts v3.15.0
+// src/utils/__tests__/rulesGenerator.header.test.ts v3.23.6
 // 导出头部注释契约（T-P1-10）：头部每一行（含 usage 说明）都必须带格式注释符。
 // 历史缺陷：usage 行未加注释符，导出的 dnsmasq/unbound 配置会被判定为未知指令而
 // 拒绝加载（路由器 DNS 失效），hosts/AdGuard 清单会混入非法条目，RPZ 区域文件语法报错。
 import { describe, it, expect } from 'vitest';
-import { generateHeader } from '.././rulesGenerator';
-import { buildHeaders } from '.././formatGenerators';
-import { HEADER_CONFIGS } from '.././headerConfigs';
-import { getTranslation } from '.././i18n';
+import { generateHeader } from '../rulesGenerator';
+import { buildHeaders } from '../formatGenerators';
+import { HEADER_CONFIGS } from '../headerConfigs';
+import { getTranslation } from '../i18n';
 import { baseSettings } from '../../test-utils/rulesTestKit';
 import type { Translation } from '../../types';
 

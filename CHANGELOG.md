@@ -5,7 +5,13 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.5 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.6 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.6] - 2026-12-24
+
+### Refactored
+- 归一化 58 个 `__tests__` 文件中 80 处目录集中化遗留的 `.././` 冗余相对导入为 `../`，同步被改动文件头注释版本
+- `docs/tasks.md` 瘦身归档：历轮进度摘要与状态重评日志完整迁移至 `docs/tasks-done.md` §二十一，主清单仅保留「当前同步时间戳 + 实时指标 + 未完成任务（0 项）」；版本展示位同步至 v3.23.6
 
 ## [3.23.5] - 2026-12-24
 

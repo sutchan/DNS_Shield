@@ -1,9 +1,9 @@
-// src/utils/__tests__/rulesGenerator.formats.test.ts v3.23.0
+// src/utils/__tests__/rulesGenerator.formats.test.ts v3.23.6
 // 后增格式（Mosdns / Clash Meta / CoreDNS / Unbound / Pi-hole / 纯域名 /
 // Bind RPZ / SmartDNS）的生成契约与 header 注释符/用法文案。
 // 基础格式与白名单语义见 rulesGenerator.test.ts；共享装置在 test-utils。
 import { describe, it, expect } from 'vitest';
-import { generateRules, generateHeader } from '.././rulesGenerator';
+import { generateRules, generateHeader } from '../rulesGenerator';
 import { baseSettings, t } from '../../test-utils/rulesGeneratorTestKit';
 import type { CustomDnsEntry } from '../../types';
 

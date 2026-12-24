@@ -1,9 +1,9 @@
-// src/config/__tests__/version.test.ts v3.22.0
+// src/config/__tests__/version.test.ts v3.23.6
 // L-08 / T-VER-01：版本号权威源为 package.json，运行时常量与构建配置不得漂移。
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_VERSION } from '.././version';
+import { APP_VERSION } from '../version';
 
 const root = join(process.cwd());
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string };

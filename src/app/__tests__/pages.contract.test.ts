@@ -1,4 +1,4 @@
-// src/app/__tests__/pages.contract.test.ts v3.22.1
+// src/app/__tests__/pages.contract.test.ts v3.23.6
 // 页面与关键交互组件的 DOM 契约测试（补齐「页面/组件零测试」盲区）。
 // 采用 react-dom/server 静态渲染，无需 @testing-library/react，不改 vitest 收集规则。
 // 断言：语义化 id（SPEC §4.4 kebab-case）、标题层级、ARIA 关联、空态/错误态文案。
@@ -7,9 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import Loading from '.././loading';
-import ErrorPage from '.././error';
-import GlobalError from '.././global-error';
+import Loading from '../loading';
+import ErrorPage from '../error';
+import GlobalError from '../global-error';
 import SeoContent from '../../components/SeoContent';
 
 const render = (el: React.ReactElement) => renderToStaticMarkup(el);

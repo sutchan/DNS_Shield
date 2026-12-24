@@ -1,10 +1,10 @@
-// src/utils/__tests__/rulesGenerator.test.ts v3.23.0
+// src/utils/__tests__/rulesGenerator.test.ts v3.23.6
 // 基础格式（Dnsmasq / Hosts / AdGuard）与白名单语义的生成契约。
 // 新增格式（unbound/pihole/domains/bind/smartdns/mosdns/clash/coredns）与
 // header 用法文案见 rulesGenerator.formats.test.ts；共享装置在 test-utils。
 import { describe, it, expect } from 'vitest';
-import { generateRules } from '.././rulesGenerator';
-import { parseSource } from '.././parser';
+import { generateRules } from '../rulesGenerator';
+import { parseSource } from '../parser';
 import { baseSettings, settingsWith, t } from '../../test-utils/rulesGeneratorTestKit';
 import type { CustomDnsEntry } from '../../types';
 

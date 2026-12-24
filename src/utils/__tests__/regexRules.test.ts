@@ -1,4 +1,4 @@
-// src/utils/__tests__/regexRules.test.ts v3.11.0
+// src/utils/__tests__/regexRules.test.ts v3.23.6
 import { describe, it, expect } from 'vitest';
 import {
   parseRegexRule,
@@ -6,7 +6,7 @@ import {
   toPiHoleRegex,
   convertRegexRule,
   extractRegexRules
-} from '.././regexRules';
+} from '../regexRules';
 
 const ADS = '/^ads\\./';
 const TRACK = 'regex:^track\\.';

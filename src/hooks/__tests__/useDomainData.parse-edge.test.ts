@@ -1,12 +1,12 @@
-// src/hooks/__tests__/useDomainData.parse-edge.test.ts v3.15.0
+// src/hooks/__tests__/useDomainData.parse-edge.test.ts v3.23.6
 // @vitest-environment jsdom
 // 解析编排边界契约：连续输入只保留最后一次、显式触发解析、解析失败降级提示。
 // （原 useDomainData.test.ts 按关注点拆分，本文件承接其中一个分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useDomainData } from '.././useDomainData';
-import { WORKER_LINE_THRESHOLD } from '.././useRuleWorker';
+import { useDomainData } from '../useDomainData';
+import { WORKER_LINE_THRESHOLD } from '../useRuleWorker';
 import {
   parseSourceMock,
   resetDomainDataMocks,

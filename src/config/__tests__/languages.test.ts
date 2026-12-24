@@ -1,8 +1,8 @@
-// src/config/__tests__/languages.test.ts v3.22.0
+// src/config/__tests__/languages.test.ts v3.23.6
 // T-AUD-L03 / T-AUD-L04：语言白名单单一来源 + JSON-LD 转义回归。
 import { describe, it, expect } from 'vitest';
-import { LANGUAGE_CODES, LANGUAGE_CODE_PATTERN, isSupportedLanguageCode } from '.././languages';
-import { serializeJsonLd } from '.././jsonld';
+import { LANGUAGE_CODES, LANGUAGE_CODE_PATTERN, isSupportedLanguageCode } from '../languages';
+import { serializeJsonLd } from '../jsonld';
 import { supportedLanguages } from '../../utils/i18n';
 
 describe('语言代码白名单', () => {

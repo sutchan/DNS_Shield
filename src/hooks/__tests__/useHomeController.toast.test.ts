@@ -1,11 +1,11 @@
-// src/hooks/__tests__/useHomeController.toast.test.ts v3.19.1
+// src/hooks/__tests__/useHomeController.toast.test.ts v3.23.6
 // @vitest-environment jsdom
 // T-P3-05 toast 缺翻译键降级契约（绝不向用户暴露原始键名）
 // （原 useHomeController.test.ts 按关注点拆分，本文件承接其中一个分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/renderHook';
-import { useHomeController } from '.././useHomeController';
+import { useHomeController } from '../useHomeController';
 import { getTranslation } from '../../utils/i18n';
 
 const t = getTranslation('zh-cn');

@@ -1,9 +1,9 @@
-// src/hooks/__tests__/useLineNumbers.test.ts v3.15.0
+// src/hooks/__tests__/useLineNumbers.test.ts v3.23.6
 // @vitest-environment jsdom
 // 行号槽位生成契约（T-P2-01）：按文本行数输出连续行号；行数未变化时跳过重绘，
 // 避免在超长文本中编辑时每次按键都重新生成数十万字符。
 import { describe, it, expect, beforeEach } from 'vitest';
-import { generateLineNumbers } from '.././useLineNumbers';
+import { generateLineNumbers } from '../useLineNumbers';
 
 let slot: HTMLDivElement;
 
