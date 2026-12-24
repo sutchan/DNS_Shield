@@ -7,6 +7,18 @@
 
 > 最后审查：2026-12-24（与 package.json v3.23.12 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
+## [3.23.13] - 2026-12-24
+
+### Fixed
+- 修复 `src/app/layout.tsx` 首屏语言/主题内联脚本正则缺少闭合 `/` 导致的 `SyntaxError: Invalid regular expression: missing /`，补齐契约测试覆盖合法/非法语种回退与 RTL 方向
+- `scripts/lib/domainSource.mjs` 黑名单剔白名单改用 `src/utils/domainMatch.ts` 的「同域 + 子域继承豁免」，重建 11 个规则产物与 `category-index.txt`（有效黑名单 495，消除前端生成与预生成产物两套口径）
+- 移除重复的 GA4 注入模块（`src/seo/ga-scripts.tsx`、`src/browser/analytics.ts` 及单测），仅保留带 `anonymize_ip: true` 的 `GoogleAnalytics` 单一注入点；生产 CSP `connect-src` 增加 `https://www.google.com`（`next.config.js` / `edgeone.json` / `docs/SPEC.md`）
+
+### Changed
+- `SITE_URL` 支持 `NEXT_PUBLIC_SITE_URL` 覆盖，默认 `https://dns.appti.cn`；同步 canonical / JSON-LD / robots / sitemap / 规则产物演示地址与当前态文档域名
+- `sitemap.xml` 移除 16 条指向同一 URL 的重复 hreflang，仅保留 `x-default`
+- 升级至 v3.23.13 并同步文档指标（65 套件 / 422 用例）
+
 ## [3.23.12] - 2026-12-24
 
 ### Docs

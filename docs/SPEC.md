@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-23（与 package.json v3.23.12 对齐） · 文档集版本：v3.23.2
+> 最后审查：2026-12-23（与 package.json v3.23.13 对齐） · 文档集版本：v3.23.2
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -47,9 +47,9 @@
 | 目标用户 | 使用梅林/OpenWrt/小米/华硕/TP-Link 等路由器的用户 |
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源（历史 fork 托管） | https://github.com/sutchan/DNS_Shield（raw 预设源，见 §9.3，勿改） |
-| 演示地址 | https://dns.ewuse.com/ |
-| 当前版本 | v3.23.12 |
-| 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
+| 演示地址 | https://dns.appti.cn/ |
+| 当前版本 | v3.23.13 |
+| 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
 | 通知组件 | sonner |
@@ -167,13 +167,11 @@ dns-shield/
 │   │   ├── site-meta.ts            # 站点元数据（re-export JSON-LD）
 │   │   ├── json-ld.ts              # 站点级 @graph：Organization / WebSite / WebPage / SoftwareApplication
 │   │   ├── about-json-ld.ts        # /about/ 页级 @graph：WebPage / FAQPage / HowTo
-│   │   ├── meta-content.ts         # 标题与描述单一来源
-│   │   └── ga-scripts.tsx          # GA4 脚本注入（衡量 ID 取自环境变量，缺失/非法则不注入）
-│   ├── browser/                    # 浏览器适配层（localStorage / IndexedDB / DOM / GA，v3.23.3 从 utils/hooks 归位）
+│   │   └── meta-content.ts         # 标题与描述单一来源
+│   ├── browser/                    # 浏览器适配层（localStorage / IndexedDB / DOM，v3.23.3 从 utils/hooks 归位）
 │   │   ├── autosaveStorage.ts      # localStorage 草稿读写
 │   │   ├── idb.ts                  # IndexedDB 持久化
 │   │   ├── fileUtils.ts            # 文件下载、复制、URL 获取
-│   │   ├── analytics.ts            # GA4 衡量 ID 读取/校验与 gtag 片段生成
 │   │   ├── scrollLock.ts           # 共享滚动锁（引用计数）
 │   │   └── __tests__/              # 适配层单测
 │   ├── workers/
@@ -282,10 +280,10 @@ dns-shield/
 | 目录 | 职责 | 禁止事项 |
 |------|------|----------|
 | `src/app/` | App Router 约定层：路由、布局、全局样式入口、PWA/llms.txt 路由 | 不得放业务逻辑或纯工具模块；`page.tsx`/`layout.tsx` 等约定文件**不可重命名**（框架按路径加载） |
-| `src/seo/` | `<head>` 注入类关注点：站点元数据、JSON-LD、GA4 脚本（v3.23.3 由 `(seo)` 路由组归位） | 不承载路由文件；路由组仅用于 URL/布局分组，不借用为纯工具目录 |
+| `src/seo/` | `<head>` 注入类关注点：站点元数据、JSON-LD（v3.23.3 由 `(seo)` 路由组归位；GA4 唯一注入点为 `src/components/google-analytics.tsx`） | 不承载路由文件；路由组仅用于 URL/布局分组，不借用为纯工具目录 |
 | `src/components/` | 展示层（`.tsx`）与派生状态；`ui/` 为 shadcn 基础组件 | 不得在组件内直接 fetch 或写 localStorage（交 `hooks/` / `browser/`）；单文件 ≤200 行 |
 | `src/hooks/` | 状态编排层：仅 React Hooks（副作用、Worker 调度、自动保存编排） | 不得放非 hook 纯模块或可独立测试的纯计算（放 `utils/` / `browser/` / `workers/`）；返回值对象须 `useMemo` 稳定 |
-| `src/browser/` | 浏览器适配层：`localStorage` / `IndexedDB` / DOM / GA 等依赖浏览器全局的实现 | 须可在 jsdom 环境单测；不得反向依赖 `hooks/` 或组件 |
+| `src/browser/` | 浏览器适配层：`localStorage` / `IndexedDB` / DOM 等依赖浏览器全局的实现 | 须可在 jsdom 环境单测；不得反向依赖 `hooks/` 或组件 |
 | `src/utils/` | 纯函数层：解析、校验、排序去重、规则生成、fetch 护栏、类名合并 | 不得依赖 React 或浏览器全局（须可在 node 环境单测） |
 | `src/workers/` | 后台线程与分片调度：Worker 入口、派发调度、结果聚合 | 入口文件名不可改（`new URL(..., import.meta.url)` 需静态可分析） |
 | `src/config/` | 站点/应用事实与常量（版本、站点信息、默认设置、GEO 文案） | 不得硬编码版本号（取 `version.ts`）；格式清单等事实应集中而非多处复制 |
@@ -301,7 +299,7 @@ dns-shield/
 **硬约束（改动前必查引用）**：
 
 1. `scripts/sync-facts.mjs` 硬编码读取 7 个文档（`README.md`/`README.en.md`/`DEPLOYMENT.md`/`docs/SPEC.md`/`docs/config.yaml`/`docs/tasks.md`/`docs/CHECKLIST.md`）——**这些文件不得移动或改名**，否则 CI 版本门禁直接失败。
-2. `public/` 下 11 个规则产物 + `domains.txt` 是线上订阅端点，URL 形如 `https://dns.ewuse.com/dnsmasq.conf`。
+2. `public/` 下 11 个规则产物 + `domains.txt` 是线上订阅端点，URL 形如 `https://dns.appti.cn/dnsmasq.conf`。
 3. 目录重构前先跑引用检索（`search_content` / `git grep`），确认无引用后再动；「搜索无 import 命中」不等于死代码——locale JSON 由 `i18n.ts` 静态 import、CSS 由 `layout.tsx` side-effect 导入、App Router 约定文件由框架按路径加载、测试装置由 `vitest.config.mts` 字符串路径引用。
 
 ## 3. 域名格式规范
@@ -316,7 +314,7 @@ dns-shield/
 | `@` | 自定义 DNS 指向 | `@example.com=0.0.0.0` |
 | `#` | 注释行 | `# 这是注释` |
 
-**白名单匹配口径（v3.23.0 起统一）**：白名单按**同域 + 子域继承豁免**——`+example.com` 同时豁免 `example.com` 与其下所有子域（`a.b.example.com` 视为被覆盖）；带 `*.` 前缀的黑名单项与不带前缀写法等价，均先归一化为裸域名再判定。生成侧（`rulesGenerator.prepareRuleData`）与测试器（`ruleMatcher.isDomainMatch`）共用 `src/utils/domainMatch.ts` 的单一实现，禁止任一侧另写一套比较逻辑。
+**白名单匹配口径（v3.23.0 起统一，v3.23.13 扩展到预生成生成器）**：白名单按**同域 + 子域继承豁免**——`+example.com` 同时豁免 `example.com` 与其下所有子域（`a.b.example.com` 视为被覆盖）；带 `*.` 前缀的黑名单项与不带前缀写法等价，均先归一化为裸域名再判定。运行时生成侧（`rulesGenerator.prepareRuleData`）、测试器（`ruleMatcher.isDomainMatch`）与预生成生成器（`scripts/lib/domainSource.mjs`）共用 `src/utils/domainMatch.ts` 的单一实现，禁止任一侧另写一套比较逻辑。
 
 ### 3.2 输出格式
 
@@ -363,7 +361,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.12 |
+| 版本号 | 3.23.13 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -620,7 +618,7 @@ GitHub Release 由 CI 自动发布，不要求手动打 tag。当 `main` 分支�
 
 | 头部 | 值 | 说明 |
 |------|-----|------|
-| Content-Security-Policy | default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https: blob: https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://easylist-downloads.adblockplus.org https://www.google-analytics.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; upgrade-insecure-requests | 内容安全策略，防止 XSS 和数据注入。**【强制·单一来源】** `next.config.js` 是唯一安全头定义处（`vercel.json` 已删除，双源差异不复存在）；`require-trusted-types-for 'script'` 的评估已闭环（T-SEC-01，结论为暂不启用，见 `docs/05-security-assessment-csp.md`），当前生产 CSP **不含**该指令。`next.config.js` 头部注释中「改一处必须同步另一处 / CI 安全头一致性检查」为失效的历史表述。**【约定】** dev（`NODE_ENV !== 'production'`）为 `script-src` 追加 `'unsafe-eval'`、为 `object-src` 放行 `data:`，生产构建均不含；上表 `connect-src` 为生产枚举值，由 `src/config/fetchHosts.ts` 的默认 host + 环境变量预设 host 派生，`edgeone.json` 由 `check-security-headers.mjs` 校验同值（禁止 `'https:'` 通配）。 |
+| Content-Security-Policy | default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; img-src 'self' data: https: blob: https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://easylist-downloads.adblockplus.org https://www.google-analytics.com https://www.google.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; upgrade-insecure-requests | 内容安全策略，防止 XSS 和数据注入。**【强制·单一来源】** `next.config.js` 是唯一安全头定义处（`vercel.json` 已删除，双源差异不复存在）；`require-trusted-types-for 'script'` 的评估已闭环（T-SEC-01，结论为暂不启用，见 `docs/05-security-assessment-csp.md`），当前生产 CSP **不含**该指令。`next.config.js` 头部注释中「改一处必须同步另一处 / CI 安全头一致性检查」为失效的历史表述。**【约定】** dev（`NODE_ENV !== 'production'`）为 `script-src` 追加 `'unsafe-eval'`、为 `object-src` 放行 `data:`，生产构建均不含；上表 `connect-src` 为生产枚举值，由 `src/config/fetchHosts.ts` 的默认 host + 环境变量预设 host 派生，`edgeone.json` 由 `check-security-headers.mjs` 校验同值（禁止 `'https:'` 通配）。 |
 | Strict-Transport-Security | max-age=63072000; includeSubDomains; preload | HSTS，强制 HTTPS |
 | Cross-Origin-Opener-Policy | same-origin | 防止跨窗口攻击 |
 | Cross-Origin-Resource-Policy | same-origin | 限制跨域资源加载 |

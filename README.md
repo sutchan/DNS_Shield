@@ -6,7 +6,7 @@
 
 > 最后审查：2026-12-23（与 package.json v3.23.2 对齐）
 
-[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.12-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.13-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 基于 DNS 的广告过滤规则库：在路由器或 DNS 服务上配置一次，即可为全屋设备拦截广告与追踪域名。既支持从统一域名数据源**生成** 12 种格式规则，也支持把已有清单在**常见格式之间互相转换**。
 
@@ -47,7 +47,7 @@
 | 小米 / 华硕 / TP-Link | [hosts.txt](public/hosts.txt) |
 | AdGuard / AdGuard Home | [adguard.txt](public/adguard.txt) |
 
-仓库内是构建产物；也可直接用 `https://dns.ewuse.com/<文件名>` 下载或作为订阅 URL。
+仓库内是构建产物；也可直接用 `https://dns.appti.cn/<文件名>` 下载或作为订阅 URL。
 
 ### 第二步：导入路由器
 
@@ -55,7 +55,7 @@
 - **OpenWrt**：先下载到临时文件、确认内容后再纳入配置，避免 `>>` 反复追加：
 
   ```bash
-  curl -fsSL https://dns.ewuse.com/dnsmasq.conf -o /tmp/dnsmasq-ads.conf
+  curl -fsSL https://dns.appti.cn/dnsmasq.conf -o /tmp/dnsmasq-ads.conf
   ```
 
   建议放入 `/etc/dnsmasq.d/` 或通过 UCI 配置引用，并重启 dnsmasq 生效。
@@ -65,7 +65,7 @@
 
 ## 在线工具
 
-访问 [https://dns.ewuse.com](https://dns.ewuse.com/) 自定义域名清单、切换格式、复制或下载结果；部署方式见 [部署指南](DEPLOYMENT.md)。站点还提供 [llms.txt](https://dns.ewuse.com/llms.txt)、`sitemap.xml` 与 `robots.txt` 供搜索引擎和生成式引擎读取。
+访问 [https://dns.appti.cn](https://dns.appti.cn/) 自定义域名清单、切换格式、复制或下载结果；部署方式见 [部署指南](DEPLOYMENT.md)。站点还提供 [llms.txt](https://dns.appti.cn/llms.txt)、`sitemap.xml` 与 `robots.txt` 供搜索引擎和生成式引擎读取。
 
 ## 文件说明
 
@@ -129,7 +129,7 @@ npm install          # 安装依赖
 npm run dev              # 开发模式（http://localhost:3000）
 npm run build            # 生产构建（standalone 输出）
 npm run lint             # ESLint 检查（ESLint 9 flat config，`eslint .`）
-npm run test             # Vitest 单元测试（66 套件 / 433 用例）
+npm run test             # Vitest 单元测试（65 套件 / 422 用例）
 npm run test:coverage    # 覆盖率报告（门槛 80/75/85/80）
 ```
 
@@ -192,4 +192,4 @@ MIT License
 
 ## 版本
 
-当前版本：v3.23.12，完整变更见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：v3.23.13，完整变更见 [CHANGELOG.md](CHANGELOG.md)。

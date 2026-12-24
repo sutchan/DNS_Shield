@@ -1,4 +1,4 @@
-// src/config/__tests__/seo.test.ts v3.23.5
+// src/config/__tests__/seo.test.ts v3.23.13
 // SEO/GEO 输出回归测试：此前 metadata / JSON-LD / robots / sitemap 零测试覆盖，
 // 占位验证值、错误 OG 尺寸、虚假 sitemap 锚点等问题长期未被发现。
 // v3.20.0：FAQPage / HowTo 迁至 /about/ 页面级 graph，断言随之拆分。
@@ -132,10 +132,9 @@ describe('robots / sitemap', () => {
     const entries = sitemap();
     expect(entries.map((e) => e.url)).toEqual([`${SITE_URL}/`, `${SITE_URL}/about/`]);
     for (const entry of entries) {
-      // T-SEO-01：每条真实路由均声明 16 语 hreflang + x-default，且指向自身
-      expect(Object.keys(entry.alternates?.languages ?? {})).toHaveLength(IN_LANGUAGE.length + 1);
+      // v3.23.13：单 URL 客户端切换语言，仅声明 x-default，不再输出 16 条指向同一 URL 的等价 hreflang
+      expect(Object.keys(entry.alternates?.languages ?? {})).toEqual(['x-default']);
       expect(entry.alternates?.languages?.['x-default']).toBe(entry.url);
-      expect(entry.alternates?.languages?.['zh-CN']).toBe(entry.url);
       expect(entry.url).not.toContain('#');
       // 不用每次构建都变的 new Date()，改用手工维护的稳定日期，利于抓取调度
       expect(entry.lastModified).toBe(SITE_LAST_MODIFIED);

@@ -48,7 +48,7 @@
 - **响应体**：`buildLlmsTxt(APP_VERSION)` 生成的纯文本简报，含站点定位、使用步骤、12 格式说明与版本。
 
 ```bash
-curl -fsSL https://dns.ewuse.com/llms.txt
+curl -fsSL https://dns.appti.cn/llms.txt
 ```
 
 ### 3.2 `GET /robots.txt`
@@ -62,13 +62,13 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
-Sitemap: https://dns.ewuse.com/sitemap.xml
+Sitemap: https://dns.appti.cn/sitemap.xml
 ```
 
 ### 3.3 `GET /sitemap.xml`
 
 - **实现**：`src/app/sitemap.ts`，`lastModified` 取 `SITE_LAST_MODIFIED`（手工维护的稳定日期，非构建时 `new Date()`）。
-- **条目**：`https://dns.ewuse.com/`（priority 1.0）与 `https://dns.ewuse.com/about/`（priority 0.6）。
+- **条目**：`https://dns.appti.cn/`（priority 1.0）与 `https://dns.appti.cn/about/`（priority 0.6）。
 
 ### 3.4 `GET /{rule-file}`
 
@@ -86,7 +86,7 @@ Sitemap: https://dns.ewuse.com/sitemap.xml
 调用示例（作为订阅地址，注意先下载到临时文件核对内容，不要直接 `>>` 追加）：
 
 ```bash
-curl -fsSL https://dns.ewuse.com/dnsmasq.conf -o /tmp/dnsmasq-ads.conf
+curl -fsSL https://dns.appti.cn/dnsmasq.conf -o /tmp/dnsmasq-ads.conf
 head -n 20 /tmp/dnsmasq-ads.conf
 ```
 
@@ -94,16 +94,16 @@ head -n 20 /tmp/dnsmasq-ads.conf
 
 ```bash
 # 页面：返回 HTML（HEAD 即可验证可达性）
-curl -fsSI https://dns.ewuse.com/
-curl -fsSI https://dns.ewuse.com/about/
+curl -fsSI https://dns.appti.cn/
+curl -fsSI https://dns.appti.cn/about/
 
 # 元数据端点
-curl -fsSL https://dns.ewuse.com/robots.txt
-curl -fsSL https://dns.ewuse.com/sitemap.xml
-curl -fsSL https://dns.ewuse.com/llms.txt | head -n 20
+curl -fsSL https://dns.appti.cn/robots.txt
+curl -fsSL https://dns.appti.cn/sitemap.xml
+curl -fsSL https://dns.appti.cn/llms.txt | head -n 20
 
 # 分类索引（每行 = 来源 + 域名；来源为 5 个上游之一，或 curated 表示本地精选）
-curl -fsSL https://dns.ewuse.com/category-index.txt | head -n 5
+curl -fsSL https://dns.appti.cn/category-index.txt | head -n 5
 ```
 
 所有端点均为匿名只读 GET，无请求体、无认证头。本地开发将域名替换为 `http://localhost:3000` 即可。

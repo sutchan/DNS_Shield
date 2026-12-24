@@ -4,7 +4,7 @@
 
 <!-- Last reviewed: 2026-12-23 (aligned with package.json v3.22.12) -->
 
-[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.12-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.13-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Router-level DNS-based ad blocking filter list with a web management tool. It both **generates** rule lists from a unified domain source and **converts** existing lists between different formats.
 
@@ -38,14 +38,14 @@ Router-level DNS-based ad blocking filter list with a web management tool. It bo
 ### Step 2: Import into the router
 
 - **Merlin (ASUS)** — Software Center → DNS Settings → Custom dnsmasq, paste the contents of `dnsmasq.conf`
-- **OpenWrt** — download first and review, then install: `curl -fsSL https://dns.ewuse.com/dnsmasq.conf -o /tmp/dnsmasq-ads.conf`; place it under `/etc/dnsmasq.d/` (or reference it via UCI) and restart dnsmasq. Do not append with `>>` repeatedly.
+- **OpenWrt** — download first and review, then install: `curl -fsSL https://dns.appti.cn/dnsmasq.conf -o /tmp/dnsmasq-ads.conf`; place it under `/etc/dnsmasq.d/` (or reference it via UCI) and restart dnsmasq. Do not append with `>>` repeatedly.
 - **Xiaomi** — Settings → Advertising Blocking → Custom hosts, import `hosts.txt`
 
 More models and sync scripts: [Deployment Guide](DEPLOYMENT.md).
 
 ## Web Manager
 
-To customize domains or generate other formats, use the tool online at [https://dns.ewuse.com](https://dns.ewuse.com/); deployment details in [Deployment Guide](DEPLOYMENT.md).
+To customize domains or generate other formats, use the tool online at [https://dns.appti.cn](https://dns.appti.cn/); deployment details in [Deployment Guide](DEPLOYMENT.md).
 
 ## Files
 

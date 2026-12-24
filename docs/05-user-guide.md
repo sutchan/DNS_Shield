@@ -31,7 +31,7 @@ DNS Shield **没有账号体系、没有应用内角色权限**。所有页面�
 
 ```mermaid
 flowchart TD
-    A["访问 https://dns.ewuse.com"] --> B{"目的"}
+    A["访问 https://dns.appti.cn"] --> B{"目的"}
     B -- 直接部署 --> C["下载规则文件"]
     C --> D["按设备导入路由器 / DNS 软件"]
     D --> E["验证拦截生效"]

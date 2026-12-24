@@ -2,7 +2,7 @@
 
 本指南将帮助你了解如何部署 DNS Shield 项目的 Web 管理工具，使其可以在生产环境中使用。
 
-> 当前版本：v3.23.12
+> 当前版本：v3.23.13
 > 最后审查：2026-12-23（与 package.json v3.23.2 对齐；权威版本源为 `package.json`）
 
 ## 目录
@@ -47,7 +47,7 @@
 | 本地开发 | `npm run dev` | `npm ci` | `http://localhost:3000` | 页面可打开、生成规则可用、无控制台报错 |
 | 本地生产预览 | `npm run build && npm run start` | `npm ci` | `http://localhost:3000` | 页脚 `V{version}· build {yymmddhhmm}`、Service Worker 已注册 |
 | 自托管服务器 | PM2 / systemd | `npm ci` | 自定义域名（HTTPS） | 健康检查 200、SEO 端点 200 |
-| Vercel / EdgeOne | `main` 推送经 CI → Deploy | 平台按锁文件安装 | `https://dns.ewuse.com` | 工作流全绿、`/llms.txt` 与规则文件可访问 |
+| Vercel / EdgeOne | `main` 推送经 CI → Deploy | 平台按锁文件安装 | `https://dns.appti.cn` | 工作流全绿、`/llms.txt` 与规则文件可访问 |
 
 > 生产环境必须启用 HTTPS；安全响应头在 `next.config.js` 单点维护，EdgeOne 侧由 `edgeone.json` 对齐，`node scripts/checks/check-security-headers.mjs` 做一致性门禁。
 
@@ -289,7 +289,7 @@ git add public && git commit -m "chore: 同步生成规则文件"
 |----------|------|--------|
 | `NODE_ENV` | 运行环境 | production |
 | `NEXT_PUBLIC_BUILD_ID` | 页脚构建编号（`yymmddhhmm`，由 `next.config.js` 构建期生成并注入，见 SPEC §8.1） | 构建时生成 |
-| `version` | 构建期注入的展示版本（`next.config.js` 从 `package.json` 派生到 `env.version`；应用内版本常量以 `src/config/version.ts` 为准，均非外部可配环境变量） | 3.23.12 |
+| `version` | 构建期注入的展示版本（`next.config.js` 从 `package.json` 派生到 `env.version`；应用内版本常量以 `src/config/version.ts` 为准，均非外部可配环境变量） | 3.23.13 |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 衡量 ID（须形如 `G-XXXXXXXXXX`；留空或格式非法则不启用统计，详见 `.env.example`） | 空 |
 | `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Google Search Console 站点验证 meta 值（见 `.env.example`） | 空 |
 | `NEXT_PUBLIC_DOMAINS_URL` | 运行时统一域名数据源地址（留空用 `src/config/index.ts` 内置默认） | 空 |
@@ -365,10 +365,10 @@ pm2 restart dns-shield
 部署后逐个确认下列端点返回 `200` 且 `Content-Type: text/plain; charset=utf-8`（`llms.txt`）：
 
 ```bash
-curl -sI https://dns.ewuse.com/llms.txt   # 生成式引擎站点简报
-curl -sI https://dns.ewuse.com/robots.txt # 爬虫策略（含 AI UA 白名单）
-curl -sI https://dns.ewuse.com/sitemap.xml
-curl -sI https://dns.ewuse.com/og-image.png
+curl -sI https://dns.appti.cn/llms.txt   # 生成式引擎站点简报
+curl -sI https://dns.appti.cn/robots.txt # 爬虫策略（含 AI UA 白名单）
+curl -sI https://dns.appti.cn/sitemap.xml
+curl -sI https://dns.appti.cn/og-image.png
 ```
 
 `/llms.txt` 由 `src/app/llms.txt/route.ts` 以 `force-static` 在构建期预渲染，产物落在 `.next/` 内：Vercel 与 EdgeOne（部署工作流只上传 `./.next`）两条路径都能覆盖，因此**不要**改为 `public/` 静态文件。若需更新站点事实描述，改 `src/config/seo-content.ts` 单一来源并同步 `src/config/site.ts` 的 `SITE_LAST_MODIFIED`，再跑 `npm run test src/config/seo.test.ts` 验证 JSON-LD / llms.txt / 页面文本三者一致。
