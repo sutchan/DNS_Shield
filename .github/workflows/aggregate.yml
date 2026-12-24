@@ -1,4 +1,4 @@
-﻿# .github/workflows/aggregate.yml
+# .github/workflows/aggregate.yml
 # ---------------------------------------------------------------------------
 # Aggregate —— 定时聚合上游拦截规则源
 #
@@ -56,7 +56,7 @@ jobs:
         run: node scripts/generators/gen-format-files.mjs
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           commit-message: 'chore: 聚合上游拦截规则源（自动）'
           title: 'chore: 聚合上游拦截规则源'
