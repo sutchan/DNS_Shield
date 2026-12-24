@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.23.12 -->
+<!-- PROMPT.md v3.23.15 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -43,7 +43,11 @@
 - 缺凭据、权限或外部依赖不可用 → 停下报告，不绕过、不伪造。
 - 基线门禁失败且非本轮改动所致 → 先修基线或如实报告，不继续接新任务。
 
-## 验收命令（CI 等价，按顺序）
+## 验收命令
+
+本机快捷入口（推荐每轮基线先跑）：`npm run verify:local`（vmForks 全量覆盖测试、`.tmp/vitest.json`、doc-facts、lint、tsc）；追加 `-- --full` 可串联构建、API 契约冒烟与系统 Chrome a11y 门禁（实现见 `scripts/checks/verify-local.mjs`）。
+
+完整 CI 等价验收命令（按顺序）：
 
 ```bash
 npm ci
