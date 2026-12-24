@@ -5,7 +5,12 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.9 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.10 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.10] - 2026-12-24
+
+### Docs
+- `PROMPT.md` 本机环境注意新增 npm 警告速查：`Unknown env config "cache-dir"` 与 `install-scripts esbuild@...` 属外部注入配置与 npm 11 `allowScripts` 策略产生的非阻断警告，无需排查
 
 ## [3.23.9] - 2026-12-24
 

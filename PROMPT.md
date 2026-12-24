@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.23.9 -->
+<!-- PROMPT.md v3.23.10 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -74,3 +74,4 @@ npm run check:a11y
 - Windows 本机 Vitest 默认 `forks` worker 会报 `TypeError: Cannot read properties of undefined (reading 'config')` / `Failed to start forks worker`：一条 `npm run verify:local` 即可完成 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint 与 tsc（内部清空 `NODE_OPTIONS` 绕开 safe-delete 护栏）；等价手写命令见 `scripts/checks/verify-local.mjs`。
 - Windows 大小写不敏感文件系统上若 `docs/tasks.md` 被写成 `docs/TASKS.md`，`check:task-drift` 会误报 30+ 处「第二份任务清单」；用 Node 两步重命名（`docs/TASKS.md` → 临时名 → `docs/tasks.md`）恢复规范大小写后复验。
 - 若 `tsc` / `lint` / `vitest` 报 `Cannot find module vitest` / `lucide-react`，说明本机 `node_modules` 受损：请在自己的终端执行 `npm ci` 恢复，不要在 IDE 沙箱内反复重试重装。
+- `npm warn Unknown env config "cache-dir"` 与 `npm warn install-scripts esbuild@...` 属外部注入的 npm 配置与 npm 11 `allowScripts` 安全策略产生的非阻断警告（仓库 `.npmrc` 仅含 `engine-strict=true`，无法消除），无需排查，继续当前步骤即可。
