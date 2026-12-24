@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateOpenApiText } from '../../../scripts/lib/validateOpenApi.mjs';
 
-const root = join(import.meta.dirname, '..', '..');
+const root = join(import.meta.dirname, '..', '..', '..');
 const yaml = readFileSync(join(root, 'docs', 'openapi.yaml'), 'utf8');
 const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
 

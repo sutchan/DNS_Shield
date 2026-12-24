@@ -17,7 +17,7 @@ import {
 } from '.././site';
 import { OUTPUT_FORMATS, FAQ_ITEMS, HOWTO_STEPS, buildLlmsTxt } from '.././seo-content';
 
-const root = resolve(import.meta.dirname, '..', '..');
+const root = resolve(import.meta.dirname, '..', '..', '..');
 
 describe('metadata', () => {
   it('canonical 指向唯一站点 URL，且不输出指向不存在路由的 hreflang', () => {

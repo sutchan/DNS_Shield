@@ -16,7 +16,7 @@ const render = (el: React.ReactElement) => renderToStaticMarkup(el);
 
 describe('路由状态页 DOM 契约', () => {
   it('404 页含语义 id 与返回首页入口（源码契约，next/link 需 Next context）', () => {
-    const src = fs.readFileSync(path.join(__dirname, 'not-found.tsx'), 'utf8');
+    const src = fs.readFileSync(path.join(__dirname, '..', 'not-found.tsx'), 'utf8');
     expect(src).toContain('id="not-found-page"');
     expect(src).toContain('id="not-found-home"');
     expect(src).toContain('href="/"');

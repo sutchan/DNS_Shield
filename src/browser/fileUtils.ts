@@ -126,7 +126,8 @@ export const fetchFromUrl = async (url: string, timeout = 10000): Promise<string
     // 后续 reader.read() 可无限等待，调用方的加载态永不结束（阻塞性缺陷）
     return await readBodyWithSizeLimit(response, MAX_RESPONSE_SIZE);
   } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
+    // 跨 realm 的 DOMException（iframe / Worker / vm）不满足 instanceof Error，按 name 判定
+    if (error && typeof error === 'object' && 'name' in error && error.name === 'AbortError') {
       throw new Error(`请求超时（>${Math.round(timeout / 1000)}s）`);
     }
     // fetch 在网络失败 / CORS / CSP 拦截时统一抛 TypeError
