@@ -3,9 +3,9 @@
 > **本文件是项目「未完成任务」与「实时指标」的唯一来源（Single Source of Truth）**。
 > 已完成任务条目、历轮变更详情与开发进度全景已归档至 [tasks-done.md](./tasks-done.md)（含全部 T-P0/P1/P2/P3/P4 结构化任务、专项整改、验收标准与诊断证据、完成度快照），本文件不再重复维护已完成条目与历史叙述，避免两处口径漂移。
 > 规则固化见 [SPEC.md §5.3 任务记录规范](./SPEC.md)。
-> **本次同步时间戳：2026-12-24T15:35:00+08:00**。第四十轮 测试冗余导入归一化与主任务清单瘦身（v3.23.6）：58 个 `__tests__` 文件的 80 处 `.././` 冗余相对导入归一化为 `../`；历轮进度摘要与状态重评完整归档至 [tasks-done.md](./tasks-done.md) §二十一，主清单仅保留实时指标与未完成任务（0 项）。上一轮 T-STRUCT-01 闭环详情见 [tasks-done.md](./tasks-done.md) §二十。
+> **本次同步时间戳：2026-12-24T15:45:00+08:00**。第四十一轮 接力指令与门禁补强（v3.23.7）：`PROMPT.md` 补充 Windows `forks` worker 异常、`check:doc-facts` 预生成 `.tmp/vitest.json` 与 `docs/TASKS.md` 大小写冲突修复法；`check:task-drift` 新增规范任务文件名大小写冲突检测（实测误报从 34 处定位到明确诊断，恢复后复绿）；`docs/tasks.md` §六历史章节完整归档至 `tasks-done.md` §二十二，主清单仅保留实时指标与未完成任务（0 项）。上一轮（2026-12-24T15:35:00+08:00）第四十轮 测试冗余导入归一化与主任务清单瘦身（v3.23.6）：58 个 `__tests__` 文件的 80 处 `.././` 冗余相对导入归一化为 `../`；历轮进度摘要与状态重评完整归档至 [tasks-done.md](./tasks-done.md) §二十一，主清单仅保留实时指标与未完成任务（0 项）。上一轮 T-STRUCT-01 闭环详情见 [tasks-done.md](./tasks-done.md) §二十。
 
-> 最后审查：2026-12-24（与 package.json v3.23.6 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
+> 最后审查：2026-12-24（与 package.json v3.23.8 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
 > 维护团队：Sut / ArcesTeam
 
 > **遗留疑问 / 审计结论**（2026-11-13 第十九轮）：
@@ -19,7 +19,7 @@
 
 | 指标 | 实测值 | 取得方式 |
 |---|---|---|
-| 应用版本 | v3.23.6 | `package.json` version（权威源），2026-12-24 三源同步 |
+| 应用版本 | v3.23.8 | `package.json` version（权威源），2026-12-24 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **215** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/checks/check-locales.mjs` 实跑「215 键」；早期 209 / 212 / 213 已过时 |
 | 测试套件 / 用例 | **66 套件 / 433 用例**（2026-12-24 `vitest run --coverage --pool=vmForks` 实跑全绿，433/433） | `vitest run` 为权威计数，由 `scripts/checks/check-doc-facts.mjs` 从 `.tmp/vitest.json` 自动读取；本机 forks worker 异常时用 `--pool=vmForks` 等价复验；61/381、59/376、57/364、54/349 为历史快照 |
@@ -83,24 +83,3 @@
 - [ ] 更新 `CHANGELOG.md` 变更记录（新增 `## [x.y.z]` 小节，分类 feat/fix/docs/...）
 - [ ] 跑全量门禁：`node scripts/sync-facts.mjs --check` / `npm run check:doc-facts` / `npm run check:locales` / `node scripts/checks/check-openapi.mjs` / `npm run check:api-contract` / `node scripts/checks/check-security-headers.mjs` / `npm run check:a11y` / `npm run check:root-clean`（逐项见 [CHECKLIST §门禁命令](./CHECKLIST.md#门禁命令提交前必跑)）
 - [ ] 推送后由 `release.yml` 自动发布 GitHub Release：CI→Deploy 全绿后按 `package.json` 版本打 `vX.Y.Z` tag 并发布（tag 已存在则跳过，无需手动打 tag）
-
----
-
-## 六、审计报告未闭环项详情（2026-11-25 迁移）
-
-> 来源：[`archive/AUDIT-REPORT-v3.19.0.md`](../archive/AUDIT-REPORT-v3.19.0.md)（v3.19.0 冻结快照，2026-11-18）。该报告 `:141` 明确「当前待办未含本轮深层发现」；本章将其中带「修：」建议的 29 条统一迁移到本文件，使任务状态只有一个维护位置。**29 条现已全部闭环并归档至 [tasks-done.md](./tasks-done.md)**（含 HIGH 全部条目与 LOW 全部条目）；原报告为历史证据快照，不再维护任务状态，状态与完成情况只看 `tasks-done.md`。
-> 已登记映射（不在本章重复）：H-01 → T-SEC-02、B-01 / H-05 的 `.npmrc` 部分 → T-BUILD-01、M-01 → T-SEC-01 / T-DOC-01、M-14 / L-08 → T-VER-01、M-16 的重复行号部分 → T-PERF-02、M-02 → T-AUD-M02、M-15 → T-AUD-M15、O-01~O-10 → 对应优化任务。
-
-### HIGH（0 项）
-
-审计报告 HIGH 类条目已全部闭环（T-SEC-02 / T-AUD-H02~H04 / T-AUD-M02 / T-AUD-M15 等，见 `tasks-done.md`）。
-
-### LOW（0 项）
-
-审计报告 LOW 类条目已全部闭环（见 `tasks-done.md` §十）。
-
-### 统一验收标准（适用于已归档条目）
-
-1. 对照当前代码核实问题是否仍存在，在条目下附证据（文件:行号或实跑输出）；
-2. 仍存在则按上述方向修复，补对应回归测试，并跑 `npm run lint && npx tsc --noEmit && npm run test` 全绿；
-3. 若已在后续版本修复，附提交或测试证据后移入 [`tasks-done.md`](./tasks-done.md)，**不重复实施**。

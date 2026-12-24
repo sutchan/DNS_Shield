@@ -5,7 +5,21 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.6 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.8 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.8] - 2026-12-24
+
+### Fixed
+- 新增 `scripts/checks/clean-stale-next-lock.mjs` 并接入 `package.json` 的 `prebuild` 钩子：构建前仅在 `.next/lock` 可被删除（无存活进程持有其 OS 文件锁）时清理中断构建遗留的陈旧锁，避免 Windows 上误报「Another next build process is already running」；被存活进程占用时保留原状交由 Next 报错
+
+## [3.23.7] - 2026-12-24
+
+### Fixed
+- `scripts/checks/check-task-drift.mjs`：新增规范任务文件名大小写冲突检测，Windows 大小写不敏感文件系统上 `docs/TASKS.md` 会直接给出明确诊断而非 30+ 处「第二份任务清单」误报；实测冲突触发、恢复复绿
+
+### Docs
+- `PROMPT.md` 补充本机复验坑：`--pool=vmForks` 等价复验、`check:doc-facts` 预生成 `.tmp/vitest.json`、任务文件名大小写冲突两步重命名修复
+- `docs/tasks.md` §六历史章节完整迁移至 `docs/tasks-done.md` §二十二，主清单仅保留实时指标与未完成任务；版本展示位同步至 v3.23.7
 
 ## [3.23.6] - 2026-12-24
 

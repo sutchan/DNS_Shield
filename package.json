@@ -1,12 +1,13 @@
 {
   "name": "dns-shield",
-  "version": "3.23.6",
+  "version": "3.23.8",
   "private": true,
   "allowScripts": {
     "esbuild@0.28.2": true
   },
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
+    "prebuild": "node scripts/checks/clean-stale-next-lock.mjs",
     "build": "next build",
     "start": "next start -p 3000 -H 0.0.0.0",
     "lint": "eslint .",
