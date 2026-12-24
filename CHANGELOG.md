@@ -5,7 +5,19 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.4 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.5 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.5] - 2026-12-24
+
+### Fixed
+- `src/browser/fileUtils.ts`：跨 realm `DOMException`（iframe / Worker / vm）不满足 `instanceof Error`，改为按 `error.name === 'AbortError'` 识别超时中止，修复「响应体卡住时按 timeout 中止并给出超时提示」断言失败
+- 测试集中化后修正 `src/app/__tests__/pages.contract.test.ts` / `src/config/__tests__/seo.test.ts` 的 `__dirname` 与 `import.meta.dirname` 根路径，并清理 `.././` 冗余相对导入
+
+### Test
+- 补齐 `src/browser/__tests__/fileUtils.test.ts`（`downloadOutput` 文件名清洗与延时释放、`copyToClipboard` 成功/失败、无流式响应体回退、非 Error 原因归一化）与 `src/config/__tests__/seo.test.ts`（真实 Google 验证 token 分支），四层覆盖率门槛全部达标；全量 66 套件 / 433 用例全绿，全局覆盖率 93.27/85.83/94.62/95.45
+
+### Docs
+- `docs/tasks.md` 归档闭环 T-STRUCT-01（未完成任务归零）、同步实测指标；`docs/tasks-done.md` 新增 §二十归档；版本展示位同步至 v3.23.5
 
 ## [3.23.4] - 2026-12-24
 

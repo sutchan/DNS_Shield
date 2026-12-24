@@ -1,4 +1,4 @@
-// src/config/__tests__/seo.test.ts v3.20.0
+// src/config/__tests__/seo.test.ts v3.23.5
 // SEO/GEO 输出回归测试：此前 metadata / JSON-LD / robots / sitemap 零测试覆盖，
 // 占位验证值、错误 OG 尺寸、虚假 sitemap 锚点等问题长期未被发现。
 // v3.20.0：FAQPage / HowTo 迁至 /about/ 页面级 graph，断言随之拆分。

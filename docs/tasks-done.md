@@ -654,3 +654,19 @@
 | 重复实现合并 | `idb.ts` 提取 `runWriteTx` 统一 `idbSet`/`idbDelete`；新增 `useModalExitMount` 替换 3 个弹窗相同的 200ms 退出挂载 effect；`Footer.tsx` 提取 `ExternalLinkIcon`；`rulesGeneratorTestKit` 基于 `rulesTestKit.baseSettings` 派生 | `npm run lint` 0 错 0 警；`eslint` React hooks 规则全绿 |
 | 行为保持 | 所有函数签名、DOM 结构与语义化 id、导出契约（除上述无调用方项）不变；调试输出与注释掉的代码扫描确认无残留（仅 `scripts/` CLI 输出与 `logger.ts` 合法） | 66 套件 / 428 用例全绿（`--no-file-parallelism` 规避 forks worker 启动超时）；全局覆盖率 91.3/84.37/93.61/93.39 |
 | 版本同步 | `package.json` / `package-lock.json` / `src/config/version.ts` / 12 处文档展示位 / `docs/openapi.yaml` / 11 个规则产物头统一至 v3.23.2 | `sync-facts --check`、`check-openapi`、`check-doc-facts` 通过 |
+
+## 二十、2026-12-24 目录结构优化与冻结快照归档归档（T-STRUCT-01，v3.23.5）
+
+本轮来源：用户选定五项目录优化方案（低风险归位、测试集中化、`(seo)`/utils 分层、冻结快照集中归档、`scripts/` 职责分组）；本机 `node_modules` 曾因中断的依赖重装损坏，后按 `package-lock.json` 环境内补装 28 个必需包并重建 `.bin` 33 个命令解除阻塞。
+
+| 类别 | 内容 | 验证 |
+|---|---|---|
+| 低风险归位 | `src/lib/utils.ts` → `src/utils/cn.ts`（消除双 utils）；`autosaveStorage.ts` → `src/browser/`、`workerPoolFinalize.ts` / `ruleWorkerParallel.ts` → `src/workers/`（非 hook 归位） | 335 跟踪文件守恒；516 处相对引用静态校验 0 断链 |
+| 测试集中化 | 67 个 `.test.ts` / `.bench.ts` 集中至各层 `__tests__/`，修正 `__dirname` / `import.meta.dirname` 根路径与 `.././` 冗余导入 | `vitest run --coverage --pool=vmForks` 66 套件 / 433 用例全绿 |
+| 分层重构 | `src/app/(seo)/*` → `src/seo/`；`analytics` / `fileUtils` / `idb` / `scrollLock` → `src/browser/`；`vitest.config.mts` 四层覆盖率门槛（utils/browser/seo 各 85/85/85/85） | 全局 93.27/85.83/94.62/95.45；browser 94.52/90.24/90.38/97.3、hooks 90.49/76.41/94.48/94.58、seo 100/100/100/100、utils 94.78/90.31/96.29/95.35 |
+| 冻结快照归档 | `prototype/`、审计报告、结构审查、品牌色板集中至 `archive/`（只迁移不删除、不回填当前指标）；`check-root-clean` / `check-task-drift` 排除路径同步；`public/brand-colors.md` 不再线上暴露 | `check-root-clean` / `check-task-drift` 全绿 |
+| 脚本职责分组 | `scripts/` 拆 `checks/`（9 个门禁）与 `generators/`（4 个生成器），`sync-facts.mjs` / `manage-tmp.mjs` / `locale-baseline.json` 保留根位；CI / Deploy / Release 引用同步 | 静态门禁与产物生成全绿 |
+| 缺陷修复与测试补齐 | `src/browser/fileUtils.ts` 跨 realm `DOMException` 按 `name === 'AbortError'` 判定；补 `downloadOutput` / `copyToClipboard` / 无流回退 / 非 Error 原因与 `site-meta` 验证 token 分支单测 | 修复前唯一失败「响应体卡住时按 timeout 中止」转为通过；433/433 全绿 |
+| 版本同步 | `package.json` / `package-lock.json` / `src/config/version.ts` / 12 处文档展示位 / `docs/openapi.yaml` / 11 个规则产物头统一至 v3.23.5 | `sync-facts --check`、`check-openapi`、`check-doc-facts` 通过 |
+
+验收实跑（2026-12-24）：`lint` / `tsc --noEmit` / `vitest run --coverage --pool=vmForks`（66 套件 433 用例，四层门槛达标）/ `check:doc-facts` / `sync-facts --check` / `check-openapi` / `check-root-clean` / `check-task-drift` / `check-locales` / `check-security-headers` / `check-category-index` / `check:container-ids` / `gen-format-files` / `NODE_OPTIONS= npm run build`（7/7 静态页）/ `check:api-contract`（7 端点 200）/ `check:a11y`（系统 Chrome 4/4）全通过。本机 forks worker 异常时用 `--pool=vmForks` 等价复验；`check:doc-facts` 以 `.tmp/vitest.json` 作为 Vitest 权威报告，避免默认 forks 环境故障。

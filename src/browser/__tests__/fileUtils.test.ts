@@ -1,4 +1,4 @@
-// src/browser/__tests__/fileUtils.test.ts v3.19.3
+// src/browser/__tests__/fileUtils.test.ts v3.23.5
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { logger } from '../../utils/logger';
 import { isValidHttpUrl, fetchFromUrl, fetchFromUrls, downloadOutput, copyToClipboard } from '../fileUtils';

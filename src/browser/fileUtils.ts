@@ -1,4 +1,4 @@
-// src/browser/fileUtils.ts v3.22.14
+// src/browser/fileUtils.ts v3.23.5
 import { logger } from '../utils/logger';
 
 const MAX_URL_LENGTH = 2048;
