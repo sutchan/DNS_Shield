@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.23.10 -->
+<!-- PROMPT.md v3.23.11 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -17,7 +17,9 @@
 ## 每轮开始
 
 1. 读 `docs/tasks.md` §二，取第一条「未完成且未被阻塞」的任务；若 0 项，直接报告无事可做并停止。
-2. 读状态（**本项目没有 `docs/STATE.md`，不得新建第二份状态文档**）：`docs/tasks.md` 头部同步说明与 §一实时指标、`docs/tasks-done.md` 最新归档条目、`CHANGELOG.md` 顶部、`git status --short` 与 `git log -3 --oneline`（防止会话间隙他人改动）。
+2. 读状态（**本项目没有 `docs/STATE.md`，不得新建第二份状态文档**）：`docs/tasks.md` 头部同步说明与 §一实时指标、`docs/tasks-done.md` 最新归档条目、`CHANGELOG.md` 顶部。
+3. **并行会话冲突预防**：先实查 `git status -sb`、`git log -5 --format="%h %ad %s" --date=format:"%H:%M:%S"`、`git diff --name-only` 与版本三源（`package.json#version` / `src/config/version.ts` / `docs/openapi.yaml`），确认是否被并行会话 bump 版本、自动提交或改名（Windows 上曾出现 `docs/TASKS.md` 大小写冲突）。若工作区已含他人未完成改动，以其版本为基准追加，不回退、不覆盖；写版本展示位前再次核对 `package.json#version`。
+4. 跑下方「验收命令」确认基线。基线红了先修基线，不接新任务。
 3. 跑下方「验收命令」确认基线。基线红了先修基线，不接新任务。
 
 ## 执行中
@@ -71,7 +73,7 @@ npm run check:a11y
 - `check:api-contract` 默认 3100 端口常被占用，可改用 3101 做等价冒烟。
 - Playwright 缺 bundled chromium 且 CLI 不支持 `--channel`，用 `.tmp/` 临时配置指定系统 Chrome channel，用完即删。
 - `check:doc-facts` 在无 `.tmp/vitest.json` 时会现场采集 vitest 用例数，须先完成 `npm ci`。
-- Windows 本机 Vitest 默认 `forks` worker 会报 `TypeError: Cannot read properties of undefined (reading 'config')` / `Failed to start forks worker`：一条 `npm run verify:local` 即可完成 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint 与 tsc（内部清空 `NODE_OPTIONS` 绕开 safe-delete 护栏）；等价手写命令见 `scripts/checks/verify-local.mjs`。
+- Windows 本机 Vitest 默认 `forks` worker 会报 `TypeError: Cannot read properties of undefined (reading 'config')` / `Failed to start forks worker`：一条 `npm run verify:local` 即可完成 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint 与 tsc（内部清空 `NODE_OPTIONS` 绕开 safe-delete 护栏）；追加 `--full` 可再串联构建、API 契约冒烟与系统 Chrome a11y 门禁（临时配置用完即删），实现见 `scripts/checks/verify-local.mjs`。
 - Windows 大小写不敏感文件系统上若 `docs/tasks.md` 被写成 `docs/TASKS.md`，`check:task-drift` 会误报 30+ 处「第二份任务清单」；用 Node 两步重命名（`docs/TASKS.md` → 临时名 → `docs/tasks.md`）恢复规范大小写后复验。
 - 若 `tsc` / `lint` / `vitest` 报 `Cannot find module vitest` / `lucide-react`，说明本机 `node_modules` 受损：请在自己的终端执行 `npm ci` 恢复，不要在 IDE 沙箱内反复重试重装。
 - `npm warn Unknown env config "cache-dir"` 与 `npm warn install-scripts esbuild@...` 属外部注入的 npm 配置与 npm 11 `allowScripts` 安全策略产生的非阻断警告（仓库 `.npmrc` 仅含 `engine-strict=true`，无法消除），无需排查，继续当前步骤即可。

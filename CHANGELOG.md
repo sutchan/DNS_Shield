@@ -5,7 +5,13 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.10 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.11 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.11] - 2026-12-24
+
+### Feat
+- `npm run verify:local --full`：在默认五项本机复验之外追加 `next build`、`check:api-contract` 与系统 Chrome a11y 门禁，自动写入并清理 `.tmp/playwright.chrome.config.ts`
+- `PROMPT.md` 每轮开始新增「并行会话冲突预防」核对清单（`git status -sb` / 提交时间 / 版本三源 / 文件名大小写），避免并行提交造成版本覆盖与门禁假红
 
 ## [3.23.10] - 2026-12-24
 

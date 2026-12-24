@@ -3,9 +3,9 @@
 > **本文件是项目「未完成任务」与「实时指标」的唯一来源（Single Source of Truth）**。
 > 已完成任务条目、历轮变更详情与开发进度全景已归档至 [tasks-done.md](./tasks-done.md)（含全部 T-P0/P1/P2/P3/P4 结构化任务、专项整改、验收标准与诊断证据、完成度快照），本文件不再重复维护已完成条目与历史叙述，避免两处口径漂移。
 > 规则固化见 [SPEC.md §5.3 任务记录规范](./SPEC.md)。
-> **本次同步时间戳：2026-12-24T16:20:00+08:00**。第四十二轮 本机一键复验与发布清单校准（v3.23.9）：新增 `npm run verify:local`（`scripts/checks/verify-local.mjs`，串联 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint、tsc）；`docs/tasks.md` §五版本发布清单按现行单一来源与分组脚本校准（去除 `next.config.js env.version` / `layout.tsx` 手改项，补 `docs/openapi.yaml` 与 `verify:local`）；`PROMPT.md` 指向一键命令。上一轮（2026-12-24T15:45:00+08:00）第四十一轮 接力指令与门禁补强（v3.23.7）：`PROMPT.md` 补充 Windows `forks` worker 异常、`check:doc-facts` 预生成 `.tmp/vitest.json` 与 `docs/TASKS.md` 大小写冲突修复法；`check:task-drift` 新增规范任务文件名大小写冲突检测（实测误报从 34 处定位到明确诊断，恢复后复绿）；`docs/tasks.md` §六历史章节完整归档至 `tasks-done.md` §二十二，主清单仅保留实时指标与未完成任务（0 项）。上一轮（2026-12-24T15:35:00+08:00）第四十轮 测试冗余导入归一化与主任务清单瘦身（v3.23.6）：58 个 `__tests__` 文件的 80 处 `.././` 冗余相对导入归一化为 `../`；历轮进度摘要与状态重评完整归档至 [tasks-done.md](./tasks-done.md) §二十一，主清单仅保留实时指标与未完成任务（0 项）。上一轮 T-STRUCT-01 闭环详情见 [tasks-done.md](./tasks-done.md) §二十。
+> **本次同步时间戳：2026-12-24T16:45:00+08:00**。第四十三轮 一键复验扩展与并行会话冲突预防（v3.23.11）：`npm run verify:local --full` 在原有覆盖测试/JSON 报告/文档事实/lint/tsc 之外追加构建、API 契约冒烟与系统 Chrome a11y 门禁（临时配置自动清理）；`PROMPT.md` 每轮开始新增并行会话冲突预防步骤（核对 ahead/behind、提交时间、版本三源与文件名大小写）。上一轮（2026-12-24T16:20:00+08:00）第四十二轮 本机一键复验与发布清单校准（v3.23.9）：新增 `npm run verify:local`（`scripts/checks/verify-local.mjs`，串联 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint、tsc）；`docs/tasks.md` §五版本发布清单按现行单一来源与分组脚本校准（去除 `next.config.js env.version` / `layout.tsx` 手改项，补 `docs/openapi.yaml` 与 `verify:local`）；`PROMPT.md` 指向一键命令。上一轮（2026-12-24T15:45:00+08:00）第四十一轮 接力指令与门禁补强（v3.23.7）：`PROMPT.md` 补充 Windows `forks` worker 异常、`check:doc-facts` 预生成 `.tmp/vitest.json` 与 `docs/TASKS.md` 大小写冲突修复法；`check:task-drift` 新增规范任务文件名大小写冲突检测（实测误报从 34 处定位到明确诊断，恢复后复绿）；`docs/tasks.md` §六历史章节完整归档至 `tasks-done.md` §二十二，主清单仅保留实时指标与未完成任务（0 项）。上一轮（2026-12-24T15:35:00+08:00）第四十轮 测试冗余导入归一化与主任务清单瘦身（v3.23.6）：58 个 `__tests__` 文件的 80 处 `.././` 冗余相对导入归一化为 `../`；历轮进度摘要与状态重评完整归档至 [tasks-done.md](./tasks-done.md) §二十一，主清单仅保留实时指标与未完成任务（0 项）。上一轮 T-STRUCT-01 闭环详情见 [tasks-done.md](./tasks-done.md) §二十。
 
-> 最后审查：2026-12-24（与 package.json v3.23.10 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
+> 最后审查：2026-12-24（与 package.json v3.23.11 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
 > 维护团队：Sut / ArcesTeam
 
 > **遗留疑问 / 审计结论**（2026-11-13 第十九轮）：
@@ -19,7 +19,7 @@
 
 | 指标 | 实测值 | 取得方式 |
 |---|---|---|
-| 应用版本 | v3.23.10 | `package.json` version（权威源），2026-12-24 三源同步 |
+| 应用版本 | v3.23.11 | `package.json` version（权威源），2026-12-24 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **215** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/checks/check-locales.mjs` 实跑「215 键」；早期 209 / 212 / 213 已过时 |
 | 测试套件 / 用例 | **66 套件 / 433 用例**（2026-12-24 `vitest run --coverage --pool=vmForks` 实跑全绿，433/433） | `vitest run` 为权威计数，由 `scripts/checks/check-doc-facts.mjs` 从 `.tmp/vitest.json` 自动读取；本机 forks worker 异常时用 `--pool=vmForks` 等价复验；61/381、59/376、57/364、54/349 为历史快照 |
