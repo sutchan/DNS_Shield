@@ -122,4 +122,4 @@ flowchart TB
 - `public/category-index.txt` 已纳入 aggregate / release / CI 清单，线上分类筛选的 404 降级风险已消除（T-REL-01 已归档）。
 - 生产 CSP 的 `script-src` 仍包含 `'unsafe-inline'`（首屏内联脚本所需），Trusted Types 未启用；评估结论为「暂不启用，待 staging + Report-Only 条件」，证据见 [CSP 评估](./05-security-assessment-csp.md)（T-SEC-01 / O-08 已归档）。
 - `parser.ts` / `sortDedupe.ts` 均已改用 `iterateLines.ts` 逐行迭代，`parseAggregate.ts` 的分片改为换行边界扫描且 `push(...arr)` 已改逐项 push；50MB 基准实测峰值约 1.0× 文本（阈值 1.5×），已纳入 `npm run benchmark:large`（T-PERF-01 / O-01 已归档）。
-- 测试实测 **65 套件 / 423 用例全绿**（2026-12-23 `npm run test:coverage` 实跑，全局语句 91.13 / 分支 84.35 / 函数 92.6 / 行 93.39），旧记录 61/381、59/376、57/364、54/349 均为历史快照。
+- 测试实测 **66 套件 / 425 用例全绿**（2026-12-24 `npm run test:coverage` 实跑，全局语句 93.25 / 分支 85.68 / 函数 94.83 / 行 95.46），旧记录 65/422、65/423、61/381、59/376、57/364、54/349 均为历史快照。

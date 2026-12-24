@@ -5,7 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.12 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.14 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.14] - 2026-12-24
+
+### Changed
+- 首屏加载态：域名源加载 `isLoading` 初始即为 `true`（挂载即进入加载态），并在 `useHomeController` 中与 URL 操作加载态合并后透出，避免统计与编辑器先显示 0 / 空再跳变
+- 统计栏加载期间显示占位符 `—` 与加载提示（`aria-busy`），编辑器显示加载遮罩与占位文案（`aria-busy`），加载完成后恢复真实数值
+- `vitest.config.mts` 补齐 `@/*` 路径别名（与 tsconfig paths 对齐），支持组件测试解析 `@/` 模块
+
+### Added
+- 新增 `src/components/__tests__/InputPanel.loading.test.ts` 与 `useDomainData.sources.test.ts` 加载态用例，锁定「加载中显示占位符、加载完成显示真实统计」契约
+- 升级至 v3.23.14 并同步文档指标（66 套件 / 425 用例）
 
 ## [3.23.13] - 2026-12-24
 

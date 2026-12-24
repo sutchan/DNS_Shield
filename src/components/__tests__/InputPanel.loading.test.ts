@@ -60,9 +60,14 @@ const renderPanel = (props: InputPanelProps) => {
   const host = document.createElement('div');
   document.body.appendChild(host);
   const root = createRoot(host);
+  // AppProvider 的 children 在类型上是必填 prop；测试里按 React 规范作为 createElement 第三参数传入
+  const Provider = AppProvider as unknown as React.FC<{
+    value: { t: ReturnType<typeof getTranslation> };
+    children?: React.ReactNode;
+  }>;
   act(() => {
     root.render(
-      React.createElement(AppProvider, { value: { t: getTranslation('zh-cn') } },
+      React.createElement(Provider, { value: { t: getTranslation('zh-cn') } },
         React.createElement(InputPanel, props)
       )
     );

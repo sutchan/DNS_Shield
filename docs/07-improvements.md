@@ -152,7 +152,7 @@
 3. 拆分后逐一跑 `npm run lint`、`node node_modules/typescript/bin/tsc --noEmit`、`npm test` 与 `npm run build`。
 4. 在 CI `data` job 增加行数扫描门禁（含 `scripts/`），超限直接失败，防止再次漂移。
 
-**实测效果**：按真实换行数实扫 `src/` + `scripts/` 为 **0 个 >200 行文件**；`npm run check:doc-facts` 已把超行数作为权威指标纳入 CI data job；全量测试 65 套件 / 422 用例全绿。
+**实测效果**：按真实换行数实扫 `src/` + `scripts/` 为 **0 个 >200 行文件**；`npm run check:doc-facts` 已把超行数作为权威指标纳入 CI data job；全量测试 66 套件 / 425 用例全绿。
 
 **优先级**：P2 — 不阻塞功能，但直接影响长期可维护性与规范可信度（已闭环）。
 
