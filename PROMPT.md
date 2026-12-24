@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.22.8 -->
+<!-- PROMPT.md v3.23.4 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -12,6 +12,7 @@
 4. **单一任务、最小范围**：只做当前这一条，不顺手重构、不扩范围、不跨项目引用资源；源文件超过 200 行按项目规则拆分，而非临时扩写。
 5. **决策必问**：技术选型、范围取舍、删改数据、是否发布等需停下给 2~4 个互斥选项（AskUserQuestion），等用户选择后执行，不自行拍板；版本 bump 是强制规则，按「执行中」条款直接执行，不另行询问。
 6. **项目红线**：单一数据源 `public/domains.txt`，11 个格式产物只由 `npm run build:formats` 生成，不手改；安全响应头单一来源 `next.config.js`；密钥 / Token 不进代码、日志与响应体；不删除 `.code-workspace` / `.codebuddy`；临时文件一律放 `.tmp/` 且会话结束清理。
+7. **现行目录边界**（v3.23.3 归位后，详见 `docs/SPEC.md` §2.1）：`src/seo/` 承载 `<head>` 注入，`src/browser/` 承载浏览器适配，`src/utils/` 仅纯函数，`src/hooks/` 仅 React Hooks，`src/workers/` 承载 Worker 与分片调度，测试与基准统一放各层 `__tests__/`；冻结快照集中归档于 `archive/`（只迁移不回填、不维护任务状态）；`scripts/` 根目录仅保留 `sync-facts.mjs` / `manage-tmp.mjs` / `locale-baseline.json`，门禁与生成器分别在 `checks/` 与 `generators/`。
 
 ## 每轮开始
 
@@ -24,7 +25,8 @@
 - 拆成最小可验证步骤，每步立刻跑相关测试或门禁。
 - 改代码前先读现有实现，沿用项目风格：TypeScript strict 避免 `any`、语义化 DOM id（kebab-case）、关键逻辑中文注释；非必要不引入新依赖。
 - 依赖只用 npm：`package-lock.json` 为唯一锁文件，CI `npm ci` / 本地 `npm install`；Node `>=24.15.0 <25`、npm `>=11`；`package.json#allowScripts` 中 `esbuild@0.28.2` 的放行不可删除（npm 11 默认拦截安装脚本）。
-- 任何文件改动都按规则 bump 最小版本：更新 `package.json` / `package-lock.json` / `src/config/version.ts`，执行 `node scripts/sync-facts.mjs`，同步当前态文档头与 `docs/openapi.yaml`，在 `CHANGELOG.md` 新增版本段，最后 `npm run build:formats` 重建产物版本头。
+- 任何文件改动都按规则 bump 最小版本：更新 `package.json` / `package-lock.json` / `src/config/version.ts`，执行 `node scripts/sync-facts.mjs`，同步当前态文档头与 `docs/openapi.yaml`，在 `CHANGELOG.md` 新增版本段，最后 `npm run build:formats` 重建产物版本头；移动 `scripts/` 下文件时须同步修正其相对根路径与 CI / 文档中的硬编码引用。
+- `sync-facts.mjs` 硬编码读取的 7 个文档（`README.md` / `README.en.md` / `DEPLOYMENT.md` / `docs/SPEC.md` / `docs/config.yaml` / `docs/tasks.md` / `docs/CHECKLIST.md`）不可移动或改名。
 
 ## 每轮结束前
 
@@ -69,3 +71,4 @@ npm run check:a11y
 - `check:api-contract` 默认 3100 端口常被占用，可改用 3101 做等价冒烟。
 - Playwright 缺 bundled chromium 且 CLI 不支持 `--channel`，用 `.tmp/` 临时配置指定系统 Chrome channel，用完即删。
 - `check:doc-facts` 在无 `.tmp/vitest.json` 时会现场采集 vitest 用例数，须先完成 `npm ci`。
+- 若 `tsc` / `lint` / `vitest` 报 `Cannot find module vitest` / `lucide-react`，说明本机 `node_modules` 受损：请在自己的终端执行 `npm ci` 恢复，不要在 IDE 沙箱内反复重试重装。

@@ -5,7 +5,12 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.3 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.4 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.4] - 2026-12-24
+
+### Docs
+- `PROMPT.md` 适配现行 v3.23.3 目录边界（`src/seo/` / `src/browser/` / `src/**/__tests__/` / `archive/` / `scripts/checks|generators`）、`sync-facts.mjs` 硬约束清单与本机依赖恢复提示；版本展示位同步至 v3.23.4
 
 ## [3.23.3] - 2026-12-24
 
