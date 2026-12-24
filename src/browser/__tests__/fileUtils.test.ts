@@ -1,6 +1,7 @@
 // src/browser/__tests__/fileUtils.test.ts v3.19.3
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { isValidHttpUrl, fetchFromUrl, fetchFromUrls } from '.././fileUtils';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { logger } from '../../utils/logger';
+import { isValidHttpUrl, fetchFromUrl, fetchFromUrls, downloadOutput, copyToClipboard } from '../fileUtils';
 
 describe('isValidHttpUrl', () => {
   it('接受 http/https', () => {
@@ -109,5 +110,85 @@ describe('fetchFromUrls 并发与容错', () => {
     const result = await fetchFromUrls(urls);
     expect(result.content).toBe('');
     expect(result.failedUrls).toHaveLength(urls.length);
+  });
+
+  it('无流式响应体时回退 text()，并按 content-length 硬拒超限响应', async () => {
+    const makeNoBodyResponse = (length: number): Response => ({
+      ok: true,
+      body: null,
+      headers: new Headers({ 'content-length': String(length) }),
+      text: async () => 'plain-text',
+    }) as unknown as Response;
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeNoBodyResponse(20)));
+    await expect(fetchFromUrl('https://example.com/plain.txt')).resolves.toBe('plain-text');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeNoBodyResponse(11 * 1024 * 1024)));
+    await expect(fetchFromUrl('https://example.com/plain.txt')).rejects.toThrow(/响应体积超过上限/);
+  });
+
+  it('非 Error 原因归一化为 Unknown error', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue('string-reason'));
+    const result = await fetchFromUrls(['https://example.com/a.txt']);
+    expect(result.failedUrls).toEqual([{ url: 'https://example.com/a.txt', error: 'Unknown error' }]);
+  });
+});
+
+describe('downloadOutput 与 copyToClipboard', () => {
+  const createObjectURL = vi.fn(() => 'blob:mock');
+  const revokeObjectURL = vi.fn();
+  const appendSpy = vi.fn();
+  const removeSpy = vi.fn();
+  let anchors: { href: string; download: string; rel: string; click: ReturnType<typeof vi.fn> }[] = [];
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    createObjectURL.mockClear();
+    revokeObjectURL.mockClear();
+    appendSpy.mockClear();
+    removeSpy.mockClear();
+    anchors = [];
+    Object.defineProperty(URL, 'createObjectURL', { configurable: true, writable: true, value: createObjectURL });
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, writable: true, value: revokeObjectURL });
+    vi.stubGlobal('document', {
+      createElement: () => {
+        const anchor = { href: '', download: '', rel: '', click: vi.fn() };
+        anchors.push(anchor);
+        return anchor;
+      },
+      body: { appendChild: appendSpy, removeChild: removeSpy },
+    });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('下载文件名清洗非法字符、非 ASCII、空名与超长扩展名，并延时释放 blob URL', () => {
+    for (const name of ['', '../../etc/passwd?.txt', '规则清单.txt', 'a'.repeat(300) + '.txt']) {
+      downloadOutput('content', name);
+      const anchor = anchors.at(-1);
+      expect(anchor?.download).toMatch(/^[a-zA-Z0-9._-]+$/);
+      expect(anchor?.download.length).toBeLessThanOrEqual(255);
+      expect(anchor?.rel).toBe('noopener noreferrer');
+      expect(anchor?.click).toHaveBeenCalled();
+      expect(removeSpy).toHaveBeenCalledWith(anchor);
+    }
+    expect(anchors[0].download).toBe('download.txt');
+    expect(createObjectURL).toHaveBeenCalledTimes(4);
+    expect(revokeObjectURL).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1000);
+    expect(revokeObjectURL).toHaveBeenCalledTimes(4);
+  });
+
+  it('剪贴板写入成功返回 true，异常时记录日志并返回 false', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    await expect(copyToClipboard('rules')).resolves.toBe(true);
+    expect(writeText).toHaveBeenCalledWith('rules');
+    writeText.mockRejectedValueOnce(new Error('denied'));
+    const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => {});
+    await expect(copyToClipboard('rules')).resolves.toBe(false);
+    expect(errorSpy).toHaveBeenCalled();
   });
 });

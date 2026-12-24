@@ -2,10 +2,10 @@
 // SEO/GEO 输出回归测试：此前 metadata / JSON-LD / robots / sitemap 零测试覆盖，
 // 占位验证值、错误 OG 尺寸、虚假 sitemap 锚点等问题长期未被发现。
 // v3.20.0：FAQPage / HowTo 迁至 /about/ 页面级 graph，断言随之拆分。
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { APP_VERSION } from '.././version';
+import { APP_VERSION } from '../version';
 import { metadata, jsonLd } from '../../seo/site-meta';
 import robots from '../../app/robots';
 import sitemap from '../../app/sitemap';
@@ -14,8 +14,8 @@ import { GET as llmsGet, dynamic as llmsDynamic } from '../../app/llms.txt/route
 import {
   SITE_URL, AI_CRAWLERS, IN_LANGUAGE, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT,
   SITE_LAST_MODIFIED,
-} from '.././site';
-import { OUTPUT_FORMATS, FAQ_ITEMS, HOWTO_STEPS, buildLlmsTxt } from '.././seo-content';
+} from '../site';
+import { OUTPUT_FORMATS, FAQ_ITEMS, HOWTO_STEPS, buildLlmsTxt } from '../seo-content';
 
 const root = resolve(import.meta.dirname, '..', '..', '..');
 
@@ -36,6 +36,18 @@ describe('metadata', () => {
   it('未配置环境变量时不输出占位 google-site-verification', () => {
     const value = metadata.verification?.google;
     expect(value).not.toBe('google-site-verification-code');
+  });
+
+  it('配置真实 token 时输出 verification.google（模块级常量按环境求值）', async () => {
+    vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_GOOGLE_VERIFICATION', 'real-token-123');
+    try {
+      const fresh = await import('../../seo/site-meta');
+      expect(fresh.metadata.verification?.google).toBe('real-token-123');
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   });
 
   it('Open Graph 图片尺寸声明与真实 PNG 完全一致', () => {
