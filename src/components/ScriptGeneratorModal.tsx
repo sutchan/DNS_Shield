@@ -6,7 +6,7 @@ import { X, Terminal, Copy, Check } from 'lucide-react';
 import { useT } from '../context/AppContext';
 import { Button } from './ui/Button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select';
-import { copyToClipboard } from '../utils/fileUtils';
+import { copyToClipboard } from '../browser/fileUtils';
 import { generateRouterScript, RouterScriptTarget } from '../utils/scriptGenerator';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { useModalExitMount } from '../hooks/useModalExitMount';

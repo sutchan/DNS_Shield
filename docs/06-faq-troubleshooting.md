@@ -107,7 +107,7 @@ flowchart TD
 
 - **CI 红在 setup**：检查 `package-lock.json` 是否入库、`setup` 复合动作缓存是否命中；Node 须满足 `>=24.15.0 <25`、npm `>=11`（`.npmrc` 已启用 `engine-strict=true`）。
 - **Release 未生成**：Release 工作流由 Deploy 成功后触发，须确认 `main` 的 CI → Deploy 全绿且事件链为同仓库 `push`。历史上远端 tag 与 `package.json` 脱节的问题已闭环：v3.22.4 tag 与 Release（14 资产）已生成，取证见 [tasks-done T-CI-01](./tasks-done.md)。
-- **规则文件未更新**：改动 `public/domains.txt`（源数据）后必须运行 `npm run build:formats` 并提交 11 个派生规则文件（`dnsmasq.conf`、`hosts.txt`、`adguard.txt`、`whitelist.txt`、`unbound.conf`、`pihole.txt`、`smartdns.conf`、`mosdns_domain_set.txt`、`clash_dns.yaml`、`coredns_hosts.txt`、`rpz.db`；清单以 `node scripts/gen-format-files.mjs --list-files` 为准）。`category-index.txt` 由 `scripts/aggregate-upstream.mjs` 单独生成，不在这 11 项内，但同样必须入库并发布。
+- **规则文件未更新**：改动 `public/domains.txt`（源数据）后必须运行 `npm run build:formats` 并提交 11 个派生规则文件（`dnsmasq.conf`、`hosts.txt`、`adguard.txt`、`whitelist.txt`、`unbound.conf`、`pihole.txt`、`smartdns.conf`、`mosdns_domain_set.txt`、`clash_dns.yaml`、`coredns_hosts.txt`、`rpz.db`；清单以 `node scripts/generators/gen-format-files.mjs --list-files` 为准）。`category-index.txt` 由 `scripts/generators/aggregate-upstream.mjs` 单独生成，不在这 11 项内，但同样必须入库并发布。
 
 ### 2.6 已知产品限制（非故障）
 
@@ -119,7 +119,7 @@ flowchart TD
 | 部分设备对 hosts 文件大小有限制 | 产品限制，建议改用 dnsmasq / AdGuard 格式 | [SPEC §6.2](./SPEC.md#62-规则文件导入无原生一键脚本) |
 | `AppProvider value` | 已用 `useMemo` 稳定，消费者不再全量重渲染 | [tasks-done.md](./tasks-done.md) |
 | Node / npm 约束 | `.npmrc` 已启用 `engine-strict=true`；Node ≥24.15.0 / npm ≥11 已完成实机验证 | [tasks-done T-COMPAT-01](./tasks-done.md) |
-| 域名计数 | `public/domains.txt` 当前 877 条（黑名单 645 + 白名单 232，从 `316bebb` 恢复后实算）；旧值 127188 / 644 已失效，以 `node scripts/count-domains.mjs` 为准 | [tasks.md](./tasks.md) 实时指标 |
+| 域名计数 | `public/domains.txt` 当前 877 条（黑名单 645 + 白名单 232，从 `316bebb` 恢复后实算）；旧值 127188 / 644 已失效，以 `node scripts/generators/count-domains.mjs` 为准 | [tasks.md](./tasks.md) 实时指标 |
 | 测试规模 | 实测 66 套件 / 428 用例全绿（2026-12-23 `npm run test:coverage`） | [tasks.md](./tasks.md) 实时指标 |
 
 ## 3. 仍未解决的问题

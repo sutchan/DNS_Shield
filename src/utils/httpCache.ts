@@ -2,7 +2,7 @@
 // 远程规则源的增量缓存：记录正文 + ETag + 抓取时间，
 // 供条件请求（If-None-Match）复用与离线兜底，避免重复下载大体量规则文件。
 
-import { idbGet, idbSet, STORE_HTTP } from './idb';
+import { idbGet, idbSet, STORE_HTTP } from '../browser/idb';
 
 export interface HttpCacheRecord {
   text: string;

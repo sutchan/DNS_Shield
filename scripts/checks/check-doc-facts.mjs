@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// scripts/check-doc-facts.mjs v3.22.4
+// scripts/checks/check-doc-facts.mjs v3.23.3
 // 文档事实自动化门禁（T-DOC-03）：从代码/脚本/测试权威源推导指标，核对活跃文档中的同类数字。
 // 冻结快照（CHANGELOG 历史段、tasks-done、STRUCTURE-REVIEW、AUDIT-REPORT、prototype）不参与校验。
-// 用法：node scripts/check-doc-facts.mjs 或 npm run check:doc-facts
+// 用法：node scripts/checks/check-doc-facts.mjs 或 npm run check:doc-facts
 import { readFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 
-const root = join(import.meta.dirname, '..');
+const root = join(import.meta.dirname, '..', '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const errors = [];
 

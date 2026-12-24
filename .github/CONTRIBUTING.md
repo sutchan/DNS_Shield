@@ -155,7 +155,7 @@ npm run start
 - 提交前必跑门禁（缺一不得提交）：
 
   ```bash
-  node scripts/check-root-clean.mjs      # 根目录临时文件洁净度
+  node scripts/checks/check-root-clean.mjs      # 根目录临时文件洁净度
   node scripts/sync-facts.mjs --check    # 13 处文档版本展示位
   npm run check:locales                     # 16 语 / 212 键一致
   npm run lint && npx tsc --noEmit && npm run test
@@ -164,7 +164,7 @@ npm run start
 - 确保所有功能正常工作
 - 测试不同浏览器兼容性
 - 验证生成的规则文件格式正确
-- 改动 `public/domains.txt` 时另跑 `node scripts/count-domains.mjs` 核对计数
+- 改动 `public/domains.txt` 时另跑 `node scripts/generators/count-domains.mjs` 核对计数
 
 ### 4. 临时文件与产物规范
 
@@ -172,7 +172,7 @@ npm run start
 
 - **应放入 `.tmp/`**：一次性脚本与探针、调试输出、运行日志、中间产物、转换/翻译类临时程序
 - **禁止散落**：仓库根、`scripts/` 等正式目录不得出现 `_` 前缀的临时脚本或测试文件（如 `_probe.mjs`、`_tmp.test.ts`）
-- **门禁**：`scripts/check-root-clean.mjs` 是 CI 首步的根目录清洁度门禁，会拦截上述散落条目并要求归位到 `.tmp/`
+- **门禁**：`scripts/checks/check-root-clean.mjs` 是 CI 首步的根目录清洁度门禁，会拦截上述散落条目并要求归位到 `.tmp/`
 - **工作流工具链**：`.github/actions/setup` 与各工作流已升级至 `actions/checkout@v5` / `actions/setup-node@v6` / `actions/upload-artifact@v5`；依赖缓存改用 setup-node 内置 `cache: 'npm'`（不再需要独立的 `actions/cache` 与 pnpm store 路径解析）（2026-11-12 实况；升级记录见 CHANGELOG `[Unreleased]`）
 - **会话结束即清理**：`.tmp/` 内容视为可随时删除的缓存；需要长期留存的证据（截图、报告）应写入 `docs/`，或固化为测试断言随代码入库
 - **正式产物目录**：测试覆盖率、审计报告等输出写入 `coverage/`、`reports/`（均已 gitignore），不得写入仓库根
@@ -190,7 +190,7 @@ npm run start
 - 遵循 SemVer 版本号规范（patch / minor / major 按变更级别）
 - 更新 `package.json` version（权威源）与 `src/config/version.ts` APP_VERSION、`next.config.js` env.version、`docs/config.yaml`
 - 运行 `node scripts/sync-facts.mjs` 同步 13 处文档展示位，`--check` 校验
-- 运行 `node scripts/gen-format-files.mjs` 重建 `public/` 11 个产物头部版本
+- 运行 `node scripts/generators/gen-format-files.mjs` 重建 `public/` 11 个产物头部版本
 - 仅更新被改动文件的头注释版本号（禁止全仓库批量刷写）
 - 新增 `CHANGELOG.md` 对应版本小节并记录版本变更说明
 - **GitHub Release 自动发布（无需手动打 tag）**：`release.yml` 在 `Deploy` 工作流于 `main` 分支全绿（即 `push → CI → Deploy` 门禁链路全部成功）后，自动按 `package.json` 版本创建轻量 tag `vX.Y.Z` 并发布 Release（含规则文件 zip 与全部单文件资产）；tag 已存在则跳过。开发者侧只需本地执行 `npm version patch|minor|major` 后 `git push`，无需手动打 tag

@@ -1,5 +1,5 @@
-// src/utils/fileUtils.ts v3.22.14
-import { logger } from './logger';
+// src/browser/fileUtils.ts v3.22.14
+import { logger } from '../utils/logger';
 
 const MAX_URL_LENGTH = 2048;
 const MAX_FILENAME_LENGTH = 255;

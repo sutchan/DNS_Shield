@@ -32,9 +32,9 @@
 | — | [临时文件管理规范](./TEMP-FILES.md) | `.tmp/` 唯一合法临时目录、自动创建/清理、门禁判定 | 规范 |
 | — | [任务清单](./tasks.md) / [已完成任务](./tasks-done.md) | 未完成 / 已完成工作 | 管理 |
 | — | [变更日志](../CHANGELOG.md) | 版本发布历史 | 历史 |
-| — | [审计报告 v3.19.0](./AUDIT-REPORT-v3.19.0.md) / [结构审查](./STRUCTURE-REVIEW.md) | 阶段审计证据 | 历史 |
+| — | [审计报告 v3.19.0](../archive/AUDIT-REPORT-v3.19.0.md) / [结构审查](../archive/STRUCTURE-REVIEW.md) | 阶段审计证据 | 历史 |
 
-层级约定：`SPEC.md`（约束）> 本索引所列各模块文档（说明）> `prototype/`（冻结的设计快照，`prototype/README.md` 已声明）。文档之间出现冲突时，以代码与 `SPEC.md` 为准，并把冲突登记到 `docs/tasks.md`。
+层级约定：`SPEC.md`（约束）> 本索引所列各模块文档（说明）> `archive/prototype/`（冻结的设计快照，`archive/prototype/README.md` 已声明）。文档之间出现冲突时，以代码与 `SPEC.md` 为准，并把冲突登记到 `docs/tasks.md`。
 
 ## 2. 阅读路径建议
 
@@ -59,7 +59,7 @@
 | 单飞 | 相同输入复用同一解析任务，避免重复派发 | `useWorkerPool.ts` 内容键 |
 | 草稿 | 用户本地未导出的编辑内容，优先于远端清单 | `src/hooks/useAutosave.ts` |
 | 端点 | 本项目仅指真实存在的 HTTP 路由（见 [04 API](./04-api.md)），不含 `robots.txt` 中的声明性 `/api/` | `src/app/**/route.ts` |
-| 冻结快照 | `prototype/`、`docs/AUDIT-REPORT-v3.19.0.md`、`docs/STRUCTURE-REVIEW.md` 等按当时状态留档，不回填当前指标 | 各文档头部「冻结快照声明」 |
+| 冻结快照 | `archive/prototype/`、`archive/AUDIT-REPORT-v3.19.0.md`、`archive/STRUCTURE-REVIEW.md` 等按当时状态留档，不回填当前指标 | 各文档头部「冻结快照声明」 |
 
 术语规则：中文正文首次出现术语时给出英文或代码标识；「12 种格式」= 1 个数据源 + 11 个派生产物，「11 个产物」专指派生文件；格式名称保留官方写法（AdGuard Home、Pi-hole、BIND RPZ、Clash Meta、Mosdns、CoreDNS）；版本写作 `v3.20.1`，文件写作 `path/to/file.ts`。
 
@@ -70,8 +70,8 @@
 | 产品版本 | SemVer，唯一权威源 `package.json`；`src/config/version.ts` 与 `next.config.js` 的 `env.version` 由其派生，`sync-facts.mjs` 仅同步 12 处文档展示位（不覆盖这两个源码文件） |
 | 文档版本 | 每篇文档头部统一为两行：`最后审查：YYYY-MM-DD（与 package.json vX.Y.Z 对齐） · 文档集版本：vX.Y.Z` + `权威级别 / 事实源`；产品 bump 时只更新头部与展示位，历史小节与冻结快照不回填 |
 | 变更记录 | 用户可见变更写入 `CHANGELOG.md`；规范约束变更写入 `SPEC.md`；未完成任务写入 `tasks.md`，闭环证据写入 `tasks-done.md` |
-| 校验门禁 | `npm run check:doc-facts`（套件/用例、键数、域名数、展示位、超行数、格式数）、`node scripts/sync-facts.mjs --check`（版本展示位）、`npm run check:locales`（16 语 / 215 递归键）、`node scripts/check-openapi.mjs`（7 路径）、`npm run check:api-contract`（契约冒烟）、`npm run check:a11y`（axe 无障碍）、`npm run check:root-clean`（根目录洁净）、`npm run check:container-ids`（容器与交互元素语义化 id）、`npm run check:category-index`（分类索引覆盖全部黑名单域名）、`npm run check:task-drift`（任务型表述 / 第二份任务清单巡检） |
-| 冻结快照 | `prototype/` 为设计留档，除语义化 id 外不回填功能；`docs/AUDIT-REPORT-v3.19.0.md`、`docs/STRUCTURE-REVIEW.md` 等按当时状态保留，头部标注「冻结快照声明」并指向当前权威 |
+| 校验门禁 | `npm run check:doc-facts`（套件/用例、键数、域名数、展示位、超行数、格式数）、`node scripts/sync-facts.mjs --check`（版本展示位）、`npm run check:locales`（16 语 / 215 递归键）、`node scripts/checks/check-openapi.mjs`（7 路径）、`npm run check:api-contract`（契约冒烟）、`npm run check:a11y`（axe 无障碍）、`npm run check:root-clean`（根目录洁净）、`npm run check:container-ids`（容器与交互元素语义化 id）、`npm run check:category-index`（分类索引覆盖全部黑名单域名）、`npm run check:task-drift`（任务型表述 / 第二份任务清单巡检） |
+| 冻结快照 | `archive/prototype/` 为设计留档，除语义化 id 外不回填功能；`archive/AUDIT-REPORT-v3.19.0.md`、`archive/STRUCTURE-REVIEW.md` 等按当时状态保留，头部标注「冻结快照声明」并指向当前权威 |
 
 ## 5. 文档维护规则
 

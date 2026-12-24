@@ -1,9 +1,9 @@
-// src/utils/parseAggregate.test.ts v3.22.0
+// src/utils/__tests__/parseAggregate.test.ts v3.22.0
 // 多核并行解析纯函数层的测试：分片不丢行、并行度决策钳位、
 // 以及核心契约——「分片收集 + 聚合 + 全局后处理」与单线程整段
 // parseSource 的结果完全等价（含跨分片白名单剔除与去重场景）。
 import { describe, it, expect } from 'vitest';
-import { parseSource, collectLines, finalizeParsed } from './parser';
+import { parseSource, collectLines, finalizeParsed } from '.././parser';
 import {
   decideShardCount,
   splitIntoShards,
@@ -11,7 +11,7 @@ import {
   PARALLEL_PARSE_THRESHOLD,
   MIN_SHARD_LINES,
   MAX_SHARDS
-} from './parseAggregate';
+} from '.././parseAggregate';
 
 describe('decideShardCount', () => {
   it('低于并行阈值时返回 1（不值得池化）', () => {

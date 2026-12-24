@@ -1,11 +1,11 @@
-// src/hooks/useTheme.test.ts v3.19.0
+// src/hooks/__tests__/useTheme.test.ts v3.19.0
 // @vitest-environment jsdom
 // 主题契约：初始化优先级为 localStorage > 系统偏好；切换时同步 <html>.dark
 // 并持久化；隐私模式下存储不可用时静默降级，不影响主题切换。
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useTheme } from './useTheme';
+import { renderHook } from '../../test-utils/renderHook';
+import { useTheme } from '.././useTheme';
 
 /** jsdom 不实现 matchMedia，按用例需要打桩 */
 function stubPrefersDark(prefersDark: boolean) {

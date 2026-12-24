@@ -1,6 +1,6 @@
-// src/utils/lineCount.test.ts v3.14.0
+// src/utils/__tests__/lineCount.test.ts v3.14.0
 import { describe, it, expect } from 'vitest';
-import { countLines } from './lineCount';
+import { countLines } from '.././lineCount';
 
 describe('countLines', () => {
   it('空串返回 0', () => {

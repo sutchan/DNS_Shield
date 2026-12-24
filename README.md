@@ -6,7 +6,7 @@
 
 > 最后审查：2026-12-23（与 package.json v3.23.2 对齐）
 
-[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.2-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.3-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 基于 DNS 的广告过滤规则库：在路由器或 DNS 服务上配置一次，即可为全屋设备拦截广告与追踪域名。既支持从统一域名数据源**生成** 12 种格式规则，也支持把已有清单在**常见格式之间互相转换**。
 
@@ -69,7 +69,7 @@
 
 ## 文件说明
 
-`public/domains.txt` 是唯一事实来源（含黑名单、白名单与改道规则），构建时由 `scripts/gen-format-files.mjs` 派生其余 **11** 个规则文件。因此「12 种格式」对应 12 个文件，其中 `domains.txt` 既是数据源，也是「纯域名列表」格式本身。
+`public/domains.txt` 是唯一事实来源（含黑名单、白名单与改道规则），构建时由 `scripts/generators/gen-format-files.mjs` 派生其余 **11** 个规则文件。因此「12 种格式」对应 12 个文件，其中 `domains.txt` 既是数据源，也是「纯域名列表」格式本身。
 
 | 文件 | 用途 |
 |------|------|
@@ -192,4 +192,4 @@ MIT License
 
 ## 版本
 
-当前版本：v3.23.2，完整变更见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：v3.23.3，完整变更见 [CHANGELOG.md](CHANGELOG.md)。

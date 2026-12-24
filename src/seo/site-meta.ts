@@ -1,4 +1,4 @@
-// src/app/(seo)/site-meta.ts v3.19.1
+// src/seo/site-meta.ts v3.19.1
 // 站点 metadata / viewport：从 layout.tsx 拆分以保持单文件职责清晰。
 // v3.18.0：SITE_URL 等常量收敛到 src/config/site.ts；站点事实文本收敛到 seo-content.ts。
 // v3.19.1：标题/描述抽到 meta-content.ts 共享；JSON-LD @graph 抽到 json-ld.ts（守 200 行上限），
@@ -8,7 +8,7 @@ import type { Metadata, Viewport } from 'next';
 import {
   SITE_URL, GITHUB_URL, SITE_NAME, OG_IMAGE_PATH, OG_IMAGE_WIDTH,
   OG_IMAGE_HEIGHT, ICON_512_PATH,
-} from '../../config/site';
+} from '../config/site';
 import { TITLE, DESCRIPTION } from './meta-content';
 
 // 站点验证仅在配置了真实 token 时输出；占位值会向搜索引擎声明无效的验证 meta。

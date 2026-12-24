@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// src/utils/cachedFetch.test.ts v3.23.0
+// src/utils/__tests__/cachedFetch.test.ts v3.23.0
 // 覆盖 ETag 增量缓存的四条主路径：304 复用、200 写缓存、空正文回退、网络失败回退。
 // 该模块此前从未被单测引用（v5 覆盖率口径变更后以 0% 计入分母），本轮补齐。
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -10,13 +10,13 @@ const mocks = vi.hoisted(() => ({
   fetchDomainsText: vi.fn(),
 }));
 
-vi.mock('./httpCache', () => ({
+vi.mock('.././httpCache', () => ({
   getCachedResponse: mocks.getCachedResponse,
   putCachedResponse: mocks.putCachedResponse,
 }));
-vi.mock('./domainFetch', () => ({ fetchDomainsText: mocks.fetchDomainsText }));
+vi.mock('.././domainFetch', () => ({ fetchDomainsText: mocks.fetchDomainsText }));
 
-import { fetchWithCache } from './cachedFetch';
+import { fetchWithCache } from '.././cachedFetch';
 
 const { getCachedResponse, putCachedResponse, fetchDomainsText } = mocks;
 

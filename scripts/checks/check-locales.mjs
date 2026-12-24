@@ -13,8 +13,8 @@
  *   这样「16 个包 + zh-cn 同时缺键」会被捕获（基线有、zh-cn 无 → 非零退出并指明键名）。
  *
  * 用法：
- *   node scripts/check-locales.mjs                 # 校验（CI 默认）
- *   node scripts/check-locales.mjs --update-baseline # 依当前 zh-cn.json 重新生成基线清单（新增键时运行）
+ *   node scripts/checks/check-locales.mjs                 # 校验（CI 默认）
+ *   node scripts/checks/check-locales.mjs --update-baseline # 依当前 zh-cn.json 重新生成基线清单（新增键时运行）
  * 退出码：
  *   0 - 全部一致
  *   1 - 存在不一致（打印明细）
@@ -24,8 +24,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const localesDir = join(__dirname, '..', 'src', 'locales');
-const BASELINE_PATH = join(__dirname, 'locale-baseline.json');
+const localesDir = join(__dirname, '..', '..', 'src', 'locales');
+const BASELINE_PATH = join(__dirname, '..', 'locale-baseline.json');
 
 /** 递归展开嵌套对象为点分路径键集合，如 {a:{b:1}} -> {"a.b":1} */
 function flatten(obj, prefix = '', out = {}) {
@@ -66,7 +66,7 @@ function readBaselineKeys(autoBootstrap) {
       console.error(`⚠️ 未找到基线清单 ${BASELINE_PATH}，已依 ${baseName} 自动生成（${sorted.length} 个键）。请将其提交到版本控制。`);
       return new Set(sorted);
     }
-    console.error(`缺少基线清单 ${BASELINE_PATH}。请运行 \`node scripts/check-locales.mjs --update-baseline\` 生成。`);
+    console.error(`缺少基线清单 ${BASELINE_PATH}。请运行 \`node scripts/checks/check-locales.mjs --update-baseline\` 生成。`);
     process.exit(1);
   }
   const manifest = JSON.parse(readFileSync(BASELINE_PATH, 'utf8'));
@@ -148,7 +148,7 @@ if (hasError) {
       }
       if (e.baselineExtra.length) {
         console.error(`    zh-cn 有但基线缺失（疑似新增键未同步清单）(${e.baselineExtra.length}): ${e.baselineExtra.slice(0, 30).join(', ')}${e.baselineExtra.length > 30 ? ' …' : ''}`);
-        console.error('    → 若为有意新增键，请运行 `node scripts/check-locales.mjs --update-baseline` 刷新基线后重新提交。');
+        console.error('    → 若为有意新增键，请运行 `node scripts/checks/check-locales.mjs --update-baseline` 刷新基线后重新提交。');
       }
       continue;
     }

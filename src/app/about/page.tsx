@@ -7,7 +7,7 @@ import Link from 'next/link';
 import SeoContent from '../../components/SeoContent';
 import { ABOUT_ZH } from '../../config/seo-content';
 import { SITE_NAME } from '../../config/site';
-import { aboutJsonLd } from '../(seo)/about-json-ld';
+import { aboutJsonLd } from '../../seo/about-json-ld';
 import { serializeJsonLd } from '../../config/jsonld';
 
 // 根布局 title.template 会自动追加 `| DNS Shield`，此处只写页面名避免重复

@@ -44,16 +44,16 @@
 
 ```bash
 npm ci
-node scripts/check-root-clean.mjs
-node scripts/check-security-headers.mjs
+node scripts/checks/check-root-clean.mjs
+node scripts/checks/check-security-headers.mjs
 npm run lint
 npx tsc --noEmit
 npm run test:coverage
-node scripts/check-locales.mjs
-node scripts/count-domains.mjs
+node scripts/checks/check-locales.mjs
+node scripts/generators/count-domains.mjs
 node scripts/sync-facts.mjs --check
 npm run check:doc-facts
-node scripts/check-openapi.mjs
+node scripts/checks/check-openapi.mjs
 npm run build:formats
 # 产物漂移检查：剔除头部每日变化的「更新::」日期行，其余差异即真实漂移
 DRIFT_LINES=$(git diff -- public | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | grep -vE '^[+-][[:space:]!#;]*更新::' || true)

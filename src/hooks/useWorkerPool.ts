@@ -11,10 +11,10 @@ import { logger } from '../utils/logger';
 import { splitIntoShards } from '../utils/parseAggregate';
 import { countLines } from '../utils/lineCount';
 import type { ParseShardResponse } from '../workers/parseShard.worker';
-import { finalizeShardResults } from './workerPoolFinalize';
-import type { ParallelParseResult, TaskState } from './workerPoolFinalize';
+import { finalizeShardResults } from '../workers/workerPoolFinalize';
+import type { ParallelParseResult, TaskState } from '../workers/workerPoolFinalize';
 // 保持公开导出契约：聚合结果类型仍从本模块对外暴露
-export type { ParallelParseResult } from './workerPoolFinalize';
+export type { ParallelParseResult } from '../workers/workerPoolFinalize';
 
 export const useWorkerPool = () => {
   const workersRef = useRef<Worker[]>([]);

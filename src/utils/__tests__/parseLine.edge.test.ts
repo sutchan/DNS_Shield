@@ -1,10 +1,10 @@
-// src/utils/parseLine.edge.test.ts v3.15.0
+// src/utils/__tests__/parseLine.edge.test.ts v3.15.0
 // 单行解析边界契约：
 //   T-P2-07 AdGuard 内容恰为 "||" 时不得产生非法切片（Math.min 空数组 → Infinity）；
 //   T-P2-08 hosts 行支持任意合法 IP 与 Tab 分隔（旧实现只认 0.0.0.0/127.0.0.1）；
 //   T-P2-09 正则本体含 '#' 时不得被内联注释剥离截断。
 import { describe, it, expect } from 'vitest';
-import { parseDomainLine } from './parseLine';
+import { parseDomainLine } from '.././parseLine';
 
 describe('parseDomainLine · 边界契约', () => {
   it('T-P2-07：内容恰为 "||" 时返回空域名且不抛错', () => {

@@ -1,11 +1,11 @@
-// scripts/sync-facts.mjs v3.22.6
+// scripts/sync-facts.mjs v3.23.3
 // 事实同步脚本：把 package.json 的 version 写入所有文档展示位。
 // 存在理由：版本号曾分散在 40+ 处手工维护（README 徽章、DEPLOYMENT、SPEC、config.yaml 等），
-// 每次 bump 都要手工逐处改，极易漏改（历史上 prototype/ 停在 3.9.3、DEPLOYMENT 停在 3.8.8）。
+// 每次 bump 都要手工逐处改，极易漏改（历史上 archive/prototype/ 停在 3.9.3、DEPLOYMENT 停在 3.8.8）。
 // 用法：
 //   node scripts/sync-facts.mjs            # 写入
 //   node scripts/sync-facts.mjs --check    # 只校验（CI 用；发现不一致以非零码退出）
-// 故意不覆盖：CHANGELOG.md（历史记录不可篡改）、prototype/**（设计快照，已冻结）、
+// 故意不覆盖：CHANGELOG.md（历史记录不可篡改）、archive/prototype/**（设计快照，已冻结）、
 //            public/** 产物头部（由 gen-format-files.mjs 负责）、src/** 文件头注释（仅被改文件更新）。
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

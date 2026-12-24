@@ -1,4 +1,4 @@
-// src/utils/scrollLock.ts v3.15.0
+// src/browser/scrollLock.ts v3.15.0
 // 共享滚动锁：多弹窗叠放时以引用计数管理 body 滚动。
 // 各弹窗此前直接写 body.style.overflow，会导致「关闭内层弹窗把外层弹窗的滚动锁
 // 一并解除」（背景页面滚动穿透）或「全部关闭后页面仍永久不可滚动」（T-P1-17）。

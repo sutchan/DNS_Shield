@@ -1,11 +1,11 @@
-// src/utils/largeInput.bench.ts v3.22.4
+// src/utils/__tests__/largeInput.bench.ts v3.22.4
 // T-PERF-01：50MB 级输入基准。文件名非 *.test.ts，不进入默认套件计数；
 // 仅由 `npm run benchmark:large` 显式运行，用于防止 reintroduce 全量 split('\n')。
 // 采样 heapUsed 峰值并记录耗时，阈值取文本大小的 1.5×（旧实现约 2~3×）。
 import { describe, it, expect } from 'vitest';
-import { forEachLine, countIterableLines } from './iterateLines';
-import { dedupeDomains } from './sortDedupe';
-import { splitIntoShards } from './parseAggregate';
+import { forEachLine, countIterableLines } from '.././iterateLines';
+import { dedupeDomains } from '.././sortDedupe';
+import { splitIntoShards } from '.././parseAggregate';
 
 const samplePeak = async (work: () => void): Promise<{ peak: number; ms: number }> => {
   let peak = process.memoryUsage().heapUsed;

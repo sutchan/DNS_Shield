@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// scripts/check-openapi.mjs v3.22.4
+// scripts/checks/check-openapi.mjs v3.23.3
 // OpenAPI 3.1 语义校验 CLI；校验逻辑在 scripts/lib/validateOpenApi.mjs，
 // 由 src/utils/openapiContract.test.ts 注入错误验证门禁有效性。
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { validateOpenApiText } from './lib/validateOpenApi.mjs';
+import { validateOpenApiText } from '../lib/validateOpenApi.mjs';
 
-const root = join(import.meta.dirname, '..');
+const root = join(import.meta.dirname, '..', '..');
 const text = readFileSync(join(root, 'docs', 'openapi.yaml'), 'utf8');
 const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
 const { errors, pathCount, operationCount } = validateOpenApiText(text, version);

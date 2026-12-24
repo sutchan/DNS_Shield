@@ -1,4 +1,4 @@
-// src/hooks/useLanguage.test.ts v3.19.1
+// src/hooks/__tests__/useLanguage.test.ts v3.19.1
 // @vitest-environment jsdom
 // 注意：本仓 jsdom 环境不暴露全局 localStorage（探测确认 typeof localStorage === 'undefined'），
 // 而 useLanguage 直接使用裸 localStorage，故此处注入最小内存实现作为测试替身。
@@ -6,8 +6,8 @@
 //   所有断言改用 waitFor 等待异步初始化与切换完成。
 import { describe, it, expect, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useLanguage } from './useLanguage';
+import { renderHook } from '../../test-utils/renderHook';
+import { useLanguage } from '.././useLanguage';
 
 /** 轮询等待异步断言成立（项目未引入 @testing-library/react，避免新增依赖） */
 const waitFor = async (assert: () => void, timeout = 2000): Promise<void> => {

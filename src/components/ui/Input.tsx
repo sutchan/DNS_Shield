@@ -1,7 +1,7 @@
 // src/components/ui/Input.tsx v3.9.0
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/utils/cn"
 
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement>;
 

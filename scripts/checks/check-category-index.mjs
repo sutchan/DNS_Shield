@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/check-category-index.mjs v3.22.13
+// scripts/checks/check-category-index.mjs v3.23.3
 // 分类索引覆盖门禁：断言 public/category-index.txt 覆盖 domains.txt 的全部黑名单域名。
 //
 // 存在理由：索引由 gen-format-files.mjs 生成。若生成逻辑退化（例如只输出上游命中、
@@ -12,13 +12,13 @@
 //     属正常情况，不视为重复违规；
 //   - 每行必须是 `<source> <domain>` 两段，格式非法直接失败。
 //
-// 用法：node scripts/check-category-index.mjs
+// 用法：node scripts/checks/check-category-index.mjs
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseDomainSource } from './lib/domainSource.mjs';
+import { parseDomainSource } from '../lib/domainSource.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DATA_FILE = join(root, 'public', 'domains.txt');
 const INDEX_FILE = join(root, 'public', 'category-index.txt');
 

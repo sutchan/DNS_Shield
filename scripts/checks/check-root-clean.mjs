@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/check-root-clean.mjs — 根目录清洁度门禁（白名单制）
+// scripts/checks/check-root-clean.mjs — 根目录清洁度门禁（白名单制）
 //
 // 规范：所有临时文件（一次性脚本、探针、运行日志、中间产物、缓存、下载文件）
 // 统一存放于仓库根的 .tmp/ 子目录（已被 .gitignore 忽略），禁止在仓库根或
@@ -10,7 +10,7 @@ import cp from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
+const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..', '..');
 
 // 根目录合法条目白名单：
 // 此集合覆盖「允许出现在根目录」的条目；被 .gitignore 忽略的环境文件
@@ -30,7 +30,7 @@ const ALLOWED = new Set([
   'playwright.config.ts', 'postcss.config.js', 'PROMPT.md', 'README.en.md', 'README.md',
   'tailwind.config.js', 'tsconfig.json', 'vitest.bench.config.mts', 'vitest.config.mts',
   // 目录
-  '.github', 'docs', 'e2e', 'openwrt-package', 'prototype', 'public', 'scripts', 'src',
+  '.github', 'docs', 'e2e', 'openwrt-package', 'archive', 'public', 'scripts', 'src',
 ]);
 
 // 额外允许的模式（如 README.zh.md、tsconfig.app.json）
@@ -47,7 +47,7 @@ function isIgnored(name) {
     // 统一为 POSIX 风格相对路径：Windows 下 path.join 产生反斜杠，
     // 会让 git check-ignore 的规则匹配不可靠。
     // 使用 spawnSync 参数数组（不经 shell），消除文件名含 shell 元字符时的注入风险，
-    // 修复 docs/AUDIT-REPORT-v3.19.0.md H-01 / docs/07-improvements.md O-04。
+    // 修复 archive/AUDIT-REPORT-v3.19.0.md H-01 / docs/07-improvements.md O-04。
     const rel = name.split(path.sep).join('/');
     const r = cp.spawnSync('git', ['check-ignore', '-q', rel], { cwd: ROOT, stdio: 'ignore' });
     return r.status === 0;

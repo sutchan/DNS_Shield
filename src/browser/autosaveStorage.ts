@@ -1,9 +1,9 @@
-// src/hooks/autosaveStorage.ts v3.22.14
+// src/hooks/autosaveStorage.ts v3.23.3
 // 自动保存存储层：以 IndexedDB 为主（突破 LocalStorage 5MB 上限，支撑超长规则列表），
 // 不可用时（SSR / 隐私模式 / 配额超限）自动降级 localStorage，保证功能不中断。
 // 读取时若 IndexedDB 尚无数据而 localStorage 存有旧草稿，会一次性迁移到 IndexedDB。
 
-import { idbGet, idbSet, idbDelete, STORE_KV } from '../utils/idb';
+import { idbGet, idbSet, idbDelete, STORE_KV } from './idb';
 
 /** IndexedDB 通道的字符上限（远大于 localStorage 5MB） */
 export const AUTOSAVE_MAX_LENGTH = 50_000_000;

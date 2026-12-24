@@ -1,11 +1,11 @@
-// src/hooks/useHomeController.ui.test.ts v3.15.0
+// src/hooks/__tests__/useHomeController.ui.test.ts v3.15.0
 // @vitest-environment jsdom
 // 界面状态编排契约（弹窗开关、滚动聚焦、折叠）
 // （原 useHomeController.test.ts 按关注点拆分，本文件承接其中一个分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useHomeController } from './useHomeController';
+import { renderHook } from '../../test-utils/renderHook';
+import { useHomeController } from '.././useHomeController';
 
 const mocks = vi.hoisted(() => ({
   toast: vi.fn(),
@@ -17,7 +17,7 @@ vi.mock('sonner', () => ({
 }));
 
 // 远端规则源统一走缓存层：默认返回空，分类索引请求走全局 fetch（见下方桩）
-vi.mock('../utils/cachedFetch', () => ({
+vi.mock('../../utils/cachedFetch', () => ({
   fetchWithCache: mocks.fetchWithCache
 }));
 

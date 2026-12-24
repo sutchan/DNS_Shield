@@ -1,8 +1,8 @@
-// src/hooks/useRuleWorker.parallel.ts v3.22.4
+// src/workers/ruleWorkerParallel.ts v3.23.3
 // 超大文本 parse 的多核分片派发（从 useRuleWorker.ts 拆出，T-REFACTOR-01）。
 // 仅负责调度与进度回传；状态复位与串行兜底仍由主 hook 编排。
 import { decideShardCount, PARALLEL_PARSE_THRESHOLD } from '../utils/parseAggregate';
-import type { useWorkerPool } from './useWorkerPool';
+import type { useWorkerPool } from '../hooks/useWorkerPool';
 
 type Pool = ReturnType<typeof useWorkerPool>;
 type PoolResult = Awaited<ReturnType<Pool['runParallel']>>;

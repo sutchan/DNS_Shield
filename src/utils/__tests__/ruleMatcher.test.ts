@@ -1,7 +1,7 @@
-// src/utils/ruleMatcher.test.ts v3.10.1
+// src/utils/__tests__/ruleMatcher.test.ts v3.10.1
 import { describe, it, expect } from 'vitest';
-import { normalizeQueryDomain, isDomainMatch, matchDomainRule } from './ruleMatcher';
-import { ParsedData } from '../types';
+import { normalizeQueryDomain, isDomainMatch, matchDomainRule } from '.././ruleMatcher';
+import { ParsedData } from '../../types';
 
 describe('ruleMatcher', () => {
   describe('normalizeQueryDomain', () => {

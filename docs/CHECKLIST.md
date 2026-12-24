@@ -1,6 +1,6 @@
 # 质量检查清单
 
-> 最后审查：2026-12-23（与 package.json v3.23.2 对齐；第十九轮 UI 改进新增可读性与对比度、CTA 与统计口径、引导与 FAQ 折叠等验收项；第十八轮全量文档核查同步组件/依赖删除与 CI npm 门禁、语言/主题切换位置；冻结快照按声明保留） · 文档集版本：v3.23.2
+> 最后审查：2026-12-23（与 package.json v3.23.3 对齐；第十九轮 UI 改进新增可读性与对比度、CTA 与统计口径、引导与 FAQ 折叠等验收项；第十八轮全量文档核查同步组件/依赖删除与 CI npm 门禁、语言/主题切换位置；冻结快照按声明保留） · 文档集版本：v3.23.2
 > 权威级别：发布验收规范 · 任务状态见 `docs/tasks.md`，本文只作逐项核验、不维护任务条目。
 
 ## 目录
@@ -23,15 +23,15 @@
 ## 门禁命令（提交前必跑）
 
 ```bash
-node scripts/check-root-clean.mjs      # 根目录洁净度
+node scripts/checks/check-root-clean.mjs      # 根目录洁净度
 node scripts/sync-facts.mjs --check    # 12 处版本展示位
 npm run check:doc-facts                # 套件/用例、键数、域名数、展示位、超行数、格式数
 npm run check:locales                  # 16 语 / 215 递归键
 npm run check:container-ids            # 容器与交互元素语义化 id
 npm run check:category-index           # 分类索引覆盖全部黑名单域名
 npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检
-node scripts/check-openapi.mjs         # OpenAPI 7 路径
-node scripts/check-security-headers.mjs # next.config.js 与 edgeone.json 安全头一致
+node scripts/checks/check-openapi.mjs         # OpenAPI 7 路径
+node scripts/checks/check-security-headers.mjs # next.config.js 与 edgeone.json 安全头一致
 npm run check:api-contract             # 端点契约冒烟
 npm run check:a11y                     # axe 无障碍扫描（CI build job）
 npm run lint && npx tsc --noEmit && npm run test
@@ -112,8 +112,8 @@ npm run lint && npx tsc --noEmit && npm run test
 - [ ] `docs/01-overview.md` / `docs/03-modules.md` / `docs/04-api.md` / `docs/05-user-guide.md` / `docs/06-faq-troubleshooting.md` / `docs/07-improvements.md` 头部格式、章节目录与事实数字一致
 - [ ] `docs/05-security-assessment-csp.md` 评估结论与 SPEC §12.1 当前 CSP 一致
 - [ ] `docs/openapi.yaml` 与 `docs/04-api.md` 端点、版本、示例一致（`check-openapi` 通过）
-- [ ] `docs/TEMP-FILES.md` 与 `scripts/check-root-clean.mjs` 白名单一致
-- [ ] 冻结快照（`docs/AUDIT-REPORT-v3.19.0.md`、`docs/STRUCTURE-REVIEW.md`、`prototype/`）保留「冻结快照声明」，不回填当前状态
+- [ ] `docs/TEMP-FILES.md` 与 `scripts/checks/check-root-clean.mjs` 白名单一致
+- [ ] 冻结快照（`archive/AUDIT-REPORT-v3.19.0.md`、`archive/STRUCTURE-REVIEW.md`、`archive/prototype/`）保留「冻结快照声明」，不回填当前状态
 - [ ] `README.md` 存在且内容完整
 - [ ] `README.en.md` 存在且英文内容完整
 - [ ] `CHANGELOG.md` 变更记录完整
@@ -140,8 +140,8 @@ npm run lint && npx tsc --noEmit && npm run test
 - [ ] `public/` 静态产出（domains.txt / whitelist.txt / hosts.txt / dnsmasq.conf / adguard.txt / manifest.json / service-worker.js）存在且格式正确
 - [ ] `src/app/` 路由文件（page.tsx / Home.tsx / globals.css / layout.tsx / robots.ts / sitemap.ts）存在且功能完整
 - [ ] `src/components/`、`src/hooks/`、`src/utils/`、`src/types/`、`src/config/`、`src/locales/`、`src/workers/` 模块齐全；重点存在性抽查：`OutputPanel.formatSelect.tsx` / `useWorkerPool.ts` / `parseAggregate.ts` / `parseShard.worker.ts` / `useWorkerPool.singleflight.test.ts`
-- [ ] `scripts/check-root-clean.mjs` 与 `.github/actions/setup/action.yml` 存在，且 `ci.yml` 的 `CI Gate` `needs` 含 `rootclean`；根目录无散落临时文件（规范见 [TEMP-FILES.md](./TEMP-FILES.md)，`npm run check:root-clean` 自检通过）
-- [ ] `prototype/` 目录及 `prototype/shadcn/` 设计规范完整
+- [ ] `scripts/checks/check-root-clean.mjs` 与 `.github/actions/setup/action.yml` 存在，且 `ci.yml` 的 `CI Gate` `needs` 含 `rootclean`；根目录无散落临时文件（规范见 [TEMP-FILES.md](./TEMP-FILES.md)，`npm run check:root-clean` 自检通过）
+- [ ] `archive/prototype/` 目录及 `archive/prototype/shadcn/` 设计规范完整
 - [ ] 根配置文件（`package.json` / `next.config.js` / `tsconfig.json` / `tailwind.config.js` / `postcss.config.js`）正确且依赖完整
 
 ## 功能验证

@@ -1,21 +1,21 @@
-// src/config/seo.test.ts v3.20.0
+// src/config/__tests__/seo.test.ts v3.20.0
 // SEO/GEO 输出回归测试：此前 metadata / JSON-LD / robots / sitemap 零测试覆盖，
 // 占位验证值、错误 OG 尺寸、虚假 sitemap 锚点等问题长期未被发现。
 // v3.20.0：FAQPage / HowTo 迁至 /about/ 页面级 graph，断言随之拆分。
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { APP_VERSION } from './version';
-import { metadata, jsonLd } from '../app/(seo)/site-meta';
-import robots from '../app/robots';
-import sitemap from '../app/sitemap';
-import { aboutJsonLd } from '../app/(seo)/about-json-ld';
-import { GET as llmsGet, dynamic as llmsDynamic } from '../app/llms.txt/route';
+import { APP_VERSION } from '.././version';
+import { metadata, jsonLd } from '../../seo/site-meta';
+import robots from '../../app/robots';
+import sitemap from '../../app/sitemap';
+import { aboutJsonLd } from '../../seo/about-json-ld';
+import { GET as llmsGet, dynamic as llmsDynamic } from '../../app/llms.txt/route';
 import {
   SITE_URL, AI_CRAWLERS, IN_LANGUAGE, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT,
   SITE_LAST_MODIFIED,
-} from './site';
-import { OUTPUT_FORMATS, FAQ_ITEMS, HOWTO_STEPS, buildLlmsTxt } from './seo-content';
+} from '.././site';
+import { OUTPUT_FORMATS, FAQ_ITEMS, HOWTO_STEPS, buildLlmsTxt } from '.././seo-content';
 
 const root = resolve(import.meta.dirname, '..', '..');
 

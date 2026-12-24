@@ -1,4 +1,4 @@
-// src/hooks/useDomainData.parse.test.ts v3.15.0
+// src/hooks/__tests__/useDomainData.parse.test.ts v3.15.0
 // @vitest-environment jsdom
 // 解析编排契约（T-P1-05）：小文本（低于 Worker 阈值）立即解析以保预览实时；
 // 大文本走 300ms 防抖，避免每次按键都触发重计算；阈值边界行为明确。
@@ -6,22 +6,22 @@
 // （原 useDomainData.test.ts 按关注点拆分，本文件承接「防抖解析」分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useDomainData } from './useDomainData';
-import { WORKER_LINE_THRESHOLD } from './useRuleWorker';
+import { renderHook } from '../../test-utils/renderHook';
+import { useDomainData } from '.././useDomainData';
+import { WORKER_LINE_THRESHOLD } from '.././useRuleWorker';
 import {
   fetchWithCacheMock,
   parseSourceMock,
   resetDomainDataMocks,
   advance,
   makeLines,
-} from '../test-utils/domainDataTestKit';
+} from '../../test-utils/domainDataTestKit';
 
-vi.mock('../utils/cachedFetch', () => ({
+vi.mock('../../utils/cachedFetch', () => ({
   fetchWithCache: vi.fn()
 }));
 
-vi.mock('./autosaveStorage', () => ({
+vi.mock('../../browser/autosaveStorage', () => ({
   isValidAutosave: vi.fn(),
   writeAutosave: vi.fn(),
   clearAutosave: vi.fn(),
@@ -29,8 +29,8 @@ vi.mock('./autosaveStorage', () => ({
   readAutosaveTime: vi.fn()
 }));
 
-vi.mock('../utils/parser', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/parser')>();
+vi.mock('../../utils/parser', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/parser')>();
   return { ...actual, parseSource: vi.fn(actual.parseSource) };
 });
 

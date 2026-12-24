@@ -1,4 +1,4 @@
-// scripts/gen-format-files.mjs v3.12.0
+// scripts/generators/gen-format-files.mjs v3.23.3
 // 预生成全部过滤规则的静态产出文件，生成逻辑与 src/utils/formatGenerators.ts 保持 1:1 对齐。
 // 单一数据源：public/domains.txt（纯域名=黑名单，`+domain`=白名单，`@domain=ip`=自定义 DNS）。
 // 产出（不含 domains.txt 数据源本身）：
@@ -6,16 +6,16 @@
 //   rpz.db / smartdns.conf / mosdns_domain_set.txt / clash_dns.yaml / coredns_hosts.txt /
 //   category-index.txt（分类索引：上游命中原样保留，未命中上游的黑名单标为 curated）
 // 用法：
-//   node scripts/gen-format-files.mjs              # 重新生成全部产物
-//   node scripts/gen-format-files.mjs --list-files # 仅输出产物清单（供 CI / Release 消费，不写文件）
+//   node scripts/generators/gen-format-files.mjs              # 重新生成全部产物
+//   node scripts/generators/gen-format-files.mjs --list-files # 仅输出产物清单（供 CI / Release 消费，不写文件）
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseDomainSource } from './lib/domainSource.mjs';
-import { buildHeader } from './lib/formatHeaders.mjs';
-import { generateRules } from './lib/formatRules.mjs';
+import { parseDomainSource } from '../lib/domainSource.mjs';
+import { buildHeader } from '../lib/formatHeaders.mjs';
+import { generateRules } from '../lib/formatRules.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 // 版本号单一来源：package.json
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));

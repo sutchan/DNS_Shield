@@ -46,14 +46,14 @@ jobs:
           install: 'false'
 
       - name: Aggregate upstream domains
-        run: node scripts/aggregate-upstream.mjs
+        run: node scripts/generators/aggregate-upstream.mjs
 
       # 同步重新生成 11 个派生规则文件：否则自动 PR 只改 domains.txt，
       # 会被 CI 的「生成文件漂移」硬门禁拦下（派生文件未同步 → 漂移），
       # 必须人工补生成，违背自动聚合的初衷。派生文件为纯 Node 脚本生成，
       # 与 domains.txt 同源，无新增依赖。
       - name: Regenerate derived rule files
-        run: node scripts/gen-format-files.mjs
+        run: node scripts/generators/gen-format-files.mjs
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6

@@ -1,4 +1,4 @@
-// src/hooks/useWorkerPool.singleflight.test.ts v3.17.3
+// src/hooks/__tests__/useWorkerPool.singleflight.test.ts v3.17.3
 // @vitest-environment jsdom
 // 回归测试（部署后页面内存 5GB bug）：
 // 1) useWorkerPool 必须返回稳定引用——它是 useRuleWorker.run 的依赖，一旦每帧变化，
@@ -8,9 +8,9 @@
 //    文本副本会在 Worker 侧堆积，内存随投递次数线性放大直至 OOM。
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, useState } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useWorkerPool } from './useWorkerPool';
-import { useRuleWorker } from './useRuleWorker';
+import { renderHook } from '../../test-utils/renderHook';
+import { useWorkerPool } from '.././useWorkerPool';
+import { useRuleWorker } from '.././useRuleWorker';
 
 /** jsdom 不提供 Worker：用记录 postMessage 的替身替换 */
 class MockWorker {

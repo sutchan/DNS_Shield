@@ -1,11 +1,11 @@
-// src/utils/rulesGenerator.extra.test.ts v3.9.0
+// src/utils/__tests__/rulesGenerator.extra.test.ts v3.9.0
 // 从 rulesGenerator.test.ts 拆分出的补充用例：computeEffectiveStats 统计一致性
 // 与 generateHeader 头部渲染校验（注释符、版本、用法文案解析）。与主文件共享 fixtures。
 import { describe, it, expect } from 'vitest';
-import { generateHeader, computeEffectiveStats } from './rulesGenerator';
-import { getTranslation } from './i18n';
-import { APP_VERSION } from '../config/version';
-import type { Settings } from '../types';
+import { generateHeader, computeEffectiveStats } from '.././rulesGenerator';
+import { getTranslation } from '.././i18n';
+import { APP_VERSION } from '../../config/version';
+import type { Settings } from '../../types';
 
 const t = getTranslation('zh-cn');
 

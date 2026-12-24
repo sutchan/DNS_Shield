@@ -64,10 +64,10 @@ jobs:
           install: 'false'
 
       - name: Verify no stray temp files at repo root
-        run: node scripts/check-root-clean.mjs
+        run: node scripts/checks/check-root-clean.mjs
 
       - name: Verify security headers parity (Next.js / EdgeOne)
-        run: node scripts/check-security-headers.mjs
+        run: node scripts/checks/check-security-headers.mjs
 
   # ---------------------------------------------------------------- lint
   lint:
@@ -84,7 +84,7 @@ jobs:
 
       # 容器元素必须带语义化 id（SPEC §4.4，2026-12-21 起）
       - name: Verify container semantic ids
-        run: node scripts/check-container-ids.mjs
+        run: node scripts/checks/check-container-ids.mjs
 
   # ----------------------------------------------------------- typecheck
   typecheck:
@@ -203,15 +203,15 @@ jobs:
       # 16 种语言的缺键 / 多键校验。运行时有 deepMerge 兜底，问题不会暴露到 UI，
       # 因此必须在 CI 阶段拦住漏翻。
       - name: Check locale key parity
-        run: node scripts/check-locales.mjs
+        run: node scripts/checks/check-locales.mjs
 
       # 任务型表述 / 第二份任务清单巡检（SPEC §5.3，2026-12-21 起）
       - name: Verify task doc drift
-        run: node scripts/check-task-drift.mjs
+        run: node scripts/checks/check-task-drift.mjs
 
       # 单一数据源 public/domains.txt 的黑名单 / 白名单计数
       - name: Count domains
-        run: node scripts/count-domains.mjs
+        run: node scripts/generators/count-domains.mjs
 
       # T-REL-01：分类索引必须随仓库发布，否则线上 /category-index.txt 返回 404
       - name: Assert category index is shipped
@@ -228,7 +228,7 @@ jobs:
         run: npm run check:category-index
 
       # 文档版本展示位与 package.json 一致性（硬门禁）。
-      # 版本号曾分散在 40+ 处手工维护，prototype/ 一度停在 3.9.3、DEPLOYMENT 停在 3.8.8。
+      # 版本号曾分散在 40+ 处手工维护，archive/prototype/ 一度停在 3.9.3、DEPLOYMENT 停在 3.8.8。
       # 修复方式：本地执行 node scripts/sync-facts.mjs 后提交。
       - name: Verify version facts are synced
         run: node scripts/sync-facts.mjs --check
@@ -240,7 +240,7 @@ jobs:
 
       # T-VERIFY-01：OpenAPI 3.1 定义的结构与版本一致性（离线可跑）
       - name: Validate OpenAPI 3.1 definition
-        run: node scripts/check-openapi.mjs
+        run: node scripts/checks/check-openapi.mjs
 
       # 硬门禁：重新生成 11 个格式产物文件并与仓库内容比对。
       # public/* 头部含「版本::」与「更新::」两行：
@@ -250,7 +250,7 @@ jobs:
       - name: Detect generated rule files drift
         id: drift
         run: |
-          node scripts/gen-format-files.mjs
+          node scripts/generators/gen-format-files.mjs
           # 过滤掉仅日期行产生的差异（+/- 两种前缀），剩余即真实内容漂移。
           # 注释前缀因格式而异：#（hosts/dnsmasq 等）、!（AdGuard）、;（Bind RPZ）——三者都要剔除
           DRIFT_LINES=$(git diff -- public \

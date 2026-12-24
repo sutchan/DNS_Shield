@@ -35,7 +35,7 @@
 - [ ] `npm run lint` 通过
 - [ ] `npm run test` 通过（如涉及规则生成/解析逻辑）
 - [ ] `npm run build` 成功
-- [ ] `node scripts/check-root-clean.mjs` 通过（CI 首步 `rootclean` 门禁）与 `node scripts/sync-facts.mjs --check` 通过（文档版本展示位）
+- [ ] `node scripts/checks/check-root-clean.mjs` 通过（CI 首步 `rootclean` 门禁）与 `node scripts/sync-facts.mjs --check` 通过（文档版本展示位）
 - [ ] 手动验证主流程（域名解析、规则生成、复制/下载）
 
 ## 代码审查自查清单（提交前）

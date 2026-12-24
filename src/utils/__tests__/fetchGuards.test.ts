@@ -1,9 +1,9 @@
-// src/utils/fetchGuards.test.ts v3.22.0
+// src/utils/__tests__/fetchGuards.test.ts v3.22.0
 // 出站 fetch 护栏纯函数回归（T-AUD-L02 / T-AUD-M02）。
 import { describe, it, expect } from 'vitest';
 import {
   MAX_FETCH_BYTES, MAX_REDIRECTS, isAllowedFetchUrl, parseContentLength, exceedsSizeLimit, isAllowedRedirect,
-} from './fetchGuards';
+} from '.././fetchGuards';
 
 const HOSTS = new Set(['raw.githubusercontent.com', 'easylist.to']);
 

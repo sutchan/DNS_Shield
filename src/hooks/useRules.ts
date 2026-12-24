@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { computeEffectiveStats } from '../utils/rulesGenerator';
 import { generateSingleFormat } from '../utils/formatGenerators.single';
-import { downloadOutput as downloadOutputUtil, copyToClipboard } from '../utils/fileUtils';
+import { downloadOutput as downloadOutputUtil, copyToClipboard } from '../browser/fileUtils';
 import { generateLineNumbers } from './useLineNumbers';
 import { Settings, ParsedData, Translation, FormatType, Stats } from '../types';
 

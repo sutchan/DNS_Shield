@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { generateLineNumbers } from './useLineNumbers';
 import { ParsedData, Stats } from '../types';
 import { logger } from '../utils/logger';
-import { writeAutosave, clearAutosave } from './autosaveStorage';
+import { writeAutosave, clearAutosave } from '../browser/autosaveStorage';
 import { useAsyncRuleProcessing } from './useAsyncRuleProcessing';
 import { WORKER_LINE_THRESHOLD } from './useRuleWorker';
 import { countLines } from '../utils/lineCount';

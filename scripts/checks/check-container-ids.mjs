@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/check-container-ids.mjs v3.22.14 — 语义化 DOM id 门禁（容器 + 交互元素）
+// scripts/checks/check-container-ids.mjs v3.23.3 — 语义化 DOM id 门禁（容器 + 交互元素）
 //
 // 约定：docs/SPEC.md §4.4「语义化 DOM id」与全局用户规则第 3 条：
 //   1) 容器类元素（div / section / main / header / footer / nav / aside /
@@ -9,13 +9,13 @@
 //   3) 基础组件层 src/components/ui/* 例外——其 id 由调用方透传，自身不硬编码；
 //   4) 禁止无意义编号或空 id。
 //
-// 用法：node scripts/check-container-ids.mjs
+// 用法：node scripts/checks/check-container-ids.mjs
 // 退出码：0 全部达标；1 存在缺 id 的元素（打印明细）
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
+const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..', '..');
 const SRC = path.join(ROOT, 'src');
 
 const CONTAINER_TAGS = new Set([

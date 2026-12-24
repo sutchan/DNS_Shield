@@ -44,7 +44,7 @@ build
 .cache
 # 临时文件统一存放于根目录 .tmp/ 子目录（一次性脚本、探针、运行日志、中间产物、
 # 缓存、下载文件、测试输出）。唯一合法位置，由 scripts/manage-tmp.mjs 自动创建，
-# CI 门禁 scripts/check-root-clean.mjs 拦截根目录散落。详见 docs/TEMP-FILES.md。
+# CI 门禁 scripts/checks/check-root-clean.mjs 拦截根目录散落。详见 docs/TEMP-FILES.md。
 # 注意：被忽略 ≠ 被允许——门禁对根目录临时产物即使已 ignore 仍判违规。
 .tmp/
 

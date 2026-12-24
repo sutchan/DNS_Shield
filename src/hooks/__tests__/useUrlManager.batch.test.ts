@@ -1,11 +1,11 @@
-// src/hooks/useUrlManager.batch.test.ts v3.22.4
+// src/hooks/__tests__/useUrlManager.batch.test.ts v3.22.4
 // @vitest-environment jsdom
 // 批量抓取契约（无效项过滤、失败保护与提示）
 // （原 useUrlManager.test.ts 按关注点拆分，本文件承接其中一个分组）
 // v3.22.4：T-AUD-M02 出站 host 白名单生效后，合法样例改用默认白名单 host。
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
-import { setup } from '../test-utils/urlManagerTestKit';
+import { setup } from '../../test-utils/urlManagerTestKit';
 
 // 间谍集中挂在 hoisted 对象上（不做模块顶层解构，规避 TDZ）：
 // fetchWithCache 由本文件直接控制；fetchFromUrls 替换 fileUtils 的网络副作用，
@@ -17,12 +17,12 @@ const mocks = vi.hoisted(() => ({
   >()
 }));
 
-vi.mock('../utils/cachedFetch', () => ({
+vi.mock('../../utils/cachedFetch', () => ({
   fetchWithCache: mocks.fetchWithCache
 }));
 
-vi.mock('../utils/fileUtils', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/fileUtils')>();
+vi.mock('../../browser/fileUtils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../browser/fileUtils')>();
   return { ...actual, fetchFromUrls: mocks.fetchFromUrls };
 });
 

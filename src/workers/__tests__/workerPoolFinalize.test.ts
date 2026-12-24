@@ -1,13 +1,13 @@
-// src/hooks/workerPoolFinalize.test.ts v3.18.1
+// src/workers/__tests__/workerPoolFinalize.test.ts v3.23.3
 // 聚合收尾契约：正常路径与单线程 parseSource 等价；聚合异常必须返回 null 而非抛出，
 // 否则 useWorkerPool 中已移出 tasksRef 的任务无法被 onerror / 卸载清理结算，上层 await 永挂。
 import { describe, it, expect, vi } from 'vitest';
-import { collectLines, finalizeParsed, parseSource } from '../utils/parser';
-import { splitIntoShards } from '../utils/parseAggregate';
-import { finalizeShardResults } from './workerPoolFinalize';
+import { collectLines, finalizeParsed, parseSource } from '../../utils/parser';
+import { splitIntoShards } from '../../utils/parseAggregate';
+import { finalizeShardResults } from '.././workerPoolFinalize';
 
-vi.mock('../utils/parser', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/parser')>();
+vi.mock('../../utils/parser', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/parser')>();
   return { ...actual, finalizeParsed: vi.fn(actual.finalizeParsed) };
 });
 

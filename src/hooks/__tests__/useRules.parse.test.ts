@@ -1,37 +1,37 @@
-// src/hooks/useRules.parse.test.ts v3.15.0
+// src/hooks/__tests__/useRules.parse.test.ts v3.15.0
 // @vitest-environment jsdom
 // T-P1-05 单一解析源契约：useRules 直接复用上层传入的 parsedData，
 // 绝不二次调用 parseSource（回归守卫）。
 // （原 useRules.test.ts 按关注点拆分，本文件承接「单一解析源」分组）
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useRules } from './useRules';
-import { generateSingleFormat } from '../utils/formatGenerators.single';
-import { parseSource } from '../utils/parser';
-import { t, baseSettings, parsedData, makeStableToast } from '../test-utils/rulesTestKit';
+import { renderHook } from '../../test-utils/renderHook';
+import { useRules } from '.././useRules';
+import { generateSingleFormat } from '../../utils/formatGenerators.single';
+import { parseSource } from '../../utils/parser';
+import { t, baseSettings, parsedData, makeStableToast } from '../../test-utils/rulesTestKit';
 
 // generateSingleFormat / generateRules 保留真实实现（spy 透传），
 // 使断言既校验调用契约又不丢失输出语义校验。
-vi.mock('../utils/formatGenerators.single', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/formatGenerators.single')>();
+vi.mock('../../utils/formatGenerators.single', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/formatGenerators.single')>();
   return { ...actual, generateSingleFormat: vi.fn(actual.generateSingleFormat) };
 });
 
-vi.mock('../utils/rulesGenerator', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/rulesGenerator')>();
+vi.mock('../../utils/rulesGenerator', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/rulesGenerator')>();
   return { ...actual, generateRules: vi.fn(actual.generateRules) };
 });
 
 // parser 在 useRules 中本不应被触碰（T-P1-05）；此处注册间谍作为回归守卫：
 // 一旦有人把二次解析塞进 useRules，本文件立即失败。
-vi.mock('../utils/parser', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/parser')>();
+vi.mock('../../utils/parser', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/parser')>();
   return { ...actual, parseSource: vi.fn(actual.parseSource) };
 });
 
 // download/copy 属副作用（Blob、剪贴板），仅断言调用契约，故替换为纯间谍
-vi.mock('../utils/fileUtils', () => ({
+vi.mock('../../browser/fileUtils', () => ({
   downloadOutput: vi.fn(),
   copyToClipboard: vi.fn()
 }));

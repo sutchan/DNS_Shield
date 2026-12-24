@@ -1,6 +1,6 @@
 // src/hooks/useUrlManager.ts v3.22.14
 import { useState, useCallback } from 'react';
-import { fetchFromUrls, type FetchUrlsResult } from '../utils/fileUtils';
+import { fetchFromUrls, type FetchUrlsResult } from '../browser/fileUtils';
 import { fetchWithCache } from '../utils/cachedFetch';
 import { generateLineNumbers } from './useLineNumbers';
 import { config, presetMirrors, type PresetName } from '../config/index';

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/check-task-drift.mjs — 任务型表述与任务清单唯一来源巡检
+// scripts/checks/check-task-drift.mjs — 任务型表述与任务清单唯一来源巡检
 //
 // 规范：docs/SPEC.md §5.3「任务记录规范（强制）」——docs/tasks.md 是未完成任务
 // 唯一来源；其他文档/代码不得另建任务清单或残留未登记的 TODO / 待评估 / 修： 等
@@ -15,20 +15,20 @@
 // 排除：已完成归档（tasks-done.md）、冻结快照（AUDIT-REPORT*/STRUCTURE-REVIEW）、
 // 任务唯一来源本身（tasks.md）与历史变更日志（CHANGELOG.md）。
 //
-// 用法：node scripts/check-task-drift.mjs
+// 用法：node scripts/checks/check-task-drift.mjs
 // 退出码：0 通过；1 存在疑似未登记任务 / 第二份任务清单
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
+const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..', '..');
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
 // 归档 / 冻结 / 历史文档：不参与短语巡检
 const PHRASE_SKIP = new Set([
   'docs/tasks-done.md',
-  'docs/AUDIT-REPORT-v3.19.0.md',
-  'docs/STRUCTURE-REVIEW.md',
+  'archive/AUDIT-REPORT-v3.19.0.md',
+  'archive/STRUCTURE-REVIEW.md',
   'docs/tasks.md', // 任务唯一来源本身
 ]);
 
@@ -80,7 +80,7 @@ for (const file of markdowns) {
 }
 
 // ---- 2. 源码 TODO / FIXME 残留 ----
-const SELF = 'scripts/check-task-drift.mjs';
+const SELF = 'scripts/checks/check-task-drift.mjs';
 for (const dir of CODE_SCAN_DIRS) {
   for (const file of walk(path.join(ROOT, dir))) {
     if (!CODE_EXT.test(file) || rel(file) === SELF) continue;

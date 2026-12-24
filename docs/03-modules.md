@@ -28,7 +28,7 @@
 | M6 | 设置与持久化 | 项目信息、IP、外观、草稿恢复 | `useSettings.ts`、`useAutosave.ts`、`autosaveStorage.ts` |
 | M7 | 规则测试器 | 输入域名即时看命中层级 | `RuleTesterModal.tsx`、`ruleMatcher.ts` |
 | M8 | 多语言与 SEO | 16 语界面、结构化数据、`llms.txt`、`about` 事实页 | `useLanguage.ts`、`SettingsLanguage.tsx`、`SeoContent.tsx`、`locales/`、`(seo)/about-json-ld.ts`、`config/seo-content.ts` |
-| M9 | 产物构建与门禁 | 单一数据源派生 11 文件、CI 校验 | `scripts/gen-format-files.mjs`、`scripts/check-locales.mjs` |
+| M9 | 产物构建与门禁 | 单一数据源派生 11 文件、CI 校验 | `scripts/generators/gen-format-files.mjs`、`scripts/checks/check-locales.mjs` |
 
 ## 2. M1 数据源与导入
 
@@ -186,11 +186,11 @@ flowchart LR
 ## 10. M9 产物构建与门禁
 
 ```bash
-node scripts/gen-format-files.mjs   # 从 domains.txt 派生 11 个格式文件
-node scripts/count-domains.mjs      # 实算域名数（2026-12-19 实算 877，以脚本输出为准；历史值 127188 已失效）
-node scripts/check-locales.mjs      # 16 语键一致性（214 递归点分键，zh-cn 顶层 144 键）
+node scripts/generators/gen-format-files.mjs   # 从 domains.txt 派生 11 个格式文件
+node scripts/generators/count-domains.mjs      # 实算域名数（2026-12-19 实算 877，以脚本输出为准；历史值 127188 已失效）
+node scripts/checks/check-locales.mjs      # 16 语键一致性（214 递归点分键，zh-cn 顶层 144 键）
 node scripts/sync-facts.mjs --check # 版本展示位（12 处）
-node scripts/check-root-clean.mjs   # 根目录洁净度
+node scripts/checks/check-root-clean.mjs   # 根目录洁净度
 ```
 
 ```mermaid

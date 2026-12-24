@@ -1,4 +1,4 @@
-// scripts/aggregate-upstream.mjs v3.22.4
+// scripts/generators/aggregate-upstream.mjs v3.23.3
 // 定时聚合上游广告/追踪拦截规则源，提取域名并与 public/domains.txt 合并去重。
 // 设计原则：
 //   - 多源容错：任一源失败不影响整体（跳过并继续）。
@@ -10,10 +10,10 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 // 抓取与提取逻辑已拆至 lib/aggregateFetch.mjs（T-REFACTOR-01）；
 // 该文件仍复用 src/utils/fetchGuards.ts 的同一份护栏判定，不维护第二套实现。
-import { extractDomain, fetchDomains } from './lib/aggregateFetch.mjs';
+import { extractDomain, fetchDomains } from '../lib/aggregateFetch.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(__dirname, '..');
+const ROOT = resolve(__dirname, '..', '..');
 const DOMAINS_FILE = resolve(ROOT, 'public/domains.txt');
 
 // 上游黑名单源（公开、稳定、含广告/追踪域名）。可按需增删。

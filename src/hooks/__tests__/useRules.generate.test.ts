@@ -1,39 +1,39 @@
-// src/hooks/useRules.generate.test.ts v3.15.0
+// src/hooks/__tests__/useRules.generate.test.ts v3.15.0
 // @vitest-environment jsdom
 // T-P1-06 惰性生成契约：只生成 currentFormat 一种格式的文本，不同步生成全部 12 种；
 // 内容/格式变化时自动重新生成，确保预览始终反映当前数据。
 // （原 useRules.test.ts 按关注点拆分，本文件承接「惰性生成」分组）
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act, useState } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useRules } from './useRules';
-import { ALL_FORMATS } from '../types/formats';
-import type { ParsedData } from '../types';
-import { generateSingleFormat } from '../utils/formatGenerators.single';
-import { generateRules } from '../utils/rulesGenerator';
-import { t, baseSettings, parsedData, makeStableToast } from '../test-utils/rulesTestKit';
+import { renderHook } from '../../test-utils/renderHook';
+import { useRules } from '.././useRules';
+import { ALL_FORMATS } from '../../types/formats';
+import type { ParsedData } from '../../types';
+import { generateSingleFormat } from '../../utils/formatGenerators.single';
+import { generateRules } from '../../utils/rulesGenerator';
+import { t, baseSettings, parsedData, makeStableToast } from '../../test-utils/rulesTestKit';
 
 // generateSingleFormat / generateRules 保留真实实现（spy 透传），
 // 使断言既校验调用契约又不丢失输出语义校验。
-vi.mock('../utils/formatGenerators.single', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/formatGenerators.single')>();
+vi.mock('../../utils/formatGenerators.single', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/formatGenerators.single')>();
   return { ...actual, generateSingleFormat: vi.fn(actual.generateSingleFormat) };
 });
 
-vi.mock('../utils/rulesGenerator', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/rulesGenerator')>();
+vi.mock('../../utils/rulesGenerator', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/rulesGenerator')>();
   return { ...actual, generateRules: vi.fn(actual.generateRules) };
 });
 
 // parser 在 useRules 中本不应被触碰（T-P1-05）；此处注册间谍作为回归守卫：
 // 一旦有人把二次解析塞进 useRules，本文件立即失败。
-vi.mock('../utils/parser', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/parser')>();
+vi.mock('../../utils/parser', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/parser')>();
   return { ...actual, parseSource: vi.fn(actual.parseSource) };
 });
 
 // download/copy 属副作用（Blob、剪贴板），仅断言调用契约，故替换为纯间谍
-vi.mock('../utils/fileUtils', () => ({
+vi.mock('../../browser/fileUtils', () => ({
   downloadOutput: vi.fn(),
   copyToClipboard: vi.fn()
 }));

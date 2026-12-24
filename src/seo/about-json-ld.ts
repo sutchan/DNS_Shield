@@ -1,9 +1,9 @@
-// src/app/(seo)/about-json-ld.ts v3.20.0
+// src/seo/about-json-ld.ts v3.20.0
 // /about/ 页面级结构化数据：WebPage + FAQPage + HowTo。
 // v3.20.0 前这三类与站点级实体同处 layout 全局 @graph，导致首页「有 FAQPage schema
 // 却无可见 FAQ 正文」——迁移后 schema 与可见文本重新同页同源。
-import { SITE_URL, SITE_NAME, SITE_LAST_MODIFIED } from '../../config/site';
-import { FAQ_ITEMS, HOWTO_STEPS } from '../../config/seo-content';
+import { SITE_URL, SITE_NAME, SITE_LAST_MODIFIED } from '../config/site';
+import { FAQ_ITEMS, HOWTO_STEPS } from '../config/seo-content';
 
 const ABOUT_URL = `${SITE_URL}/about/`;
 const FAQ_ID = `${ABOUT_URL}#faq`;

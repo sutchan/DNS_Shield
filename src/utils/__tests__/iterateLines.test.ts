@@ -1,7 +1,7 @@
-// src/utils/iterateLines.test.ts v3.22.0
+// src/utils/__tests__/iterateLines.test.ts v3.22.0
 // 逐行迭代契约回归（T-PERF-01）：与 split('\n') 行为逐例比对。
 import { describe, it, expect } from 'vitest';
-import { forEachLine, countIterableLines } from './iterateLines';
+import { forEachLine, countIterableLines } from '.././iterateLines';
 
 const collect = (text: string): string[] => {
   const out: string[] = [];

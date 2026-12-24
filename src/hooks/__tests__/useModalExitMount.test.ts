@@ -1,11 +1,11 @@
-// src/hooks/useModalExitMount.test.ts v3.23.2
+// src/hooks/__tests__/useModalExitMount.test.ts v3.23.2
 // @vitest-environment jsdom
 // 弹窗退出动画延迟卸载契约：打开立即挂载、关闭延迟卸载、重开取消卸载。
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useModalExitMount } from './useModalExitMount';
+import { useModalExitMount } from '.././useModalExitMount';
 
 function setup(initialOpen: boolean, delay?: number) {
   const container = document.createElement('div');

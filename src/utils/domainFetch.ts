@@ -6,7 +6,7 @@
 // v3.22.3：Content-Length 解析与体积判定复用 fetchGuards 纯函数，
 // 与构建期聚合脚本共用同一护栏实现，仅上限按浏览器场景保持 10MB。
 
-import { isValidHttpUrl } from './fileUtils';
+import { isValidHttpUrl } from '../browser/fileUtils';
 import { parseContentLength, exceedsSizeLimit } from './fetchGuards';
 
 export type FetchErrorType = 'network' | 'timeout' | 'too_large' | 'empty' | 'aborted';

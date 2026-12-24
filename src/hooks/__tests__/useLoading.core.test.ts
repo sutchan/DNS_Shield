@@ -1,4 +1,4 @@
-// src/hooks/useLoading.core.test.ts v3.15.0
+// src/hooks/__tests__/useLoading.core.test.ts v3.15.0
 // @vitest-environment jsdom
 // 加载编排契约（成功/短路/顺序/状态复位）：beforeLoad 短路、successToast 参数、
 // loading → success 提示顺序，以及 isLoading 在任何分支下都必定复位
@@ -6,8 +6,8 @@
 // （原 useLoading.test.ts 按关注点拆分，本文件承接核心流程分组）
 import { describe, it, expect, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useLoading } from './useLoading';
+import { renderHook } from '../../test-utils/renderHook';
+import { useLoading } from '.././useLoading';
 
 describe('useLoading · 核心流程', () => {
   it('初始为非加载态', () => {

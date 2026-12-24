@@ -13,7 +13,7 @@ import type { ParsedData } from '../types';
 import type { ParseStats } from '../types/formats';
 import type { RuleWorkerResponse, RuleWorkerTask } from '../workers/ruleProcessor.worker';
 import { useWorkerPool } from './useWorkerPool';
-import { runParallelParse, shouldUseParallelParse } from './useRuleWorker.parallel';
+import { runParallelParse, shouldUseParallelParse } from '../workers/ruleWorkerParallel';
 
 /** 超过该行数才移交 Worker：低于此规模同步解析更快，避免 Worker 启动开销 */
 export const WORKER_LINE_THRESHOLD = 5000;

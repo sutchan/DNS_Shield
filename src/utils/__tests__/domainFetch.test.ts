@@ -1,6 +1,6 @@
-// src/utils/domainFetch.test.ts v3.20.1
+// src/utils/__tests__/domainFetch.test.ts v3.20.1
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fetchDomainsText } from './domainFetch';
+import { fetchDomainsText } from '.././domainFetch';
 
 // 构造一个指定长度的文本 body，用于模拟超长响应
 const bigText = 'x'.repeat(11 * 1024 * 1024); // 超过 10MB 上限

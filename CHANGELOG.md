@@ -5,7 +5,13 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-23（与 package.json v3.23.2 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.3 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.3] - 2026-12-24
+
+### Refactored
+- 目录结构优化（T-STRUCT-01，外部行为不变）：消除双 utils 目录、`src/hooks/` 非 hook 模块归位、`src/app/(seo)/` 与 `src/utils/` 浏览器耦合层分离（新增 `src/seo/` / `src/browser/`）、测试文件按层集中至 `__tests__/`、冻结快照集中归档至 `archive/`、`scripts/` 按 `checks/` 与 `generators/` 职责分组
+- 版本同步：`package.json` / `package-lock.json` / `src/config/version.ts` / 12 处文档展示位 / `docs/openapi.yaml` / 11 个规则产物头统一至 v3.23.3
 
 > **发布空档说明（v3.22.8 ~ v3.22.11）**：这四个版本号存在于代码与文档中，但**没有对应的 git tag 与 GitHub Release**，不要按"已发布"引用。原因：`public/category-index.txt` 在 `0d6b596`（数据回退至精选集）时被删除，而 CI 的 data job 非空断言与 `smoke-openapi` 的 `/category-index.txt` 200 断言仍要求其存在，导致 `Data Integrity` → `Next.js Build` → `CI Gate` 连锁失败，Deploy 与 Release 因此被跳过，最后一个成功发布是 `v3.22.7`。该问题已在 `v3.22.12` 修复（生成脚本保证索引覆盖全部黑名单域名、未命中上游者标 `curated`）并完成发布，发布链路随之恢复。
 

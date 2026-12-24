@@ -1,37 +1,37 @@
-// src/hooks/useRules.interaction.test.ts v3.15.0
+// src/hooks/__tests__/useRules.interaction.test.ts v3.15.0
 // @vitest-environment jsdom
 // 交互回调契约：生成按钮、生效后统计回传、下载文件名随格式切换、
 // 复制成功/失败降级、输出滚动同步与行号槽位刷新。
 // （原 useRules.test.ts 按关注点拆分，本文件承接「交互回调」分组）
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useRules } from './useRules';
-import { downloadOutput as downloadOutputUtil, copyToClipboard } from '../utils/fileUtils';
-import { generateSingleFormat } from '../utils/formatGenerators.single';
-import { t, baseSettings, parsedData, makeStableToast, mutableRef } from '../test-utils/rulesTestKit';
+import { renderHook } from '../../test-utils/renderHook';
+import { useRules } from '.././useRules';
+import { downloadOutput as downloadOutputUtil, copyToClipboard } from '../../browser/fileUtils';
+import { generateSingleFormat } from '../../utils/formatGenerators.single';
+import { t, baseSettings, parsedData, makeStableToast, mutableRef } from '../../test-utils/rulesTestKit';
 
 // generateSingleFormat / generateRules 保留真实实现（spy 透传），
 // 使断言既校验调用契约又不丢失输出语义校验。
-vi.mock('../utils/formatGenerators.single', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/formatGenerators.single')>();
+vi.mock('../../utils/formatGenerators.single', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/formatGenerators.single')>();
   return { ...actual, generateSingleFormat: vi.fn(actual.generateSingleFormat) };
 });
 
-vi.mock('../utils/rulesGenerator', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/rulesGenerator')>();
+vi.mock('../../utils/rulesGenerator', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/rulesGenerator')>();
   return { ...actual, generateRules: vi.fn(actual.generateRules) };
 });
 
 // parser 在 useRules 中本不应被触碰（T-P1-05）；此处注册间谍作为回归守卫：
 // 一旦有人把二次解析塞进 useRules，本文件立即失败。
-vi.mock('../utils/parser', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/parser')>();
+vi.mock('../../utils/parser', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/parser')>();
   return { ...actual, parseSource: vi.fn(actual.parseSource) };
 });
 
 // download/copy 属副作用（Blob、剪贴板），仅断言调用契约，故替换为纯间谍
-vi.mock('../utils/fileUtils', () => ({
+vi.mock('../../browser/fileUtils', () => ({
   downloadOutput: vi.fn(),
   copyToClipboard: vi.fn()
 }));

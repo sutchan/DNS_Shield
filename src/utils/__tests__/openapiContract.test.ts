@@ -1,9 +1,9 @@
-// src/utils/openapiContract.test.ts v3.22.4
+// src/utils/__tests__/openapiContract.test.ts v3.22.4
 // T-DOC-04：验证 OpenAPI 语义门禁对注入错误的阻断能力。
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { validateOpenApiText } from '../../scripts/lib/validateOpenApi.mjs';
+import { validateOpenApiText } from '../../../scripts/lib/validateOpenApi.mjs';
 
 const root = join(import.meta.dirname, '..', '..');
 const yaml = readFileSync(join(root, 'docs', 'openapi.yaml'), 'utf8');

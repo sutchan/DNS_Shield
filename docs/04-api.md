@@ -1,7 +1,7 @@
 # 04 API 接口文档
 
 > 最后审查：2026-12-23（与 package.json v3.23.2 对齐） · 文档集版本：v3.23.2
-> 权威级别：权威说明 · 事实源：`src/app/` 路由与 `public/` 产物；机器可读定义见 [openapi.yaml](./openapi.yaml)（OpenAPI 3.1.0），离线校验 `node scripts/check-openapi.mjs`。
+> 权威级别：权威说明 · 事实源：`src/app/` 路由与 `public/` 产物；机器可读定义见 [openapi.yaml](./openapi.yaml)（OpenAPI 3.1.0），离线校验 `node scripts/checks/check-openapi.mjs`。
 
 ## 目录
 
@@ -33,7 +33,7 @@
 | `/robots.txt` | GET | `src/app/robots.ts` | `text/plain` | 爬虫规则，声明 sitemap 与生成式引擎准入 |
 | `/sitemap.xml` | GET | `src/app/sitemap.ts` | `application/xml` | 站点地图，仅含 `/` 与 `/about/`（锚点 URL 已移除） |
 | `/llms.txt` | GET | `src/app/llms.txt/route.ts` | `text/plain; charset=utf-8` | 面向生成式引擎的站点简报，构建期静态预渲染 |
-| `/category-index.txt` | GET | `public/` 静态文件 | `text/plain` | 域名分类索引（`<source> <domain>`），供分类筛选使用；由 `scripts/gen-format-files.mjs` 保证覆盖全部黑名单域名，未命中任何上游源者标为 `curated`（本地精选），已纳入 aggregate / release / CI 清单 |
+| `/category-index.txt` | GET | `public/` 静态文件 | `text/plain` | 域名分类索引（`<source> <domain>`），供分类筛选使用；由 `scripts/generators/gen-format-files.mjs` 保证覆盖全部黑名单域名，未命中任何上游源者标为 `curated`（本地精选），已纳入 aggregate / release / CI 清单 |
 | `/domains.txt` 等 12 个规则文件 | GET | `public/` 静态文件 | `text/plain` / `application/octet-stream` | 1 个数据源 + 11 个派生产物，均可作为订阅 URL 使用；`domains.txt` 为唯一事实来源 |
 
 ## 3. 端点详情
@@ -72,7 +72,7 @@ Sitemap: https://dns.ewuse.com/sitemap.xml
 
 ### 3.4 `GET /{rule-file}`
 
-12 个规则文件 = 唯一数据源 `public/domains.txt` 本身 + 由 `scripts/gen-format-files.mjs` 派生的 11 个产物，均可通过站点根路径直接下载：
+12 个规则文件 = 唯一数据源 `public/domains.txt` 本身 + 由 `scripts/generators/gen-format-files.mjs` 派生的 11 个产物，均可通过站点根路径直接下载：
 
 | 文件 | 目标系统 |
 |------|----------|
@@ -143,17 +143,17 @@ curl -fsSL https://dns.ewuse.com/category-index.txt | head -n 5
 | `utils/lineCount.ts` | `countLines` | `(text: string) → number` | 非分配计数，语义等同 `split('\n').length` |
 | `utils/fileUtils.ts` | `downloadOutput` | `(content: string, filename: string) → void` | 内部经 `sanitizeFilename` 净化文件名，去路径分隔符防穿越 |
 | `utils/fileUtils.ts` | `fetchFromUrls` | `(urls: string[], timeout?: number) → Promise<FetchUrlsResult>` | 10MB/响应、50MB/批、5 URL/批；失败 URL 随 `failedUrls` 返回 |
-| `scripts/count-domains.mjs` | CLI | 无参 | 实算域名数（2026-12-19 实算 877，历史值 127188 已失效），禁止手写数字 |
+| `scripts/generators/count-domains.mjs` | CLI | 无参 | 实算域名数（2026-12-19 实算 877，历史值 127188 已失效），禁止手写数字 |
 
 ## 7. 规范符合性说明
 
-[openapi.yaml](./openapi.yaml) 遵循 OpenAPI 3.1.0：包含 `info`（版本与许可）、`servers`（生产 / 本地）、`paths`（7 条真实端点：2 页面 + 3 元数据 + 分类索引 + 规则文件模板）、`components.schemas`（纯文本 / XML / HTML 响应体）与 `components.responses`（404 / 403 / 429 / 5XX 标准错误）。`node scripts/check-openapi.mjs` 已纳入 CI data job，校验版本一致性、`operationId` 唯一与本地 `$ref` 可解析。由于无业务 API，文档中**没有** `requestBody`、认证 scheme 或业务错误码 schema；这是有意为之，不是遗漏。
+[openapi.yaml](./openapi.yaml) 遵循 OpenAPI 3.1.0：包含 `info`（版本与许可）、`servers`（生产 / 本地）、`paths`（7 条真实端点：2 页面 + 3 元数据 + 分类索引 + 规则文件模板）、`components.schemas`（纯文本 / XML / HTML 响应体）与 `components.responses`（404 / 403 / 429 / 5XX 标准错误）。`node scripts/checks/check-openapi.mjs` 已纳入 CI data job，校验版本一致性、`operationId` 唯一与本地 `$ref` 可解析。由于无业务 API，文档中**没有** `requestBody`、认证 scheme 或业务错误码 schema；这是有意为之，不是遗漏。
 
 ### 7.1 验证状态与边界（v3.22.12 · 2026-12-23）
 
 | 项 | 当前状态 |
 |----|----------|
-| 规范校验 | `node scripts/check-openapi.mjs` 实跑：7 路径 / 7 操作，版本 3.22.12，通过 |
+| 规范校验 | `node scripts/checks/check-openapi.mjs` 实跑：7 路径 / 7 操作，版本 3.22.12，通过 |
 | 契约冒烟 | `npm run check:api-contract` 对 7 端点发本地请求，断言状态码 200 与 `Content-Type`，已接入 CI build job |
 | 已实现能力 | `/category-index.txt` 域名分类索引（`<source> <domain>`）已纳入 aggregate / release / CI 清单；数据回退到精选集后由 `gen-format-files.mjs` 为未命中上游的黑名单补 `curated` 行，索引始终覆盖全部黑名单域名，分类控件保持可用 |
 | 已知边界 | 无业务 REST API、无认证与自定义错误码；`robots.txt` 的 `Disallow: /api/` 是声明性路径，不代表存在该接口；规则文件内容由浏览器本地生成，服务端只提供静态文件 |

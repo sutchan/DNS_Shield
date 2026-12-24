@@ -1,7 +1,7 @@
 # 临时文件管理规范
 
 > 最后审查：2026-12-23（与 package.json v3.23.2 对齐） · 文档集版本：v3.23.2
-> 权威级别：规范 · 适用版本：v3.21.0 起 · 门禁实现：`scripts/check-root-clean.mjs`（CI `rootclean` job） · 管理工具：`scripts/manage-tmp.mjs`
+> 权威级别：规范 · 适用版本：v3.21.0 起 · 门禁实现：`scripts/checks/check-root-clean.mjs`（CI `rootclean` job） · 管理工具：`scripts/manage-tmp.mjs`
 
 ## 1. 唯一合法临时目录
 
@@ -28,7 +28,7 @@
 ```bash
 npm run tmp:init     # 创建 .tmp/ 及全部约定子目录（幂等，可重复执行）
 npm run tmp:clean    # 清空 .tmp/ 内容并重建空子目录
-node scripts/check-root-clean.mjs   # 门禁自检：根目录有散落临时文件即失败
+node scripts/checks/check-root-clean.mjs   # 门禁自检：根目录有散落临时文件即失败
 ```
 
 - `check-root-clean.mjs` 在 CI `rootclean` job 中于 CI Gate 聚合前执行；开发者提交前应本地自检。

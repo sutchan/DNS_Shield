@@ -1,4 +1,4 @@
-// src/hooks/autosaveStorage.test.ts v3.23.0
+// src/browser/__tests__/autosaveStorage.test.ts v3.23.3
 // @vitest-environment jsdom
 // 自动保存存储层契约：合法草稿校验（含 T-AUD-L05 纯空白草稿拒绝）、
 // IndexedDB 优先与 localStorage 降级/迁移、写入失败必须显式返回（T-AUD-H04）。
@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
   idbDelete: vi.fn(),
 }));
 
-vi.mock('../utils/idb', () => ({
+vi.mock('.././idb', () => ({
   idbGet: mocks.idbGet,
   idbSet: mocks.idbSet,
   idbDelete: mocks.idbDelete,
@@ -28,7 +28,7 @@ const {
   readAutosaveTime,
   writeAutosave,
   clearAutosave,
-} = await import('./autosaveStorage');
+} = await import('.././autosaveStorage');
 
 const { idbGet, idbSet, idbDelete } = mocks;
 

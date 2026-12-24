@@ -1,8 +1,8 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-23（与 package.json v3.23.2 对齐） · 文档集版本：v3.23.2
+> 最后审查：2026-12-23（与 package.json v3.23.3 对齐） · 文档集版本：v3.23.2
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
-> 冻结快照（`prototype/`、`public/brand-colors.md`、`docs/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
+> 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
 > 前轮同步（2026-11-27，v3.22.5）：任务台账复核完成，`docs/tasks.md` 未完成任务 0 项、`docs/tasks-done.md` 归档完整；版本因文档同步升至 v3.22.5，活跃文档展示位与规则产物头同步校准。
 > 更早同步（2026-11-27，v3.22.4）：README / README.en 新增「项目状态」聚合节（最新变更 / 已知边界 / 待办入口 / 关键决策）；`04-api.md` §7.1 补端点验证状态；`01-overview.md` §5 标注状态基线。任务唯一来源仍为 `docs/tasks.md`（当前 0 项），本文件不新增任务状态。
@@ -48,8 +48,8 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源（历史 fork 托管） | https://github.com/sutchan/DNS_Shield（raw 预设源，见 §9.3，勿改） |
 | 演示地址 | https://dns.ewuse.com/ |
-| 当前版本 | v3.23.2 |
-| 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/count-domains.mjs` 实算；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
+| 当前版本 | v3.23.3 |
+| 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
 | 通知组件 | sonner |
@@ -86,26 +86,25 @@ dns-shield/
 │   ├── CHECKLIST.md                # 发布质量检查清单
 │   ├── TEMP-FILES.md               # 临时文件管理规范（.tmp/ 唯一合法位置）
 │   ├── config.yaml                 # 规范配置（上下文、组件注册表、版本）
-│   ├── openapi.yaml                # OpenAPI 3.1 端点契约（7 路径）
+│   └── openapi.yaml                # OpenAPI 3.1 端点契约（7 路径）
+├── archive/                        # 冻结快照集中归档（不回填当前指标，不维护任务状态）
+│   ├── prototype/                  # 设计快照（v3.12.0 起冻结，停留 v3.9.x~v3.10.x，不代表当前实现）
+│   │   ├── prototype.html / wireframes.html / flows.html / README.md
+│   │   └── shadcn/                 # design-system.md / component-library.md / interaction-standards.md
 │   ├── STRUCTURE-REVIEW.md         # 结构审查快照（v3.12.0 起冻结）
-│   └── AUDIT-REPORT-v3.19.0.md     # 三路代码审查汇总（v3.19.0 冻结快照）
-├── scripts/                        # 构建/校验脚本
-│   ├── check-locales.mjs           # 国际化键覆盖校验（npm run check:locales）
-│   ├── check-container-ids.mjs     # 容器 + 交互元素语义化 id 门禁（npm run check:container-ids）
-│   ├── check-category-index.mjs    # 分类索引覆盖门禁（npm run check:category-index）
-│   ├── check-task-drift.mjs        # 任务型表述 / 第二份任务清单巡检（npm run check:task-drift）
-│   ├── check-doc-facts.mjs         # 文档数字权威化门禁（npm run check:doc-facts）
-│   ├── check-openapi.mjs           # OpenAPI 结构 / 版本 / path / $ref 校验
-│   ├── check-root-clean.mjs        # 根目录洁净度门禁（CI rootclean job；唯一合法位置根 .tmp/）
-│   ├── check-security-headers.mjs  # next.config.js 与 edgeone.json 安全头一致性
-│   ├── smoke-openapi.mjs           # 7 条端点契约冒烟（npm run check:api-contract）
-│   ├── manage-tmp.mjs              # 临时目录管理工具（npm run tmp:init / tmp:clean）
-│   ├── sync-facts.mjs              # 版本号写入 12 处文档展示位（--check 为 CI 门禁）
-│   ├── gen-format-files.mjs        # 生成 11 个派生产物（npm run build:formats；domains 为数据源本身）
-│   ├── count-domains.mjs           # 域名计数实算（npm run count:domains）
-│   ├── aggregate-upstream.mjs      # 上游规则聚合（aggregate.yml 调用）
-│   ├── gen-icons.mjs               # PWA 图标生成
+│   ├── AUDIT-REPORT-v3.19.0.md     # 三路代码审查汇总（v3.19.0 冻结快照）
+│   └── brand-colors.md             # 品牌色板冻结快照（不再随静态资源对外暴露）
+├── scripts/                        # 构建/校验脚本（v3.23.3 按职责分组）
+│   ├── sync-facts.mjs              # 版本号写入 12 处文档展示位（--check 为 CI 门禁；硬编码路径不迁移）
+│   ├── manage-tmp.mjs              # 临时目录管理工具（npm run tmp:init / tmp:clean；root-clean 调用）
 │   ├── locale-baseline.json        # i18n 独立基线清单（防「集体缺键」）
+│   ├── checks/                     # CI 门禁与校验脚本
+│   │   ├── check-locales.mjs / check-container-ids.mjs / check-category-index.mjs
+│   │   ├── check-task-drift.mjs / check-doc-facts.mjs / check-openapi.mjs
+│   │   ├── check-root-clean.mjs / check-security-headers.mjs / smoke-openapi.mjs
+│   ├── generators/                 # 离线生成与规则聚合脚本
+│   │   ├── gen-format-files.mjs    # 生成 11 个派生产物（npm run build:formats；domains 为数据源本身）
+│   │   ├── count-domains.mjs / aggregate-upstream.mjs / gen-icons.mjs
 │   └── lib/                        # 共享脚本模块
 │       ├── domainSource.mjs        # 域名源读取
 │       ├── formatHeaders.mjs       # 各格式头部（与运行时对齐）
@@ -118,7 +117,6 @@ dns-shield/
 │   ├── manifest.json               # Web 应用清单
 │   ├── service-worker.js           # Service Worker
 │   ├── brand-banner.svg / logo.svg / logo-mono.svg / favicon.svg # 品牌资源
-│   ├── brand-colors.md             # 品牌色板（冻结快照）
 │   ├── adguard.txt / dnsmasq.conf / hosts.txt / unbound.conf / pihole.txt
 │   ├── whitelist.txt / rpz.db / smartdns.conf
 │   └── mosdns_domain_set.txt / clash_dns.yaml / coredns_hosts.txt  # 11 种格式产物（domains 即数据源本身）
@@ -129,15 +127,10 @@ dns-shield/
 │   │   ├── Home.tsx                # 主组件（组合各业务组件与 hook）
 │   │   ├── globals.css             # 全局样式入口（Tailwind 指令 + 基础层 design tokens）
 │   │   ├── layout.tsx              # 根布局（Metadata + SEO + 安全头部接入，按序导入 src/styles/*.css）
-│   │   ├── (seo)/                  # <head> 注入类关注点（元数据、GA 脚本）
-│   │   │   ├── site-meta.ts        # 站点元数据（re-export JSON-LD）
-│   │   │   ├── json-ld.ts          # 站点级 @graph：Organization / WebSite / WebPage / SoftwareApplication
-│   │   │   ├── about-json-ld.ts    # /about/ 页级 @graph：WebPage / FAQPage / HowTo（v3.20.0）
-│   │   │   ├── meta-content.ts     # 标题与描述单一来源
-│   │   │   └── ga-scripts.tsx      # GA4 脚本注入（衡量 ID 取自环境变量，缺失/非法则不注入）
 │   │   ├── robots.ts               # 自动生成 robots.txt（含 sitemap 索引与 AI 爬虫白名单）
 │   │   ├── sitemap.ts              # 自动生成 sitemap.xml（首页 + /about/ 两条真实路由）
-│   │   └── llms.txt/route.ts       # 生成式引擎站点简报 /llms.txt（force-static 预渲染）
+│   │   ├── llms.txt/route.ts       # 生成式引擎站点简报 /llms.txt（force-static 预渲染）
+│   │   └── __tests__/              # 路由契约测试（pages.contract.test.ts）
 │   ├── components/                 # 业务组件
 │   │   ├── ui/                     # shadcn/ui 基础组件（9 个：Badge/Button/Checkbox/DropdownMenu/EmptyState/Input/Label/Select/Toast；v3.18.0 清理 Card / Loading / Switch / Tabs）
 │   │   ├── SeoContent.tsx          # 关于 / 12 格式清单 / FAQ（Server Component，v3.20.0 起仅在 /about/ 渲染）
@@ -169,10 +162,26 @@ dns-shield/
 │   │   ├── languages.ts            # 语言优先级与 BCP 47 标签映射
 │   │   ├── jsonld.ts               # JSON-LD @graph 常量
 │   │   ├── seo-content.ts          # GEO 文案单一来源（关于 / 12 格式 / FAQ / HowTo / llms.txt）
-│   │   └── seo.test.ts             # SEO/GEO 输出回归测试（15 用例）
+│   │   └── __tests__/              # SEO/GEO 输出回归测试、语言与版本契约
+│   ├── seo/                        # <head> 注入类关注点（v3.23.3 由 app/(seo) 路由组归位）
+│   │   ├── site-meta.ts            # 站点元数据（re-export JSON-LD）
+│   │   ├── json-ld.ts              # 站点级 @graph：Organization / WebSite / WebPage / SoftwareApplication
+│   │   ├── about-json-ld.ts        # /about/ 页级 @graph：WebPage / FAQPage / HowTo
+│   │   ├── meta-content.ts         # 标题与描述单一来源
+│   │   └── ga-scripts.tsx          # GA4 脚本注入（衡量 ID 取自环境变量，缺失/非法则不注入）
+│   ├── browser/                    # 浏览器适配层（localStorage / IndexedDB / DOM / GA，v3.23.3 从 utils/hooks 归位）
+│   │   ├── autosaveStorage.ts      # localStorage 草稿读写
+│   │   ├── idb.ts                  # IndexedDB 持久化
+│   │   ├── fileUtils.ts            # 文件下载、复制、URL 获取
+│   │   ├── analytics.ts            # GA4 衡量 ID 读取/校验与 gtag 片段生成
+│   │   ├── scrollLock.ts           # 共享滚动锁（引用计数）
+│   │   └── __tests__/              # 适配层单测
 │   ├── workers/
 │   │   ├── ruleProcessor.worker.ts # 大文本解析 Worker（分片 + 进度上报，串行路径）
-│   │   └── parseShard.worker.ts    # 多核并行解析分片 Worker（逐行收集，v3.16.0）
+│   │   ├── parseShard.worker.ts    # 多核并行解析分片 Worker（逐行收集，v3.16.0）
+│   │   ├── ruleWorkerParallel.ts   # 多核分片派发调度（原 hooks/useRuleWorker.parallel.ts）
+│   │   ├── workerPoolFinalize.ts   # 分片段聚合与跨行后处理
+│   │   └── __tests__/              # 聚合逻辑单测
 │   ├── context/
 │   │   └── AppContext.tsx          # 应用上下文（集中提供 i18n 翻译 t）
 │   ├── hooks/                      # 自定义 Hooks
@@ -191,14 +200,12 @@ dns-shield/
 │   │   ├── useRuleWorker.ts        # Web Worker 封装与阈值（parse 超阈值走多核并行池）
 │   │   ├── useWorkerPool.ts        # 分片解析 Worker 池（负载均衡/聚合/回退，v3.16.0）
 │   │   ├── useAutosave.ts          # 草稿自动保存编排
-│   │   ├── autosaveStorage.ts      # localStorage 草稿读写
 │   │   ├── useCategoryFilter.ts    # 分类筛选 UI 状态
 │   │   ├── useCategoryIndex.ts     # 上游分类索引加载
 │   │   ├── useModalA11y.ts         # 弹窗无障碍焦点管理
 │   │   ├── useModalEscape.ts       # 弹窗栈 Escape 管理（仅栈顶响应，T-P1-16）
-│   │   └── useVirtualList.ts      # 虚拟滚动（超大规模预览）
-│   ├── lib/
-│   │   └── utils.ts                # 工具函数（cn 等）
+│   │   ├── useVirtualList.ts      # 虚拟滚动（超大规模预览）
+│   │   └── __tests__/              # 编排层单测（按关注点拆分）
 │   ├── locales/                    # 国际化翻译文件（16 种语言，zh-cn 为基准缺失键深合并回退）
 │   │   ├── ar.json, cs.json, en.json, es.json
 │   │   ├── hi.json, id.json, it.json, nl.json
@@ -224,8 +231,8 @@ dns-shield/
 │   │   ├── index.ts                # TypeScript 类型定义
 │   │   ├── translation.ts          # 翻译类型
 │   │   └── translation.parts.ts    # 翻译类型拆分片段
-│   └── utils/                      # 工具函数
-│       ├── analytics.ts            # GA4 衡量 ID 读取/校验与 gtag 片段生成（纯逻辑）
+│   └── utils/                      # 纯函数层（不依赖 React 或浏览器全局）
+│       ├── cn.ts                   # Tailwind 类名合并（原 lib/utils.ts）
 │       ├── domainValidator.ts       # 域名验证与行解析
 │       ├── domainFetch.ts          # 远程域名列表拉取（超时/兜底/体积上限）
 │       ├── fetchGuards.ts          # fetch 响应体积/超时护栏（v3.22.x）
@@ -237,28 +244,17 @@ dns-shield/
 │       ├── formatGenerators.ts     # 全量格式拼接（blocked/customDns/whitelist/regex/header）
 │       ├── formatGenerators.single.ts # 惰性单格式生成（T-P1-06，与全量逐字节一致）
 │       ├── headerConfigs.ts         # 各格式头部注释配置（HEADER_CONFIGS）
-│       ├── fileUtils.ts            # 文件操作（下载、复制、URL 获取、sanitizeFilename）
 │       ├── i18n.ts                 # 国际化配置
 │       ├── parseLine.ts            # 单行多格式识别（hosts/dnsmasq/adguard/regex）
 │       ├── domainCategory.ts       # 上游分类索引解析与筛选（T-P2-01/05）
 │       ├── regexRules.ts           # AdGuard/Pi-hole 正则双向转换（T-P2-04/06）
 │       ├── scriptGenerator.ts       # 路由器一键同步 Shell 脚本生成（shellQuote 防注入 T-P3-04）
 │       ├── ruleMatcher.ts          # 域名匹配测试器引擎
-│       ├── idb.ts                  # IndexedDB 持久化（T-P1-03）
 │       ├── httpCache.ts / cachedFetch.ts # ETag 条件请求 + 离线缓存
 │       ├── logger.ts              # 生产日志收敛（T-P0-03）
 │       ├── lineCount.ts           # 非分配换行计数（T-P1-08）
-│       ├── scrollLock.ts          # 共享滚动锁（引用计数，T-P1-17）
-│       └── domainPrimitives.ts     # 原始域名/IP 类型原语
-├── prototype/                        # 设计快照（v3.12.0 起冻结，停留 v3.9.x~v3.10.x，不代表当前实现）
-│   ├── prototype.html               # 高保真可交互原型（独立 HTML，极简风格/真实数据/响应式）
-│   ├── wireframes.html              # 线框与组件库规范（Wireframes & Component Library）
-│   ├── flows.html                   # 关键业务流程交互原型（Interactive Flows）
-│   ├── README.md                    # 原型总览与设计规范索引
-│   └── shadcn/                       # 设计规范（单一来源，对齐 globals.css token）
-│       ├── design-system.md          # 设计系统（色彩/字体/间距/图标/动效）
-│       ├── component-library.md      # 组件库（基础/复合/业务组件）
-│       └── interaction-standards.md  # 交互标准（模式/反馈/错误/空状态）
+│       ├── domainPrimitives.ts     # 原始域名/IP 类型原语
+│       └── __tests__/              # 纯逻辑单测与 largeInput.bench.ts
 ├── e2e/                            # Playwright 无障碍回归（a11y.spec.ts，npm run check:a11y）
 ├── .env.example                    # 环境变量样例（GA / 预设源等，不含真实密钥）
 ├── eslint.config.mjs               # ESLint 9 flat config（next/core-web-vitals + next/typescript）
@@ -279,25 +275,28 @@ dns-shield/
 └── vitest.bench.config.mts         # 50MB 大输入基准（npm run benchmark:large，不进入默认套件）
 ```
 
-### 2.1 目录职责与硬约束（2026-11-22 起）
+### 2.1 目录职责与硬约束（2026-11-22 起，v3.23.3 目录归位更新）
 
 > **本节全部为【强制】**：各目录只承载本职责内容，跨层调用视为架构违规。
 
 | 目录 | 职责 | 禁止事项 |
 |------|------|----------|
-| `src/app/` | App Router 约定层：路由、布局、SEO/PWA/llms.txt 路由 | 不得放业务逻辑；`page.tsx`/`layout.tsx` 等约定文件**不可重命名**（框架按路径加载） |
-| `src/components/` | 展示层（`.tsx`）与派生状态；`ui/` 为 shadcn 基础组件 | 不得在组件内直接 fetch 或写 localStorage（交 `hooks/`）；单文件 ≤200 行 |
-| `src/hooks/` | 状态编排层：副作用、Worker 调度、自动保存 | 不得放可独立测试的纯计算（放 `utils/`）；返回值对象须 `useMemo` 稳定 |
-| `src/utils/` | 纯函数层：解析、校验、排序去重、规则生成、fetch 护栏 | 不得依赖 React 或浏览器全局（须可在 node 环境单测） |
-| `src/workers/` | 后台线程：解析分片、进度上报 | 入口文件名不可改（`new URL(..., import.meta.url)` 需静态可分析） |
+| `src/app/` | App Router 约定层：路由、布局、全局样式入口、PWA/llms.txt 路由 | 不得放业务逻辑或纯工具模块；`page.tsx`/`layout.tsx` 等约定文件**不可重命名**（框架按路径加载） |
+| `src/seo/` | `<head>` 注入类关注点：站点元数据、JSON-LD、GA4 脚本（v3.23.3 由 `(seo)` 路由组归位） | 不承载路由文件；路由组仅用于 URL/布局分组，不借用为纯工具目录 |
+| `src/components/` | 展示层（`.tsx`）与派生状态；`ui/` 为 shadcn 基础组件 | 不得在组件内直接 fetch 或写 localStorage（交 `hooks/` / `browser/`）；单文件 ≤200 行 |
+| `src/hooks/` | 状态编排层：仅 React Hooks（副作用、Worker 调度、自动保存编排） | 不得放非 hook 纯模块或可独立测试的纯计算（放 `utils/` / `browser/` / `workers/`）；返回值对象须 `useMemo` 稳定 |
+| `src/browser/` | 浏览器适配层：`localStorage` / `IndexedDB` / DOM / GA 等依赖浏览器全局的实现 | 须可在 jsdom 环境单测；不得反向依赖 `hooks/` 或组件 |
+| `src/utils/` | 纯函数层：解析、校验、排序去重、规则生成、fetch 护栏、类名合并 | 不得依赖 React 或浏览器全局（须可在 node 环境单测） |
+| `src/workers/` | 后台线程与分片调度：Worker 入口、派发调度、结果聚合 | 入口文件名不可改（`new URL(..., import.meta.url)` 需静态可分析） |
 | `src/config/` | 站点/应用事实与常量（版本、站点信息、默认设置、GEO 文案） | 不得硬编码版本号（取 `version.ts`）；格式清单等事实应集中而非多处复制 |
 | `src/locales/` | 16 语翻译 JSON，`zh-cn` 为缺失键深合并回退基准 | 键集必须与 `scripts/locale-baseline.json` 一致；不得在组件内散落硬编码文案 |
 | `src/styles/` | 设计系统样式，按职责拆分 | 仅由 `app/layout.tsx` 按序 side-effect 导入，组件内不得 `@import` |
+| `src/**/__tests__/` | 各层测试与基准文件集中目录（v3.23.3 起） | 同层实现不得再混放 `*.test.ts` / `*.bench.ts`；相对 import 随层级调整 |
 | `src/test-utils/` | Vitest 共享装置与 setup | 属测试辅助代码，不计入覆盖率门禁 |
-| `public/` | 静态交付物：数据源、11 个规则产物、PWA 与品牌资源 | **产物文件名即线上订阅 URL，禁止改名/移动**；产物由 `gen-format-files.mjs` 生成，不得手改 |
-| `scripts/` | 离线生成与 CI 门禁脚本 | 一次性脚本归 `.tmp/scripts/`，不得留 `_` 前缀临时文件（`check-root-clean.mjs` 拦截）；完整规范见 `docs/TEMP-FILES.md` |
-| `docs/` | 规范文档 | `tasks.md` 为未完成任务唯一来源，禁止在别处另建任务清单；`TEMP-FILES.md` 为临时文件权威规范 |
-| `prototype/` | 设计快照（v3.12.0 起冻结） | 不代表当前实现，不回填 |
+| `public/` | 静态交付物：数据源、11 个规则产物、PWA 与品牌资源 | **产物文件名即线上订阅 URL，禁止改名/移动**；产物由 `gen-format-files.mjs` 生成，不得手改；不存放 Markdown 文档 |
+| `scripts/` | 离线生成与 CI 门禁脚本；`checks/`、`generators/`、`lib/` 按职责分组，根目录仅保留 `sync-facts.mjs` / `manage-tmp.mjs` / `locale-baseline.json` | 一次性脚本归 `.tmp/scripts/`，不得留 `_` 前缀临时文件（`check-root-clean.mjs` 拦截）；移动脚本须同步修正相对根路径与全部硬编码引用；完整规范见 `docs/TEMP-FILES.md` |
+| `docs/` | 活跃规范与任务文档 | `tasks.md` 为未完成任务唯一来源，禁止在别处另建任务清单；`TEMP-FILES.md` 为临时文件权威规范；不放冻结快照 |
+| `archive/` | 冻结快照集中归档：`prototype/`、审计报告、结构审查、品牌色板 | 不代表当前实现，不回填当前指标、不维护任务状态；仅迁移不删除 |
 
 **硬约束（改动前必查引用）**：
 
@@ -364,7 +363,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.2 |
+| 版本号 | 3.23.3 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -376,7 +375,7 @@ dns-shield/
 
 | 约定 | 说明 |
 |------|------|
-| 语义化 DOM id | 所有可定位元素使用 kebab-case 语义 id（如 `source-editor` / `share-btn` / `guide-modal`），与 `prototype/` 的 id 保持一一对应；`htmlFor` / `aria-*` / JS 选择器必须同步，禁止 camelCase 与无语义命名（如 `div1`）；不得出现重复 id。**所有容器类元素**（div / section / main / header / footer / nav / aside / article / dialog / form）**与交互元素**（原生 button / input / select / textarea，以及 `Button` / `Input` / `Textarea` / `SelectTrigger` 组件调用）必须带语义化 id，由 `npm run check:container-ids` 门禁校验（容器 2026-12-21 起，交互元素 2026-12-23 起）；`src/components/ui/*` 基础组件层豁免——id 由调用方透传；Radix `<Select>` 根组件不渲染 DOM，其 id 落在 `<SelectTrigger>` 上 |
+| 语义化 DOM id | 所有可定位元素使用 kebab-case 语义 id（如 `source-editor` / `share-btn` / `guide-modal`），与 `archive/prototype/` 的 id 保持一一对应；`htmlFor` / `aria-*` / JS 选择器必须同步，禁止 camelCase 与无语义命名（如 `div1`）；不得出现重复 id。**所有容器类元素**（div / section / main / header / footer / nav / aside / article / dialog / form）**与交互元素**（原生 button / input / select / textarea，以及 `Button` / `Input` / `Textarea` / `SelectTrigger` 组件调用）必须带语义化 id，由 `npm run check:container-ids` 门禁校验（容器 2026-12-21 起，交互元素 2026-12-23 起）；`src/components/ui/*` 基础组件层豁免——id 由调用方透传；Radix `<Select>` 根组件不渲染 DOM，其 id 落在 `<SelectTrigger>` 上 |
 | 弹窗 Escape | 所有弹窗统一经 `useModalEscape` 注册到弹窗栈，一次 Escape 只关闭栈顶弹窗，避免叠放弹窗被同一个按键全部关闭 |
 | 滚动锁 | 弹窗打开期间锁定 `body` 滚动，统一使用 `utils/scrollLock` 的引用计数实现，禁止直接写 `document.body.style.overflow`，避免内层弹窗关闭时解除外层锁定 |
 | 异步竞态 | Worker 解析/排序/去重等异步结果落地前必须校验请求序号与输入快照，过期结果直接丢弃；Worker 卸载时须结算全部挂起任务，不得让调用方 `await` 永挂 |
@@ -390,7 +389,7 @@ dns-shield/
 | 引导与折叠 | Hero 快速入门三步必须是可聚焦锚点（分别定位 `#source-editor` / `#output-format-select-btn` / `#download-btn`）；FAQ 用 `details/summary` 折叠且答案保留在 SSR HTML；折叠控件用 Lucide 图标而非字符（v3.19.0） |
 | 主题入口 | 仅在设置弹窗「外观」分组内提供明暗三态分段控件；`v3.22.1` 起顶栏已移除 `#theme-toggle-btn` 与语言下拉，只保留「分享 / 设置」入口（见 CHANGELOG v3.22.1） |
 | 空状态 | 统一使用 `src/components/ui/EmptyState.tsx`，带语义化 `id` 与 `role="status"`，禁止各处内联空态（v3.19.0） |
-| 视觉层级与栅格 | 设计方向为「控制台：规则文件就是产品」：Hero 无边框/纯色信息带、工具面板白卡+边框、SEO 区仅一条分隔线；工作台双栏等宽（`md` 起 1:1，两列 `minmax(0,1fr)` 防内容撑破），窄屏单列；中文标题统一 sans 700 + `-0.02em`，等宽仅用于代码/域名（v3.19.0，详见 `prototype/shadcn/design-system.md §2.1`） |
+| 视觉层级与栅格 | 设计方向为「控制台：规则文件就是产品」：Hero 无边框/纯色信息带、工具面板白卡+边框、SEO 区仅一条分隔线；工作台双栏等宽（`md` 起 1:1，两列 `minmax(0,1fr)` 防内容撑破），窄屏单列；中文标题统一 sans 700 + `-0.02em`，等宽仅用于代码/域名（v3.19.0，详见 `archive/prototype/shadcn/design-system.md §2.1`） |
 
 ### 4.5 编码规范（2026-11-22 起）
 
@@ -436,7 +435,7 @@ dns-shield/
 > **本节为项目长期遵循的强制规则，不因单次任务而放宽。**
 
 1. **唯一来源**：[`docs/tasks.md`](./tasks.md) 是项目**未完成任务**与**实时指标**的唯一来源（Single Source of Truth）；已完成任务、历轮变更叙述与开发进度全景归档于 [`docs/tasks-done.md`](./tasks-done.md)。两文件按「活跃清单 / 归档」分工，不重复维护同一条目，避免两处口径漂移。
-2. **禁止另建**：项目内其他位置（`README.md`、`docs/SPEC.md`、`docs/CHECKLIST.md`、`CHANGELOG.md`、`prototype/`、源码注释等）**不得**另建任务清单或以 `- [ ]` 形式维护任务条目。
+2. **禁止另建**：项目内其他位置（`README.md`、`docs/SPEC.md`、`docs/CHECKLIST.md`、`CHANGELOG.md`、`archive/prototype/`、源码注释等）**不得**另建任务清单或以 `- [ ]` 形式维护任务条目。
 3. **文档分工**：
    - `docs/tasks.md` — **未完成任务**清单（数量与状态以该文件 §二 实时声明为准，禁止在本规范或其他文档写死项数）+ 实时指标 + 日常/定期/版本发布维护清单
    - `docs/tasks-done.md` — **已完成任务**归档（结构化任务、专项整改、验收标准、诊断证据、开发进度全景）
@@ -504,13 +503,13 @@ dns-shield/
 **提交前必跑门禁**（缺一不得提交）：
 
 ```bash
-node scripts/check-root-clean.mjs      # 根目录临时文件洁净度
+node scripts/checks/check-root-clean.mjs      # 根目录临时文件洁净度
 node scripts/sync-facts.mjs --check    # 12 处文档版本展示位
 npm run check:locales                     # 16 语 / 215 键一致
 npm run check:container-ids            # 容器与交互元素语义化 id
 npm run check:category-index           # 分类索引覆盖全部黑名单域名（改动 domains.txt 或索引生成逻辑时必跑）
 npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检
-node scripts/count-domains.mjs         # 域名计数（改动 domains.txt 时）
+node scripts/generators/count-domains.mjs         # 域名计数（改动 domains.txt 时）
 npm run lint && npx tsc --noEmit && npm run test
 ```
 
@@ -520,7 +519,7 @@ npm run lint && npx tsc --noEmit && npm run test
 
 **临时文件**：完整规范见 [TEMP-FILES.md](./TEMP-FILES.md)——唯一合法位置为根目录 `.tmp/`（已 gitignore，含 `scripts/`/`logs/`/`cache/`/`downloads/`/`test-output/` 子目录，由 `npm run tmp:init` 自动创建、`npm run tmp:clean` 一键清理）；一次性脚本、探针、运行日志、缓存、下载文件、测试输出均归此目录，会话结束即清理；长期证据写入 `docs/` 或固化为测试断言。根目录散落由 `check-root-clean.mjs` 拦截（被 ignore 不等于被允许）。例外：`src/utils/scriptGenerator.ts` 生成的路由器 Shell 脚本中的 `/tmp/` 是目标设备运行时路径，不属仓库临时文件。
 
-**锁文件**：`package-lock.json` 与 `.npmrc` **必须入库**。`.github/actions/setup/action.yml` 在 CI 中以 `npm ci` 安装并显式断言锁文件存在，缺失即失败；`.npmrc` 的 `engine-strict=true` 使 `engines.node >=24.15.0 <25` 与 `engines.npm >=11` 在安装期生效（`package-manager-strict` 属 pnpm 选项，npm 不适用）。二者均已就位并通过 Node 24.15+ / npm 11 实机验证（T-BUILD-01 / T-COMPAT-01，2026-11-26 归档）；历史 BLOCKER 见 `docs/AUDIT-REPORT-v3.19.0.md` B-01（冻结快照，不维护当前状态）。
+**锁文件**：`package-lock.json` 与 `.npmrc` **必须入库**。`.github/actions/setup/action.yml` 在 CI 中以 `npm ci` 安装并显式断言锁文件存在，缺失即失败；`.npmrc` 的 `engine-strict=true` 使 `engines.node >=24.15.0 <25` 与 `engines.npm >=11` 在安装期生效（`package-manager-strict` 属 pnpm 选项，npm 不适用）。二者均已就位并通过 Node 24.15+ / npm 11 实机验证（T-BUILD-01 / T-COMPAT-01，2026-11-26 归档）；历史 BLOCKER 见 `archive/AUDIT-REPORT-v3.19.0.md` B-01（冻结快照，不维护当前状态）。
 
 
 ## 8. 版本管理
@@ -611,9 +610,9 @@ GitHub Release 由 CI 自动发布，不要求手动打 tag。当 `main` 分支�
 - 部分广告域名使用 HTTPS 硬编码，需配合 Pi-hole 或广告屏蔽插件
 - 部分设备可能有 hosts 文件大小限制
 - 需要定期更新规则以应对新广告形式
-- **锁文件与 `.npmrc`（原 BLOCKER，v3.19.0 审计 B-01，2026-11-25 已修复）**：`package-lock.json` 为唯一锁文件（`pnpm-lock.yaml` 已删除，统一 npm）；`.npmrc` 已恢复并启用 `engine-strict=true`（npm 场景不适用 `package-manager-strict`）。CI 以 `npm ci` 安装并在 setup 复合动作中显式断言锁文件存在。历史问题证据见 `docs/AUDIT-REPORT-v3.19.0.md`（冻结快照）；当前状态以本节为准。
+- **锁文件与 `.npmrc`（原 BLOCKER，v3.19.0 审计 B-01，2026-11-25 已修复）**：`package-lock.json` 为唯一锁文件（`pnpm-lock.yaml` 已删除，统一 npm）；`.npmrc` 已恢复并启用 `engine-strict=true`（npm 场景不适用 `package-manager-strict`）。CI 以 `npm ci` 安装并在 setup 复合动作中显式断言锁文件存在。历史问题证据见 `archive/AUDIT-REPORT-v3.19.0.md`（冻结快照）；当前状态以本节为准。
 - **Service Worker 注册（原未启用，2026-11-25 已修复）**：`src/components/ServiceWorkerRegistrar.tsx` 在生产环境注册 `/service-worker.js`（dev 跳过以免 HMR 命中旧缓存），缓存白名单仍由 SW 自管；§12.2 的策略现为已生效行为。
-- **`public/category-index.txt`（原未入库，2026-11-25 已修复；2026-12-23 补精选兜底）**：`aggregate.yml` 的 `add-paths` 显式列出、`release.yml` 资产清单与 zip 均包含，CI data job 增非空断言。数据回退到精选集后由 `scripts/gen-format-files.mjs` 保证索引覆盖全部黑名单域名——真实命中上游者按聚合源写入，未命中任何上游者标为 `curated`（本地精选，与前端 `CategoryKey` 一致），因此索引不会因未跑聚合而空缺，线上分类筛选不再 404。
+- **`public/category-index.txt`（原未入库，2026-11-25 已修复；2026-12-23 补精选兜底）**：`aggregate.yml` 的 `add-paths` 显式列出、`release.yml` 资产清单与 zip 均包含，CI data job 增非空断言。数据回退到精选集后由 `scripts/generators/gen-format-files.mjs` 保证索引覆盖全部黑名单域名——真实命中上游者按聚合源写入，未命中任何上游者标为 `curated`（本地精选，与前端 `CategoryKey` 一致），因此索引不会因未跑聚合而空缺，线上分类筛选不再 404。
 
 ## 12. 安全规范
 

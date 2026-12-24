@@ -6,7 +6,7 @@
 import { useEffect, type MutableRefObject, type RefObject } from 'react';
 import { logger } from '../utils/logger';
 import { generateLineNumbers } from './useLineNumbers';
-import { readAutosave, readAutosaveTime, writeAutosave } from './autosaveStorage';
+import { readAutosave, readAutosaveTime, writeAutosave } from '../browser/autosaveStorage';
 
 /** 自动保存间隔（毫秒） */
 const AUTOSAVE_INTERVAL_MS = 30000;

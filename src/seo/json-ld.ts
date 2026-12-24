@@ -1,13 +1,13 @@
-// src/app/(seo)/json-ld.ts v3.20.0
+// src/seo/json-ld.ts v3.20.0
 // 站点级 schema.org @graph：Organization / WebSite / WebPage / SoftwareApplication，
 // 由 layout.tsx 全局输出。v3.20.0 将 FAQPage / HowTo 迁到 about-json-ld.ts（/about/ 页专用），
 // 使结构化数据与可见正文同页同源；所有文案仍来自 seo-content.ts 单一来源。
-import { APP_VERSION } from '../../config/version';
+import { APP_VERSION } from '../config/version';
 import {
   SITE_URL, GITHUB_URL, SITE_NAME, OG_IMAGE_PATH, ICON_512_PATH,
   SITE_LAST_MODIFIED, IN_LANGUAGE,
-} from '../../config/site';
-import { ABOUT_ZH, FORMAT_NAMES } from '../../config/seo-content';
+} from '../config/site';
+import { ABOUT_ZH, FORMAT_NAMES } from '../config/seo-content';
 import { TITLE, DESCRIPTION } from './meta-content';
 
 /** @graph 中复用的 @id，保证实体之间引用正确 */

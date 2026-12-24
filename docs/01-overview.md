@@ -29,7 +29,7 @@ DNS Shield 解决三个具体问题：
 |------|----------|
 | 在路由器 / DNS 服务配置一次，全屋设备生效 | 支持 12 种输出格式，覆盖 Merlin / OpenWrt / 小米 / AdGuard Home / Pi-hole 等 |
 | 域名清单在浏览器本地处理 | 网络请求仅用于拉取预设清单；无账号体系、无用户输入上传接口 |
-| 单一数据源派生所有产物 | `public/domains.txt` 是唯一事实来源，其余 11 个文件由 `scripts/gen-format-files.mjs` 生成 |
+| 单一数据源派生所有产物 | `public/domains.txt` 是唯一事实来源，其余 11 个文件由 `scripts/generators/gen-format-files.mjs` 生成 |
 | 大清单可用 | ≥20000 行按行边界分片、最多 8 个 Worker 并行；失败逐级回退 |
 | 多语言、可访问 | 16 语言，`<html lang>` / `dir` 首屏同步，WCAG AA 对比度 |
 
@@ -52,7 +52,7 @@ DNS Shield 解决三个具体问题：
 | 包管理 | npm | `package-lock.json` 保证可复现安装 | npm ≥ 11 |
 | 运行时 | Node 24 | 与 CI / Vercel 对齐，传递依赖要求 ≥24.15.0 | `>=24.15.0 <25` |
 
-> 版本事实以 `package.json` 为准。历史冻结文档（如 `CHANGELOG.md` 旧小节、`docs/AUDIT-REPORT-v3.19.0.md`）中的旧依赖表述按冻结约定保留；活跃文档若出现与依赖不一致的措辞，须先在 [任务清单](./tasks.md) 登记再修正，不在本文档复述。
+> 版本事实以 `package.json` 为准。历史冻结文档（如 `CHANGELOG.md` 旧小节、`archive/AUDIT-REPORT-v3.19.0.md`）中的旧依赖表述按冻结约定保留；活跃文档若出现与依赖不一致的措辞，须先在 [任务清单](./tasks.md) 登记再修正，不在本文档复述。
 
 ## 4. 架构设计
 

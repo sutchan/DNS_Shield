@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/smoke-openapi.mjs v3.22.4
+// scripts/checks/smoke-openapi.mjs v3.23.3
 // T-DOC-04：对 openapi.yaml 声明的 7 条真实端点做本地契约冒烟。
 // 依赖已构建的 .next；由 CI build job 在 npm run build 之后调用。
 import { spawn } from 'node:child_process';

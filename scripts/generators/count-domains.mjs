@@ -6,8 +6,8 @@
  * 避免 SPEC.md / public 样例头部手动维护计数导致漂移。
  *
  * 用法：
- *   node scripts/count-domains.mjs            # 仅打印统计
- *   node scripts/count-domains.mjs --write    # 同步写入 public 样例头部计数
+ *   node scripts/generators/count-domains.mjs            # 仅打印统计
+ *   node scripts/generators/count-domains.mjs --write    # 同步写入 public 样例头部计数
  *
  * 退出码：
  *   0 - 成功
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, '..');
+const root = join(__dirname, '..', '..');
 const domainsPath = join(root, 'public', 'domains.txt');
 
 if (!existsSync(domainsPath)) {

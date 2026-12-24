@@ -1,6 +1,6 @@
 // src/utils/domainCategory.ts v3.11.0
 // 域名分类与标签过滤：分类完全依据「该域名真实出现在哪些上游规则源中」推导，
-// 不引入任何虚构类别或估算数据。上游清单见 scripts/aggregate-upstream.mjs。
+// 不引入任何虚构类别或估算数据。上游清单见 scripts/generators/aggregate-upstream.mjs。
 // 每个上游源对应一个可解释的语义分类，用户可据此打标、筛选与选择性导出。
 
 /** 分类键：5 个上游源 + 1 个本地精选（未命中任何上游的人工维护黑名单） */

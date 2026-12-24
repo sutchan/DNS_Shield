@@ -1,7 +1,7 @@
 # 07 优化建议与未来展望
 
 > 最后审查：2026-12-23（与 package.json v3.23.2 对齐） · 文档集版本：v3.23.2
-> 权威级别：规划与实施留档 · 事实源：2026-11-25 代码 / 架构 / 性能 / 安全 / UX 评估 + `docs/AUDIT-REPORT-v3.19.0.md`。
+> 权威级别：规划与实施留档 · 事实源：2026-11-25 代码 / 架构 / 性能 / 安全 / UX 评估 + `archive/AUDIT-REPORT-v3.19.0.md`。
 > 每条建议统一包含：**问题背景 → 实施方案（技术选型 + 步骤）→ 实测 / 预期效果 → 实施优先级 → 归档状态**。
 > 任务唯一来源为 [tasks.md](./tasks.md)；闭环证据见 [tasks-done.md](./tasks-done.md)，本文不维护第二份状态。
 
@@ -58,7 +58,7 @@
 
 ### O-03 修正 SPEC 中锁文件缺失的过时描述
 
-**问题背景**：`docs/SPEC.md:242,461,555` 仍写「`package-lock.json` / `.npmrc` 缺失属 BLOCKER」，并指向 `docs/AUDIT-REPORT-v3.19.0.md` B-01。但提交 `a9eceb1` 已恢复 `package-lock.json`（当前工作树存在），`.npmrc` 仍未恢复（见 O-05）。文档与事实不一致会误导贡献者与 CI 排障。
+**问题背景**：`docs/SPEC.md:242,461,555` 仍写「`package-lock.json` / `.npmrc` 缺失属 BLOCKER」，并指向 `archive/AUDIT-REPORT-v3.19.0.md` B-01。但提交 `a9eceb1` 已恢复 `package-lock.json`（当前工作树存在），`.npmrc` 仍未恢复（见 O-05）。文档与事实不一致会误导贡献者与 CI 排障。
 
 **状态（2026-11-25 更新）**：✅ 已实施——`docs/SPEC.md` §7 锁文件段与 §11 已知限制均已更新为「锁文件已入库、`.npmrc` 已恢复并生效」，审计报告按冻结快照保留历史原文；下方实施方案保留作历史记录。归档见 [tasks-done T-DOC-01](./tasks-done.md)。
 
@@ -75,7 +75,7 @@
 
 ### O-04 根目录清洁度脚本的命令注入风险
 
-**问题背景**：`scripts/check-root-clean.mjs` 曾使用 `cp.execSync(\`git check-ignore -q ${JSON.stringify(rel)}\`)` 拼接 shell 命令。文件名若包含 shell 元字符（如反引号、`$(...)`），在双引号内仍可能被解释。审计 `docs/AUDIT-REPORT-v3.19.0.md` H-01 已记录。
+**问题背景**：`scripts/checks/check-root-clean.mjs` 曾使用 `cp.execSync(\`git check-ignore -q ${JSON.stringify(rel)}\`)` 拼接 shell 命令。文件名若包含 shell 元字符（如反引号、`$(...)`），在双引号内仍可能被解释。审计 `archive/AUDIT-REPORT-v3.19.0.md` H-01 已记录。
 
 **状态（2026-11-25 更新）**：✅ 已修复——现改用 `cp.spawnSync('git', ['check-ignore', '-q', rel], …)` 参数数组传递，不经 shell；本轮同时扩展临时文件拦截范围并新增 `scripts/manage-tmp.mjs` 管理工具（规范见 [TEMP-FILES.md](./TEMP-FILES.md)）。下方实施方案保留作历史记录。归档见 [tasks-done T-SEC-02](./tasks-done.md)。
 
@@ -112,7 +112,7 @@
 **问题背景（提出时，2026-11-26）**：同一事实在活跃文档中存在多套数字：测试套件 / 用例曾出现 59/376 与 57/364 并存（当时实跑 59/376，现为 61/381）；版本同步展示位文档写 13 处、脚本实为 12 处；`.npmrc` 与主题入口状态在 FAQ / SPEC 中仍保留已修复前的描述。这类漂移依赖人工逐轮发现，成本高且必然复发。
 
 **实施方案**：
-1. 技术选型：不引入新依赖，扩展现有 `scripts/sync-facts.mjs --check` 或新增 `scripts/check-doc-facts.mjs`，以 Node 内置 `fs`/`child_process` 读取权威源。
+1. 技术选型：不引入新依赖，扩展现有 `scripts/sync-facts.mjs --check` 或新增 `scripts/checks/check-doc-facts.mjs`，以 Node 内置 `fs`/`child_process` 读取权威源。
 2. 权威源映射：套件 / 用例数取 `vitest run --json` 输出（CI 产物），语言 / 键数取 `check-locales.mjs` 输出，域名数取 `count-domains.mjs`，展示位数取 `sync-facts.mjs` 的 `RULES.length`，文件路径 / DOM id 取源码搜索断言。
 3. 在 `docs/tasks.md` 实时指标表与活跃文档中只保留由脚本生成的数字块，人工叙述不得硬编码数字。
 4. 新增 CI job（可并入现有 `data` job）执行断言，失败即阻断合入；历史冻结快照按声明豁免。
@@ -122,7 +122,7 @@
 
 **优先级**：P1 — 文档准确性是本次系统性完善的核心目标，且漂移已经反复发生（已闭环）。
 
-**归档状态**：✅ [tasks-done T-DOC-03](./tasks-done.md)（2026-11-26 提前完成）；门禁实现见 `scripts/check-doc-facts.mjs`，当前权威输出为 66 套件 / 428 用例、215 键、877 域名（历史值 127188 已失效）、12 处展示位、0 个超行源文件、12 格式。
+**归档状态**：✅ [tasks-done T-DOC-03](./tasks-done.md)（2026-11-26 提前完成）；门禁实现见 `scripts/checks/check-doc-facts.mjs`，当前权威输出为 66 套件 / 428 用例、215 键、877 域名（历史值 127188 已失效）、12 处展示位、0 个超行源文件、12 格式。
 
 ---
 
@@ -144,10 +144,10 @@
 
 ### O-13 拆分超过 200 行的源文件
 
-**问题背景（提出时，2026-11-26）**：按真实换行数实扫 `src/` 与 `scripts/`，发现 5 个超限文件：`src/components/OutputPanel.tsx`（203）、`src/hooks/useDomainData.ts`（214）、`src/hooks/useRuleWorker.ts`（208）、`src/hooks/useDomainData.autosave.test.ts`（229）、`scripts/aggregate-upstream.mjs`（202）。规则要求代码文件单文件 ≤200 行，文档不拆分；以下实施方案保留作历史记录，现已全部拆分。
+**问题背景（提出时，2026-11-26）**：按真实换行数实扫 `src/` 与 `scripts/`，发现 5 个超限文件：`src/components/OutputPanel.tsx`（203）、`src/hooks/useDomainData.ts`（214）、`src/hooks/useRuleWorker.ts`（208）、`src/hooks/useDomainData.autosave.test.ts`（229）、`scripts/generators/aggregate-upstream.mjs`（202）。规则要求代码文件单文件 ≤200 行，文档不拆分；以下实施方案保留作历史记录，现已全部拆分。
 
 **实施方案（历史方案，实际拆分以归档为准）**：
-1. 按职责拆分：`OutputPanel.tsx` → `OutputPanel.types.ts`；`useDomainData.ts` → `useDomainData.sources.ts`（远端/本地源加载与草稿保护）；`useRuleWorker.ts` → `useRuleWorker.parallel.ts`（多核分片调度）；`scripts/aggregate-upstream.mjs` → `scripts/lib/aggregateFetch.mjs`（抓取与域名提取）。
+1. 按职责拆分：`OutputPanel.tsx` → `OutputPanel.types.ts`；`useDomainData.ts` → `useDomainData.sources.ts`（远端/本地源加载与草稿保护）；`useRuleWorker.ts` → `useRuleWorker.parallel.ts`（多核分片调度）；`scripts/generators/aggregate-upstream.mjs` → `scripts/lib/aggregateFetch.mjs`（抓取与域名提取）。
 2. 测试文件按关注点拆为恢复/提示与草稿优先/手动保存两组，公开导出契约不变。
 3. 拆分后逐一跑 `npm run lint`、`node node_modules/typescript/bin/tsc --noEmit`、`npm test` 与 `npm run build`。
 4. 在 CI `data` job 增加行数扫描门禁（含 `scripts/`），超限直接失败，防止再次漂移。
@@ -184,7 +184,7 @@
 
 **状态（2026-11-26 更新）**：✅ 已闭环——该文件已纳入 `aggregate.yml` 的 `add-paths`、`release.yml` 的资产 / ZIP 清单与 `ci.yml` 的硬门禁断言；下方实施方案保留作历史记录。归档见 [tasks-done T-REL-01](./tasks-done.md)。
 
-**实施方案**：检查 `aggregate.yml` 的 PR 路径与 `deploy.yml` 的上传清单，把 `category-index.txt` 加入；同时在 `scripts/gen-format-files.mjs` 生成清单中登记，避免遗漏。增加端点可达性断言（`GET /category-index.txt` 返回 200）。
+**实施方案**：检查 `aggregate.yml` 的 PR 路径与 `deploy.yml` 的上传清单，把 `category-index.txt` 加入；同时在 `scripts/generators/gen-format-files.mjs` 生成清单中登记，避免遗漏。增加端点可达性断言（`GET /category-index.txt` 返回 200）。
 
 **预期效果**：分类筛选控件 404 率降为 0；聚合结果可被线上使用。
 
@@ -241,7 +241,7 @@
 
 ### O-12 OpenAPI 语义校验与示例覆盖增强
 
-**问题背景**：`scripts/check-openapi.mjs` 为无依赖轻量校验，仅检查 OpenAPI 版本、版本一致性、`operationId` 唯一与本地 `$ref` 可解析；不校验 `parameters` 与路径模板匹配、`example` 与 `schema` 一致、响应 `Content-Type` 与静态文件实际类型一致。本轮虽补齐 `/category-index.txt`、403/429/5XX 响应与全部端点 `curl` 示例，后续仍可能无声漂移。
+**问题背景**：`scripts/checks/check-openapi.mjs` 为无依赖轻量校验，仅检查 OpenAPI 版本、版本一致性、`operationId` 唯一与本地 `$ref` 可解析；不校验 `parameters` 与路径模板匹配、`example` 与 `schema` 一致、响应 `Content-Type` 与静态文件实际类型一致。本轮虽补齐 `/category-index.txt`、403/429/5XX 响应与全部端点 `curl` 示例，后续仍可能无声漂移。
 
 **实施方案**：
 1. 短期：在现有脚本内追加规则——每个 `parameters.in: path` 名必须在路径模板中出现；每个 `$ref` 目标必须存在；`servers` 与 `docs/04-api.md` 示例域名一致。

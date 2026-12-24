@@ -1,4 +1,4 @@
-// src/utils/analytics.ts v3.10.3
+// src/browser/analytics.ts v3.10.3
 // Google Analytics 4 衡量 ID 的读取、校验与初始化片段生成（纯逻辑，无副作用，便于单测）。
 //
 // 设计约束：
@@ -9,7 +9,7 @@
 //
 // 注意：环境变量必须以字面量 `process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID` 形式引用，
 // Next.js 构建期才能内联；用变量键动态取值会拿到空对象导致统计被误停用。
-import { logger } from './logger';
+import { logger } from '../utils/logger';
 
 /** 环境变量名（NEXT_PUBLIC_ 前缀保证构建期内联进客户端产物） */
 export const GA_MEASUREMENT_ID_ENV = 'NEXT_PUBLIC_GA_MEASUREMENT_ID';

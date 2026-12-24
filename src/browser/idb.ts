@@ -1,4 +1,4 @@
-// src/utils/idb.ts v3.23.2
+// src/browser/idb.ts v3.23.2
 // 轻量 IndexedDB 封装：Promise 化读写，供自动保存与远程规则源缓存使用。
 // 设计要点：
 //   - 非浏览器环境（SSR）、隐私模式或配额禁用时统一降级为 null，由调用方回退 localStorage；

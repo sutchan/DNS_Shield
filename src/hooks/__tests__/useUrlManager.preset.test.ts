@@ -1,11 +1,11 @@
-// src/hooks/useUrlManager.preset.test.ts v3.15.0
+// src/hooks/__tests__/useUrlManager.preset.test.ts v3.15.0
 // @vitest-environment jsdom
 // 预设多镜像降级契约（依次尝试镜像直至成功）
 // （原 useUrlManager.test.ts 按关注点拆分，本文件承接其中一个分组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
-import { presetMirrors } from '../config/index';
-import { setup } from '../test-utils/urlManagerTestKit';
+import { presetMirrors } from '../../config/index';
+import { setup } from '../../test-utils/urlManagerTestKit';
 
 // 间谍集中挂在 hoisted 对象上（不做模块顶层解构，规避 TDZ）：
 // fetchWithCache 由本文件直接控制；fetchFromUrls 替换 fileUtils 的网络副作用，
@@ -17,12 +17,12 @@ const mocks = vi.hoisted(() => ({
   >()
 }));
 
-vi.mock('../utils/cachedFetch', () => ({
+vi.mock('../../utils/cachedFetch', () => ({
   fetchWithCache: mocks.fetchWithCache
 }));
 
-vi.mock('../utils/fileUtils', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/fileUtils')>();
+vi.mock('../../browser/fileUtils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../browser/fileUtils')>();
   return { ...actual, fetchFromUrls: mocks.fetchFromUrls };
 });
 

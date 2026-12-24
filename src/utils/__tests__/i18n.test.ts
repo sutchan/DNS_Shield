@@ -1,6 +1,6 @@
-// src/utils/i18n.test.ts v3.19.1
+// src/utils/__tests__/i18n.test.ts v3.19.1
 import { describe, it, expect } from 'vitest';
-import { getTranslation, loadTranslation, isLanguageLoaded, supportedLanguages } from './i18n';
+import { getTranslation, loadTranslation, isLanguageLoaded, supportedLanguages } from '.././i18n';
 
 describe('getTranslation', () => {
   it('zh-cn 返回基准翻译', () => {

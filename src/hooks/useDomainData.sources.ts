@@ -7,7 +7,7 @@ import { fetchWithCache } from '../utils/cachedFetch';
 import { generateLineNumbers } from './useLineNumbers';
 import { config } from '../config';
 import { logger } from '../utils/logger';
-import { isValidAutosave } from './autosaveStorage';
+import { isValidAutosave } from '../browser/autosaveStorage';
 
 type ShowToast = (key: string, params?: { [key: string]: string | number }) => void;
 

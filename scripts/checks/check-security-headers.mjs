@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/check-security-headers.mjs — 安全响应头多部署目标一致性门禁
+// scripts/checks/check-security-headers.mjs — 安全响应头多部署目标一致性门禁
 // 生产环境有两套独立的头注入路径：
 //   1. next.config.js headers()   —— Vercel / next start 生效
 //   2. edgeone.json headers       —— EdgeOne Pages 静态托管生效（本项目主部署路径）
@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
+const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..', '..');
 const nextConfig = fs.readFileSync(path.join(ROOT, 'next.config.js'), 'utf8');
 const edgeonePath = path.join(ROOT, 'edgeone.json');
 

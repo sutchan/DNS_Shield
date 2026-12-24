@@ -2,7 +2,7 @@
 // 模态对话框无障碍 Hook：打开时锁定 body 滚动、自动聚焦关闭按钮、Esc 关闭、Tab 焦点陷阱。
 // 从 SettingsPanel 抽离以保持主文件 ≤200 行，公开交互契约不变。
 import * as React from 'react';
-import { lockScroll, unlockScroll } from '../utils/scrollLock';
+import { lockScroll, unlockScroll } from '../browser/scrollLock';
 import { useModalEscape } from './useModalEscape';
 
 export function useModalA11y(isOpen: boolean, onClose: () => void) {

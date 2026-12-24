@@ -1,12 +1,12 @@
-// src/hooks/useHomeController.language.test.ts v3.19.1
+// src/hooks/__tests__/useHomeController.language.test.ts v3.19.1
 // @vitest-environment jsdom
 // 语言与主题切换契约（html lang/dir 同步与持久化）
 // （原 useHomeController.test.ts 按关注点拆分，本文件承接其中一个分组）
 // v3.19.1：语言包异步加载后三者同步落地，语言相关断言改 waitFor。
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useHomeController } from './useHomeController';
+import { renderHook } from '../../test-utils/renderHook';
+import { useHomeController } from '.././useHomeController';
 
 /** 轮询等待异步断言成立（项目未引入 @testing-library/react，避免新增依赖） */
 const waitFor = async (assert: () => void, timeout = 2000): Promise<void> => {
@@ -32,7 +32,7 @@ vi.mock('sonner', () => ({
 }));
 
 // 远端规则源统一走缓存层：默认返回空，分类索引请求走全局 fetch（见下方桩）
-vi.mock('../utils/cachedFetch', () => ({
+vi.mock('../../utils/cachedFetch', () => ({
   fetchWithCache: mocks.fetchWithCache
 }));
 

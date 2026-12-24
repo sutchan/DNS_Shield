@@ -2,7 +2,7 @@
 
 本指南将帮助你了解如何部署 DNS Shield 项目的 Web 管理工具，使其可以在生产环境中使用。
 
-> 当前版本：v3.23.2
+> 当前版本：v3.23.3
 > 最后审查：2026-12-23（与 package.json v3.23.2 对齐；权威版本源为 `package.json`）
 
 ## 目录
@@ -49,7 +49,7 @@
 | 自托管服务器 | PM2 / systemd | `npm ci` | 自定义域名（HTTPS） | 健康检查 200、SEO 端点 200 |
 | Vercel / EdgeOne | `main` 推送经 CI → Deploy | 平台按锁文件安装 | `https://dns.ewuse.com` | 工作流全绿、`/llms.txt` 与规则文件可访问 |
 
-> 生产环境必须启用 HTTPS；安全响应头在 `next.config.js` 单点维护，EdgeOne 侧由 `edgeone.json` 对齐，`node scripts/check-security-headers.mjs` 做一致性门禁。
+> 生产环境必须启用 HTTPS；安全响应头在 `next.config.js` 单点维护，EdgeOne 侧由 `edgeone.json` 对齐，`node scripts/checks/check-security-headers.mjs` 做一致性门禁。
 
 ### 1. 本地部署
 
@@ -206,7 +206,7 @@ certbot renew --dry-run
 | Release | `release.yml` | `main` 的 Deploy 完成且成功后自动（`workflow_run`） | 按 `package.json` 版本自动打 tag、重新生成全部格式产物、创建 GitHub Release 并附带规则文件资产 |
 | Aggregate | `aggregate.yml` | 每周一定时；手动 | 聚合 AdGuard / EasyList / NeoHosts / StevenBlack / YousList 上游域名，去重合并后自动发起 Pull Request 更新 `public/domains.txt` |
 
-CI 采用「并行 job + 聚合门禁」结构：`rootclean`、`lint`、`typecheck`、`test`、`build`、`data` 并行执行，最后由 `ci` 汇总（`needs` 含 `rootclean`）。`rootclean` 执行 `node scripts/check-root-clean.mjs`，拦截散落在根目录或 `scripts/` 下的 `_*.mjs` 临时脚本（唯一合法临时位置为根 `.tmp/`）。
+CI 采用「并行 job + 聚合门禁」结构：`rootclean`、`lint`、`typecheck`、`test`、`build`、`data` 并行执行，最后由 `ci` 汇总（`needs` 含 `rootclean`）。`rootclean` 执行 `node scripts/checks/check-root-clean.mjs`，拦截散落在根目录或 `scripts/` 下的 `_*.mjs` 临时脚本（唯一合法临时位置为根 `.tmp/`）。
 配置分支保护时**只需把 `CI Gate` 勾选为必需检查**，后续增删 job 无需再改保护规则。
 
 CI / Deploy / Release / Aggregate 四个工作流的运行时准备统一收敛到复合动作 `.github/actions/setup`（安装 Node 24 + npm，依赖缓存用 setup-node 内置 `cache: 'npm'`），避免每处重复。第三方 Action 已全部固定到 commit SHA（见各 workflow 的 `uses:` 行及行尾 `# vX` 注释；2026-11-26 实况），例如 `actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6`；升级记录见 CHANGELOG 与 `docs/tasks.md`。
@@ -263,18 +263,18 @@ git push
 
 ### 5. 规则文件漂移（硬门禁）
 
-`public/*.txt|conf|db` 由 `scripts/gen-format-files.mjs` 从 `public/domains.txt` 生成，文件头带版本号与生成日期。
-规则产物的头部版本与域名计数由生成脚本写入（当前 **877 条规则**（黑名单 645 + 白名单 232），以 `node scripts/count-domains.mjs` 实算为准；`package.json` 为版本单一来源（由 `sync-facts.mjs` / `gen-format-files.mjs` 自动派生，勿在此硬编码））。改动数据源后须运行 `node scripts/gen-format-files.mjs` 重建产物。
+`public/*.txt|conf|db` 由 `scripts/generators/gen-format-files.mjs` 从 `public/domains.txt` 生成，文件头带版本号与生成日期。
+规则产物的头部版本与域名计数由生成脚本写入（当前 **877 条规则**（黑名单 645 + 白名单 232），以 `node scripts/generators/count-domains.mjs` 实算为准；`package.json` 为版本单一来源（由 `sync-facts.mjs` / `gen-format-files.mjs` 自动派生，勿在此硬编码））。改动数据源后须运行 `node scripts/generators/gen-format-files.mjs` 重建产物。
 
 CI 中的漂移检测是**硬门禁**（产物与数据源不一致即 `exit 1` 阻断流水线）；比对时自动剔除产物头部的
 「更新::」日期行（每天变化，属噪声），仅对「版本::」与实际内容漂移拦截。补齐方式：
 
 ```bash
-node scripts/gen-format-files.mjs   # 重新生成（版本号取自 package.json，禁止硬编码）
-node scripts/count-domains.mjs       # 核对计数
+node scripts/generators/gen-format-files.mjs   # 重新生成（版本号取自 package.json，禁止硬编码）
+node scripts/generators/count-domains.mjs       # 核对计数
 node scripts/sync-facts.mjs --check  # 12 处文档版本展示位一致性
-node scripts/check-locales.mjs       # 16 语 / 215 递归键一致性
-node scripts/check-root-clean.mjs    # 根目录临时文件洁净度（CI rootclean job 同款）
+node scripts/checks/check-locales.mjs       # 16 语 / 215 递归键一致性
+node scripts/checks/check-root-clean.mjs    # 根目录临时文件洁净度（CI rootclean job 同款）
 npm run tmp:clean                       # 一键清空 .tmp/（会话收尾）
 git add public && git commit -m "chore: 同步生成规则文件"
 ```
@@ -289,7 +289,7 @@ git add public && git commit -m "chore: 同步生成规则文件"
 |----------|------|--------|
 | `NODE_ENV` | 运行环境 | production |
 | `NEXT_PUBLIC_BUILD_ID` | 页脚构建编号（`yymmddhhmm`，由 `next.config.js` 构建期生成并注入，见 SPEC §8.1） | 构建时生成 |
-| `version` | 构建期注入的展示版本（`next.config.js` 从 `package.json` 派生到 `env.version`；应用内版本常量以 `src/config/version.ts` 为准，均非外部可配环境变量） | 3.23.2 |
+| `version` | 构建期注入的展示版本（`next.config.js` 从 `package.json` 派生到 `env.version`；应用内版本常量以 `src/config/version.ts` 为准，均非外部可配环境变量） | 3.23.3 |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 衡量 ID（须形如 `G-XXXXXXXXXX`；留空或格式非法则不启用统计，详见 `.env.example`） | 空 |
 | `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Google Search Console 站点验证 meta 值（见 `.env.example`） | 空 |
 | `NEXT_PUBLIC_DOMAINS_URL` | 运行时统一域名数据源地址（留空用 `src/config/index.ts` 内置默认） | 空 |

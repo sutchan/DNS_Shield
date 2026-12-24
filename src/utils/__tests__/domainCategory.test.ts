@@ -1,4 +1,4 @@
-// src/utils/domainCategory.test.ts v3.11.0
+// src/utils/__tests__/domainCategory.test.ts v3.11.0
 import { describe, it, expect } from 'vitest';
 import {
   isCategoryKey,
@@ -8,7 +8,7 @@ import {
   filterDomainsByCategory,
   countByCategory,
   CATEGORY_DEFINITIONS
-} from './domainCategory';
+} from '.././domainCategory';
 
 const INDEX_TEXT = [
   '# source domain',

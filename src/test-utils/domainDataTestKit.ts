@@ -13,7 +13,7 @@ import {
   clearAutosave,
   readAutosave,
   readAutosaveTime,
-} from '../hooks/autosaveStorage';
+} from '../browser/autosaveStorage';
 
 export const fetchWithCacheMock = vi.mocked(fetchWithCache);
 export const parseSourceMock = vi.mocked(parseSource);

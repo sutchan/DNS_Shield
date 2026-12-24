@@ -1,11 +1,11 @@
-// src/hooks/useDomainData.autosave.test.ts v3.22.4
+// src/hooks/__tests__/useDomainData.autosave.test.ts v3.22.4
 // @vitest-environment jsdom
 // 自动保存编排契约（A）：草稿恢复、恢复提示、单次守卫与用户编辑保护。
 // （T-REFACTOR-01：原 229 行文件按关注点拆为 restore 与 priority 两组）
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { act } from 'react';
-import { renderHook } from '../test-utils/renderHook';
-import { useDomainData } from './useDomainData';
+import { renderHook } from '../../test-utils/renderHook';
+import { useDomainData } from '.././useDomainData';
 import {
   readAutosaveMock,
   readAutosaveTimeMock,
@@ -13,18 +13,18 @@ import {
   advance,
   flush,
   deferred,
-} from '../test-utils/domainDataTestKit';
+} from '../../test-utils/domainDataTestKit';
 
-vi.mock('../utils/cachedFetch', () => ({ fetchWithCache: vi.fn() }));
-vi.mock('./autosaveStorage', () => ({
+vi.mock('../../utils/cachedFetch', () => ({ fetchWithCache: vi.fn() }));
+vi.mock('../../browser/autosaveStorage', () => ({
   isValidAutosave: vi.fn(),
   writeAutosave: vi.fn(),
   clearAutosave: vi.fn(),
   readAutosave: vi.fn(),
   readAutosaveTime: vi.fn()
 }));
-vi.mock('../utils/parser', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/parser')>();
+vi.mock('../../utils/parser', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../utils/parser')>();
   return { ...actual, parseSource: vi.fn(actual.parseSource) };
 });
 

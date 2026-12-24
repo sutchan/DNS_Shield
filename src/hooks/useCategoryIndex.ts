@@ -1,6 +1,6 @@
 // src/hooks/useCategoryIndex.ts v3.22.14
 // 分类索引加载：从 public/category-index.txt 拉取「<source> <domain>」索引并解析。
-// 该文件由 scripts/gen-format-files.mjs 随构建产物生成（真实上游命中按聚合源写入，
+// 该文件由 scripts/generators/gen-format-files.mjs 随构建产物生成（真实上游命中按聚合源写入，
 // 未命中任何上游的黑名单域名标 curated），并由 npm run check:category-index 门禁
 // 保证覆盖全部黑名单域名（v3.22.13 起）。
 // 索引缺失或拉取失败时静默降级为空索引，分类控件自动隐藏，不影响主流程。

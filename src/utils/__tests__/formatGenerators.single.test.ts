@@ -1,14 +1,14 @@
-// src/utils/formatGenerators.single.test.ts v3.13.0
+// src/utils/__tests__/formatGenerators.single.test.ts v3.13.0
 // 单格式生成器与全量生成器的一致性断言（T-P1-06）：
 // 对每种格式与多种设置/输入组合，generateSingleFormat(f) 必须与 generateRules()[f] 逐字节相等，
 // 保证惰性生成不改变任何输出语义。
 import { describe, it, expect, vi, afterAll } from 'vitest';
-import { generateRules } from './rulesGenerator';
-import { generateSingleFormat } from './formatGenerators.single';
-import { getTranslation } from './i18n';
-import { APP_VERSION } from '../config/version';
-import { ALL_FORMATS } from '../types/formats';
-import type { Settings, CustomDnsEntry, RegexRule } from '../types';
+import { generateRules } from '.././rulesGenerator';
+import { generateSingleFormat } from '.././formatGenerators.single';
+import { getTranslation } from '.././i18n';
+import { APP_VERSION } from '../../config/version';
+import { ALL_FORMATS } from '../../types/formats';
+import type { Settings, CustomDnsEntry, RegexRule } from '../../types';
 
 const t = getTranslation('zh-cn');
 
