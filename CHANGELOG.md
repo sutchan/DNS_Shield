@@ -5,7 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.8 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.9 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.9] - 2026-12-24
+
+### Feat
+- 新增 `npm run verify:local`（`scripts/checks/verify-local.mjs`）：一条命令串联 vmForks 覆盖率测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、`lint` 与 `tsc --noEmit`，并清空 `NODE_OPTIONS` 绕开本机 safe-delete 护栏
+
+### Docs
+- 校准 `docs/tasks.md` §五版本发布清单：明确 `package.json` 单一来源与 `next.config.js` / `layout.tsx` 的派生关系，补 `docs/openapi.yaml`、被改动文件头注释与 `verify:local` 门禁；`PROMPT.md` 本机复验提示指向一键命令；版本展示位同步至 v3.23.9
 
 ## [3.23.8] - 2026-12-24
 

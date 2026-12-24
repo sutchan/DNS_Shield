@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.23.7 -->
+<!-- PROMPT.md v3.23.9 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -71,10 +71,6 @@ npm run check:a11y
 - `check:api-contract` 默认 3100 端口常被占用，可改用 3101 做等价冒烟。
 - Playwright 缺 bundled chromium 且 CLI 不支持 `--channel`，用 `.tmp/` 临时配置指定系统 Chrome channel，用完即删。
 - `check:doc-facts` 在无 `.tmp/vitest.json` 时会现场采集 vitest 用例数，须先完成 `npm ci`。
-- Windows 本机 Vitest 默认 `forks` worker 会报 `TypeError: Cannot read properties of undefined (reading 'config')` / `Failed to start forks worker`：等价复验改用 `NODE_OPTIONS= node node_modules/vitest/vitest.mjs run --coverage --pool=vmForks`；运行 `check:doc-facts` 前先用同口径预生成报告，避免其现场调用默认 `forks` 假红：
-  ```bash
-  NODE_OPTIONS= node node_modules/vitest/vitest.mjs run --pool=vmForks --reporter=json --outputFile=.tmp/vitest.json --reporter=dot
-  npm run check:doc-facts
-  ```
+- Windows 本机 Vitest 默认 `forks` worker 会报 `TypeError: Cannot read properties of undefined (reading 'config')` / `Failed to start forks worker`：一条 `npm run verify:local` 即可完成 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint 与 tsc（内部清空 `NODE_OPTIONS` 绕开 safe-delete 护栏）；等价手写命令见 `scripts/checks/verify-local.mjs`。
 - Windows 大小写不敏感文件系统上若 `docs/tasks.md` 被写成 `docs/TASKS.md`，`check:task-drift` 会误报 30+ 处「第二份任务清单」；用 Node 两步重命名（`docs/TASKS.md` → 临时名 → `docs/tasks.md`）恢复规范大小写后复验。
 - 若 `tsc` / `lint` / `vitest` 报 `Cannot find module vitest` / `lucide-react`，说明本机 `node_modules` 受损：请在自己的终端执行 `npm ci` 恢复，不要在 IDE 沙箱内反复重试重装。

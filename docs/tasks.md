@@ -3,9 +3,9 @@
 > **本文件是项目「未完成任务」与「实时指标」的唯一来源（Single Source of Truth）**。
 > 已完成任务条目、历轮变更详情与开发进度全景已归档至 [tasks-done.md](./tasks-done.md)（含全部 T-P0/P1/P2/P3/P4 结构化任务、专项整改、验收标准与诊断证据、完成度快照），本文件不再重复维护已完成条目与历史叙述，避免两处口径漂移。
 > 规则固化见 [SPEC.md §5.3 任务记录规范](./SPEC.md)。
-> **本次同步时间戳：2026-12-24T15:45:00+08:00**。第四十一轮 接力指令与门禁补强（v3.23.7）：`PROMPT.md` 补充 Windows `forks` worker 异常、`check:doc-facts` 预生成 `.tmp/vitest.json` 与 `docs/TASKS.md` 大小写冲突修复法；`check:task-drift` 新增规范任务文件名大小写冲突检测（实测误报从 34 处定位到明确诊断，恢复后复绿）；`docs/tasks.md` §六历史章节完整归档至 `tasks-done.md` §二十二，主清单仅保留实时指标与未完成任务（0 项）。上一轮（2026-12-24T15:35:00+08:00）第四十轮 测试冗余导入归一化与主任务清单瘦身（v3.23.6）：58 个 `__tests__` 文件的 80 处 `.././` 冗余相对导入归一化为 `../`；历轮进度摘要与状态重评完整归档至 [tasks-done.md](./tasks-done.md) §二十一，主清单仅保留实时指标与未完成任务（0 项）。上一轮 T-STRUCT-01 闭环详情见 [tasks-done.md](./tasks-done.md) §二十。
+> **本次同步时间戳：2026-12-24T16:20:00+08:00**。第四十二轮 本机一键复验与发布清单校准（v3.23.9）：新增 `npm run verify:local`（`scripts/checks/verify-local.mjs`，串联 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint、tsc）；`docs/tasks.md` §五版本发布清单按现行单一来源与分组脚本校准（去除 `next.config.js env.version` / `layout.tsx` 手改项，补 `docs/openapi.yaml` 与 `verify:local`）；`PROMPT.md` 指向一键命令。上一轮（2026-12-24T15:45:00+08:00）第四十一轮 接力指令与门禁补强（v3.23.7）：`PROMPT.md` 补充 Windows `forks` worker 异常、`check:doc-facts` 预生成 `.tmp/vitest.json` 与 `docs/TASKS.md` 大小写冲突修复法；`check:task-drift` 新增规范任务文件名大小写冲突检测（实测误报从 34 处定位到明确诊断，恢复后复绿）；`docs/tasks.md` §六历史章节完整归档至 `tasks-done.md` §二十二，主清单仅保留实时指标与未完成任务（0 项）。上一轮（2026-12-24T15:35:00+08:00）第四十轮 测试冗余导入归一化与主任务清单瘦身（v3.23.6）：58 个 `__tests__` 文件的 80 处 `.././` 冗余相对导入归一化为 `../`；历轮进度摘要与状态重评完整归档至 [tasks-done.md](./tasks-done.md) §二十一，主清单仅保留实时指标与未完成任务（0 项）。上一轮 T-STRUCT-01 闭环详情见 [tasks-done.md](./tasks-done.md) §二十。
 
-> 最后审查：2026-12-24（与 package.json v3.23.8 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
+> 最后审查：2026-12-24（与 package.json v3.23.9 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
 > 维护团队：Sut / ArcesTeam
 
 > **遗留疑问 / 审计结论**（2026-11-13 第十九轮）：
@@ -19,7 +19,7 @@
 
 | 指标 | 实测值 | 取得方式 |
 |---|---|---|
-| 应用版本 | v3.23.8 | `package.json` version（权威源），2026-12-24 三源同步 |
+| 应用版本 | v3.23.9 | `package.json` version（权威源），2026-12-24 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **215** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/checks/check-locales.mjs` 实跑「215 键」；早期 209 / 212 / 213 已过时 |
 | 测试套件 / 用例 | **66 套件 / 433 用例**（2026-12-24 `vitest run --coverage --pool=vmForks` 实跑全绿，433/433） | `vitest run` 为权威计数，由 `scripts/checks/check-doc-facts.mjs` 从 `.tmp/vitest.json` 自动读取；本机 forks worker 异常时用 `--pool=vmForks` 等价复验；61/381、59/376、57/364、54/349 为历史快照 |
@@ -67,19 +67,12 @@
 
 ## 五、版本发布清单
 
-- [ ] 递增版本号（SemVer）— 同步更新所有单一来源（全量 `search_content` 核对，勿漏）
-- [ ] `package.json` version（权威源）
-- [ ] `src/config/version.ts` APP_VERSION（派生源）
-- [ ] `next.config.js` env.version
-- [ ] `src/app/layout.tsx` metadata / JSON-LD / 头注释
-- [ ] `docs/config.yaml` version
-- [ ] `docs/SPEC.md` 当前版本 + 第 4.3 节版本号
-- [ ] `docs/tasks.md` 本文件版本声明
-- [ ] `README.md` 当前版本
-- [ ] `README.en.md` 版本徽章
-- [ ] `DEPLOYMENT.md` 变量表 + 示例
-- [ ] `public/*.txt` / `*.conf` / `*.yaml` 静态样例头部版本号（`# 版本::` / `! 版本::`）— 运行 `node scripts/generators/gen-format-files.mjs`
-- [ ] 页脚版本号/build 编号展示正确（`Footer.tsx` 输出 `V{APP_VERSION}· build {NEXT_PUBLIC_BUILD_ID}`，2 位年，规范见 SPEC §8.1）
-- [ ] 更新 `CHANGELOG.md` 变更记录（新增 `## [x.y.z]` 小节，分类 feat/fix/docs/...）
-- [ ] 跑全量门禁：`node scripts/sync-facts.mjs --check` / `npm run check:doc-facts` / `npm run check:locales` / `node scripts/checks/check-openapi.mjs` / `npm run check:api-contract` / `node scripts/checks/check-security-headers.mjs` / `npm run check:a11y` / `npm run check:root-clean`（逐项见 [CHECKLIST §门禁命令](./CHECKLIST.md#门禁命令提交前必跑)）
+> 单一来源与派生关系：`package.json#version` 为唯一权威源；`next.config.js` 在构建期派生 `env.version`、`src/app/layout.tsx` 的 metadata / JSON-LD 不含版本号，二者均无需手改。仅被改动的源码文件同步头注释版本（禁止全仓批量刷写）。
+
+- [ ] 递增版本号（SemVer）：`package.json` version（权威源）→ `package-lock.json` 根版本 → `src/config/version.ts` 的 `APP_VERSION` 与头注释
+- [ ] 执行 `node scripts/sync-facts.mjs` 同步 12 处文档版本展示位（`README.md` 徽章/当前版本、`README.en.md` 徽章、`DEPLOYMENT.md`、SPEC、config.yaml、tasks.md、CHECKLIST），再执行 `node scripts/generators/gen-format-files.mjs` 重建 11 个格式产物头与分类索引（`public/` 禁止手改）
+- [ ] 同步未纳入 `sync-facts` 的版本位：`docs/openapi.yaml` 的 `info.version`、本轮改动文件的头注释版本与 `CHANGELOG.md` 新增 `## [x.y.z]` 小节（分类 feat/fix/docs/...）
+- [ ] 核对页脚版本号/build 编号展示（`Footer.tsx` 输出 `V{APP_VERSION}· build {NEXT_PUBLIC_BUILD_ID}`，2 位年，规范见 SPEC §8.1；页眉不得出现版本号）
+- [ ] 本机复验：`npm run verify:local`（vmForks 覆盖测试 + `.tmp/vitest.json` 预生成 + `check:doc-facts` + lint + tsc），以及 `NODE_OPTIONS= npm run build` / `npm run check:api-contract` / `npm run check:a11y`
+- [ ] 静态门禁：`node scripts/sync-facts.mjs --check` / `check-openapi` / `check-locales` / `check-security-headers` / `check-category-index` / `check-container-ids` / `check-task-drift` / `check-root-clean`（均在 `scripts/checks/`，逐项见 [CHECKLIST §门禁命令](./CHECKLIST.md#门禁命令提交前必跑)）
 - [ ] 推送后由 `release.yml` 自动发布 GitHub Release：CI→Deploy 全绿后按 `package.json` 版本打 `vX.Y.Z` tag 并发布（tag 已存在则跳过，无需手动打 tag）

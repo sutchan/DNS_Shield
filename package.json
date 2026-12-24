@@ -1,6 +1,6 @@
 {
   "name": "dns-shield",
-  "version": "3.23.8",
+  "version": "3.23.9",
   "private": true,
   "allowScripts": {
     "esbuild@0.28.2": true
@@ -15,6 +15,7 @@
     "benchmark:large": "vitest run --config vitest.bench.config.mts --reporter=verbose",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "verify:local": "node scripts/checks/verify-local.mjs",
     "check:locales": "node scripts/checks/check-locales.mjs",
     "check:container-ids": "node scripts/checks/check-container-ids.mjs",
     "check:category-index": "node scripts/checks/check-category-index.mjs",
