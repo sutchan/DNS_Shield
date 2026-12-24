@@ -1,4 +1,4 @@
-// src/app/__tests__/pages.contract.test.ts v3.23.6
+// src/app/__tests__/pages.contract.test.ts v3.23.13
 // 页面与关键交互组件的 DOM 契约测试（补齐「页面/组件零测试」盲区）。
 // 采用 react-dom/server 静态渲染，无需 @testing-library/react，不改 vitest 收集规则。
 // 断言：语义化 id（SPEC §4.4 kebab-case）、标题层级、ARIA 关联、空态/错误态文案。
@@ -11,6 +11,7 @@ import Loading from '../loading';
 import ErrorPage from '../error';
 import GlobalError from '../global-error';
 import SeoContent from '../../components/SeoContent';
+import { LANGUAGE_CODE_PATTERN } from '../../config/languages';
 
 const render = (el: React.ReactElement) => renderToStaticMarkup(el);
 
@@ -70,5 +71,52 @@ describe('SeoContent 内容与语义契约', () => {
   it('可见正文达到 GEO 可引用体量（至少 800 字符）', () => {
     const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     expect(text.length).toBeGreaterThanOrEqual(800);
+  });
+});
+
+describe('layout.tsx 首屏本地化内联脚本契约', () => {
+  const layoutSrc = fs.readFileSync(path.join(__dirname, '..', 'layout.tsx'), 'utf8');
+  const match = layoutSrc.match(/dangerouslySetInnerHTML=\{\{ __html: `([^`]+)` \}\}/);
+  const script = (match?.[1] ?? '').replace('${LANGUAGE_CODE_PATTERN}', LANGUAGE_CODE_PATTERN);
+
+  it('内联脚本模板存在且符合 JS 语法（正则必须带闭合分隔符）', () => {
+    expect(script).not.toBe('');
+    // 回归：曾写成 /${LANGUAGE_CODE_PATTERN}.test(l) 缺少闭合 /，导致整段脚本 SyntaxError
+    expect(() => new Function(script)).not.toThrow();
+  });
+
+  it('语言校验正则实际生效：非法语种回退 zh-cn，合法语种保留', () => {
+    expect(script).toContain(`/${LANGUAGE_CODE_PATTERN}/.test(l)`);
+    const runner = new Function(
+      'localStorage',
+      'document',
+      'window',
+      `${script}; return { lang: document.documentElement.lang, dir: document.documentElement.getAttribute('dir') };`
+    ) as (ls: unknown, doc: unknown, win: unknown) => { lang: string; dir: string };
+    const makeEnv = (stored: string | null) => {
+      const attrs: Record<string, string> = {};
+      const classes = new Set<string>();
+      return {
+        ls: { getItem: () => stored },
+        doc: {
+          documentElement: {
+            lang: '',
+            setAttribute: (k: string, v: string) => { attrs[k] = v; },
+            getAttribute: (k: string) => attrs[k],
+            classList: { add: (c: string) => classes.add(c) },
+          },
+        },
+        win: { matchMedia: () => ({ matches: false }) },
+        attrs,
+      };
+    };
+    const zh = makeEnv('zh-cn');
+    expect(runner(zh.ls, zh.doc, zh.win).lang).toBe('zh-cn');
+    expect(zh.attrs.dir).toBe('ltr');
+    const ar = makeEnv('ar');
+    expect(runner(ar.ls, ar.doc, ar.win).lang).toBe('ar');
+    expect(ar.attrs.dir).toBe('rtl');
+    const bad = makeEnv('<script>');
+    expect(runner(bad.ls, bad.doc, bad.win).lang).toBe('zh-cn');
   });
 });

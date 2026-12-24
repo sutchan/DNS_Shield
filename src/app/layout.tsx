@@ -1,4 +1,4 @@
-// src/app/layout.tsx v3.22.0
+// src/app/layout.tsx v3.23.13
 // 字体策略：不使用 next/font/google。构建期它会请求 fonts.googleapis.com，
 // EdgeOne / CI 等离线构建环境取不到 CSS 时，next/font loader 会抛 TypeError
 // 导致 next build 失败；字体统一由 globals.css 的系统字体栈提供。
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             避免 16 语言站刷新后的语言声明错误、RTL 布局跳动与深色模式闪白（T-UI-01/02）。
             script-src 已在 next.config.js 的 CSP 中允许 'unsafe-inline'。 */}
         <script
-          dangerouslySetInnerHTML={{ __html: `(function(){try{var d=document.documentElement,l=localStorage.getItem('lang')||'zh-cn';if(!/${LANGUAGE_CODE_PATTERN}.test(l))l='zh-cn';d.lang=l;d.setAttribute('dir',l==='ar'?'rtl':'ltr');var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark');}}catch(e){}})();` }}
+          dangerouslySetInnerHTML={{ __html: `(function(){try{var d=document.documentElement,l=localStorage.getItem('lang')||'zh-cn';if(!/${LANGUAGE_CODE_PATTERN}/.test(l))l='zh-cn';d.lang=l;d.setAttribute('dir',l==='ar'?'rtl':'ltr');var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark');}}catch(e){}})();` }}
         />
         {/* JSON-LD 放在 body 而非显式 <head>：历史上曾观测到 head 内内联 script 被框架
             hoist 后注入两份结构化数据（当时记为 React 19 行为，当前依赖实际为 React 18 /
