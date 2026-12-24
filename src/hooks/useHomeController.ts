@@ -1,4 +1,4 @@
-// src/hooks/useHomeController.ts v3.13.6
+// src/hooks/useHomeController.ts v3.23.14
 // Home 页面的状态编排钩子：聚合所有领域钩子（主题/语言/域名数据/规则/URL/设置）
 // 与稳定交互回调，保持 Home.tsx 仅负责渲染。本地 UI 状态已抽离至 useHomeUiState，
 // 返回契约类型见 useHomeController.types.ts，公开渲染契约不变（Home.tsx 直接解构）。
@@ -57,6 +57,8 @@ export function useHomeController(): UseHomeControllerReturn {
     parseSourceData,
     progress,
     isProcessing,
+    // v3.23.14：首屏域名源加载态（与下方 URL 操作加载态合并后透出给界面）
+    isLoading: isDomainLoading,
   } = useDomainData(showToast);
 
   // 域名分类筛选（T-P2-01 / T-P2-05）：按上游来源过滤域名后再生成规则；
@@ -99,7 +101,7 @@ export function useHomeController(): UseHomeControllerReturn {
   // URL管理
   const {
     urls,
-    isLoading,
+    isLoading: isUrlLoading,
     activePreset,
     urlInput,
     setUrlInput,
@@ -168,7 +170,8 @@ export function useHomeController(): UseHomeControllerReturn {
     setFormat,
     syncOutputScroll,
     urls,
-    isLoading,
+    // v3.23.14：合并「首屏域名源加载」与「URL 操作加载」，界面统一按 isLoading 展示加载态
+    isLoading: isDomainLoading || isUrlLoading,
     activePreset,
     urlInput,
     setUrlInput,

@@ -157,7 +157,8 @@ describe('useHomeController · 聚合契约', () => {
     const { result, unmount } = renderHook(() => useHomeController());
     expect(result.current.progress).toBeNull();
     expect(result.current.isProcessing).toBe(false);
-    expect(result.current.isLoading).toBe(false);
+    // v3.23.14：首屏初始即为加载态（展示加载占位而非 0），数据落地后复位
+    expect(result.current.isLoading).toBe(true);
     unmount();
   });
 });

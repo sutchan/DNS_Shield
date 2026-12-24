@@ -5,7 +5,7 @@
 > 规则固化见 [SPEC.md §5.3 任务记录规范](./SPEC.md)。
 > **本次同步时间戳：2026-12-24T22:50:00+08:00**。第四十四轮 线上测试问题修复（v3.23.13）：修复 `layout.tsx` 首屏内联脚本正则缺少闭合 `/` 导致的 `SyntaxError` 并补契约测试；`scripts/lib/domainSource.mjs` 改用 `domainMatch` 子域继承豁免口径并重建 12 格式产物（有效黑名单 495）；`SITE_URL` 环境变量化（默认 `https://dns.appti.cn`），同步 canonical/JSON-LD/robots/sitemap/产物演示地址并移除重复 hreflang；移除重复 GA4 注入模块与测试，CSP `connect-src` 补 `https://www.google.com`。上一轮（2026-12-24T22:07:00+08:00）第四十三轮 里程碑 `PROMPT.md` 验收命令与 CI 对齐（v3.23.12）：验收命令补齐 `check-container-ids` / `check-task-drift` / `check-category-index`。上一轮（2026-12-24T16:45:00+08:00）一键复验扩展与并行会话冲突预防（v3.23.11）：`npm run verify:local --full` 追加构建、API 契约冒烟与系统 Chrome a11y 门禁；`PROMPT.md` 新增并行会话冲突预防步骤。
 
-> 最后审查：2026-12-24（与 package.json v3.23.13 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
+> 最后审查：2026-12-24（与 package.json v3.23.14 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.6
 > 维护团队：Sut / ArcesTeam
 
 > **遗留疑问 / 审计结论**（2026-11-13 第十九轮）：
@@ -19,7 +19,7 @@
 
 | 指标 | 实测值 | 取得方式 |
 |---|---|---|
-| 应用版本 | v3.23.13 | `package.json` version（权威源），2026-12-24 三源同步 |
+| 应用版本 | v3.23.14 | `package.json` version（权威源），2026-12-24 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **215** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/checks/check-locales.mjs` 实跑「215 键」；早期 209 / 212 / 213 已过时 |
 | 测试套件 / 用例 | **65 套件 / 422 用例**（2026-12-24 `vitest run --coverage --pool=vmForks` 实跑全绿，422/422） | `vitest run` 为权威计数，由 `scripts/checks/check-doc-facts.mjs` 从 `.tmp/vitest.json` 自动读取；本机 forks worker 异常时用 `--pool=vmForks` 等价复验；66/433、61/381、59/376、57/364、54/349 为历史快照 |

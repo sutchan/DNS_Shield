@@ -139,4 +139,15 @@ describe('useDomainData · 远端/本地源加载', () => {
     expect(result.current.sourceInput).toBe('');
     unmount();
   });
+
+  it('首屏挂载初始即为加载态，数据落地后复位（v3.23.14）', async () => {
+    fetchWithCacheMock.mockResolvedValue('initial.example.com');
+    const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
+    // 挂载瞬间（远端尚未返回）已处于加载态：UI 据此展示占位符而非 0
+    expect(result.current.isLoading).toBe(true);
+    await advance(0);
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.sourceInput).toBe('initial.example.com');
+    unmount();
+  });
 });

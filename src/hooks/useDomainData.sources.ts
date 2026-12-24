@@ -1,4 +1,4 @@
-// src/hooks/useDomainData.sources.ts v3.22.4
+// src/hooks/useDomainData.sources.ts v3.23.14
 // 从 useDomainData.ts 拆出的远端/本地域名源加载编排（T-REFACTOR-01）。
 // 保持原有行为：远端预设优先、本地 /domains.txt 回退、草稿优先保护与用户可见失败提示。
 import { useCallback, useEffect, useState } from 'react';
@@ -28,7 +28,8 @@ export const useDomainSources = ({
   autosaveRestoredRef,
   showToastRef,
 }: DomainSourceArgs) => {
-  const [isLoading, setIsLoading] = useState(false);
+  // 首次渲染即为加载中：首屏先渲染加载态，避免统计与编辑器先显示 0 / 空再跳变（v3.23.14）
+  const [isLoading, setIsLoading] = useState(true);
 
   const loadLocalDomains = useCallback(async (text: string) => {
     if (!isValidAutosave(text)) return false;

@@ -1,4 +1,4 @@
-// src/components/InputPanel.tsx v3.19.0
+// src/components/InputPanel.tsx v3.23.14
 'use client';
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -107,15 +107,28 @@ const InputPanel: React.FC<InputPanelProps> = ({
         />
       )}
 
-      {/* 统计信息：彩色圆点 + 纯文本（v3.17.0 由胶囊 Badge 简化，对齐原型 .stat-dot） */}
-      <div className="stats-compact" id="stats-bar" role="region" aria-label={t.statsAria} aria-live="polite">
+      {/* 统计信息：彩色圆点 + 纯文本（v3.17.0 由胶囊 Badge 简化，对齐原型 .stat-dot）
+          首屏加载中（isLoading）以占位符替代 0，避免数字从 0 跳变到真实值（v3.23.14） */}
+      <div
+        className={`stats-compact${isLoading ? ' is-loading' : ''}`}
+        id="stats-bar"
+        role="region"
+        aria-label={t.statsAria}
+        aria-live="polite"
+        aria-busy={isLoading}
+      >
         {STAT_ITEMS.map(({ key, labelKey, dot }) => (
           <span key={key} className="stat-badge">
             {dot && <span className={`stat-dot ${dot}`} aria-hidden="true" />}
-            <span className="stat-value" id={key} aria-label={String(t[labelKey])}>{stats[key]}</span>
+            <span className="stat-value" id={key} aria-label={String(t[labelKey])}>{isLoading ? '—' : stats[key]}</span>
             <span className="stat-label">{String(t[labelKey])}</span>
           </span>
         ))}
+        {isLoading && (
+          <span className="stats-loading" id="stats-loading" role="status">
+            {String(t.toast.loading)}
+          </span>
+        )}
       </div>
 
       {/* Worker 处理进度：仅在处理大文本时出现 */}
@@ -144,6 +157,7 @@ const InputPanel: React.FC<InputPanelProps> = ({
         sourceTextareaRef={sourceTextareaRef}
         handleSourceInput={handleSourceInput}
         syncScroll={syncScroll}
+        isLoading={isLoading}
       />
 
       {/* 编辑操作按钮（对齐原型 inputEditorActions：生成规则 / 排序 / 去重 / 清空） */}

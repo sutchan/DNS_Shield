@@ -1,4 +1,4 @@
-// vitest.config.mts v3.23.3
+// vitest.config.mts v3.23.14
 // 单元测试配置：覆盖纯逻辑层（src/utils）、编排层（src/hooks）、浏览器适配层（src/browser）与 SEO 层（src/seo）。
 // v3.23.0：vitest 3.2.7 → 5.1.2（配套 vite 8）。两处配置随大版本移除：
 //  - `esbuild.jsx: 'automatic'`：vite 8 的转换管线默认对 .tsx 启用 automatic
@@ -8,8 +8,15 @@
 // 环境策略：默认 node（纯逻辑用例)；hooks 用例在文件头用
 // `// @vitest-environment jsdom` 逐文件声明，避免为纯逻辑测试引入 DOM 开销。
 import { defineConfig } from 'vitest/config';
+import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
+  // v3.23.14：补齐 tsconfig paths 的 `@/*` 别名，组件测试才能解析 `@/utils/cn` 等导入
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
   // v3.23.0：vite 8 默认用 oxc 转换，JSX runtime 取自 tsconfig 的 `jsx` 字段；
   // 项目 tsconfig 为 Next 要求的 `jsx: preserve`，测试里需显式改为 automatic，
   // 否则 .tsx 组件（无 `import React`）会报 “content contains invalid JS syntax”。

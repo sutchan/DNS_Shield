@@ -1,4 +1,4 @@
-/* src/styles/stats.css v3.19.0 — 统计条与 Worker 进度条（原 globals.css Stats 段） */
+/* src/styles/stats.css v3.23.14 — 统计条与 Worker 进度条（原 globals.css Stats 段） */
 
 /* ============================================
    Stats
@@ -39,6 +39,15 @@
 
 .stat-value {
   @apply text-sm font-semibold leading-none tracking-tight;
+}
+
+/* v3.23.14：首屏加载态 —— 占位符弱化 + 加载提示，避免数字先 0 后跳变 */
+.stats-compact.is-loading .stat-value {
+  @apply text-muted-foreground;
+}
+
+.stats-loading {
+  @apply inline-flex items-center text-xs text-muted-foreground animate-pulse;
 }
 
 .stat-label {
