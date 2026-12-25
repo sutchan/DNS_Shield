@@ -1,4 +1,4 @@
-// src/components/OutputPanel.tsx v3.22.4
+// src/components/OutputPanel.tsx v3.23.24
 // 输出面板：编排格式切换 / 设置弹窗 / 规则测试 / 路由器脚本 / 预览 / 操作按钮。
 // v3.15.5：格式切换控件改为单一「格式」下拉（FormatSelect），覆盖全部可见格式。
 // v3.17.2：工具栏移除设置按钮（保留 Header 入口 #settings-btn），onOpenSettings 随之移除。
@@ -78,7 +78,7 @@ const ruleLines = React.useMemo(() => (currentOutput ? countLines(currentOutput)
   const domainTotal = statData.domains.length + statData.whitelist.length + statData.customDns.length;
 
   return (
-    <section className="panel" id="output-panel" aria-labelledby="output-title">
+    <section className="panel output-panel" id="output-panel" aria-labelledby="output-title">
       <div className="output-body" id="output-body">
         <div className="output-header" id="output-header">
           <div className="panel-title" id="output-panel-title">
@@ -164,6 +164,7 @@ const ruleLines = React.useMemo(() => (currentOutput ? countLines(currentOutput)
 
         <OutputActions
           t={t}
+          hasOutput={Boolean(currentOutput)}
           onGenerate={generateRules}
           onDownload={downloadOutput}
           onCopy={copyOutput}

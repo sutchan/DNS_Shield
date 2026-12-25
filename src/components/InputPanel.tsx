@@ -1,4 +1,4 @@
-// src/components/InputPanel.tsx v3.23.14
+// src/components/InputPanel.tsx v3.23.24
 'use client';
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -160,12 +160,12 @@ const InputPanel: React.FC<InputPanelProps> = ({
         isLoading={isLoading}
       />
 
-      {/* 编辑操作按钮（对齐原型 inputEditorActions：生成规则 / 排序 / 去重 / 清空） */}
+      {/* 编辑操作按钮：次操作在左，主操作「生成规则」固定在最右 */}
       <div className="editor-actions" id="input-editor-actions" role="group" aria-label={t.editorActionsAria}>
-        <Button type="button" variant="default" onClick={generateRules} id="parse-btn">{t.generateBtn}</Button>
         <Button type="button" variant="outline" size="sm" onClick={sortDomains} id="sort-btn">{t.sortBtn}</Button>
         <Button type="button" variant="outline" size="sm" onClick={dedupeDomains} id="dedupe-btn">{t.dedupeBtn}</Button>
         <Button type="button" variant="outline" size="sm" onClick={clearAll} id="clear-btn">{t.clearBtn}</Button>
+        <Button type="button" variant="default" onClick={generateRules} id="parse-btn">{t.generateBtn}</Button>
       </div>
     </section>
   );

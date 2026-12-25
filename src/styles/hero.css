@@ -48,6 +48,9 @@
   line-height: 1.14;
   letter-spacing: -0.03em;
   color: hsl(var(--hero-fg));
+  /* 中文按标点断行，避免「域名」等词被拆开 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 

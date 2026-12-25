@@ -1,8 +1,7 @@
-/* src/styles/seo.css v3.20.0 — 站点事实内容（关于 / 使用步骤 / 部署要点 / 格式 / FAQ）与 noscript 兜底 */
+/* src/styles/seo.css v3.23.24 — /about/ 独立页与站点事实文本（使用步骤 / 部署要点 / FAQ） */
 
-/* v3.20.0：/about/ 独立页容器 —— 事实文本不再是首页附属区块 */
 .about-page {
-  @apply py-10;
+  @apply py-8 sm:py-10;
 }
 
 .about-header {
@@ -11,10 +10,11 @@
 
 .about-header h1 {
   @apply text-2xl font-bold tracking-tight text-foreground mt-3;
+  letter-spacing: -0.02em;
 }
 
 .about-lead {
-  @apply text-sm text-muted-foreground mt-2 max-w-3xl;
+  @apply text-[0.9375rem] text-muted-foreground mt-2 max-w-3xl leading-relaxed;
 }
 
 .about-back,
@@ -23,17 +23,14 @@
 }
 
 .about-footer {
-  @apply mt-10 pt-5 border-t border-border/70;
+  @apply mt-10 pt-5 border-t border-border;
 }
 
-/* 独立页无首页专属的上分隔线，内容从页头下方直接展开 */
 .seo-content.seo-standalone {
   @apply mt-0 border-t-0 pt-0;
 }
 
-/* 视觉上刻意保持安静：位于工具区与页脚之间，不抢主操作区的注意力；
-   排版密度靠字号与分栏控制，内容与 JSON-LD 同源而非为爬虫隐藏文本。
-   v3.19.0：去掉「又一张白卡」，改用一条分隔线与工具区区分层级。 */
+/* 事实内容区：位于工具区之下，以一条分隔线区分层级，不抢主操作区注意力 */
 .seo-content {
   @apply mt-10 border-t border-border pt-7;
 }
@@ -60,7 +57,7 @@
 }
 
 .seo-formats {
-  @apply grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 list-none p-0 m-0;
+  @apply grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2.5 list-none p-0 m-0;
 }
 
 .seo-formats li {
@@ -72,17 +69,16 @@
 }
 
 .seo-formats span {
-  @apply text-[0.75rem] text-muted-foreground;
+  @apply text-xs text-muted-foreground;
 }
 
-/* v3.19.0：FAQ 由平铺 dl/dt/dd 改为可折叠 details/summary。
-   答案默认收起以缩短长页面，文本仍在 SSR HTML 中供 GEO 抓取。 */
+/* FAQ：details/summary 折叠，答案保留在 SSR HTML 中供 GEO 抓取 */
 .seo-faq {
   @apply flex flex-col gap-2 m-0;
 }
 
 .seo-faq-item {
-  @apply rounded-lg border border-border/70 bg-background/50 px-3 py-2;
+  @apply rounded-lg border border-border bg-card px-3.5 py-2.5;
 }
 
 .seo-faq-item summary {
@@ -93,6 +89,16 @@
   color: hsl(var(--primary));
 }
 
+.seo-faq-item summary:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.seo-faq-item[open] {
+  border-color: hsl(var(--primary) / 0.35);
+}
+
 .seo-faq-item[open] summary {
   @apply mb-2;
 }
@@ -101,16 +107,16 @@
   @apply text-[0.8125rem] leading-relaxed text-muted-foreground;
 }
 
-/* v3.19.1：页内目录 nav（锚点链接，降视觉权重但保留可抓取性） */
+/* 页内目录 nav */
 .seo-toc {
-  @apply flex flex-wrap gap-x-1 mb-6 text-[0.75rem] text-muted-foreground;
+  @apply flex flex-wrap gap-x-3 gap-y-1 mb-6 text-xs text-muted-foreground;
 }
 
 .seo-toc a {
   @apply text-primary hover:underline;
 }
 
-/* 三步使用步骤与部署要点：紧凑列表，文本仍在 SSR HTML 中供 GEO 引用 */
+/* 三步使用步骤与部署要点 */
 .seo-steps,
 .seo-deploy {
   @apply flex flex-col gap-1.5 list-none p-0 m-0 text-[0.8125rem] leading-relaxed text-muted-foreground;
@@ -121,16 +127,16 @@
   @apply text-foreground font-medium;
 }
 
-/* 机器可读链接保留在正文末尾（GEO 抓取需要可见链接），仅降低视觉权重 */
+/* 机器可读链接保留在正文末尾，仅降低视觉权重 */
 .seo-machine {
-  @apply flex flex-wrap items-center gap-x-1 mt-6 pt-3 border-t border-border/70 text-[0.75rem] text-muted-foreground;
+  @apply flex flex-wrap items-center gap-x-1 mt-6 pt-3 border-t border-border text-xs text-muted-foreground;
 }
 
 .seo-machine a {
   @apply font-mono text-primary hover:underline;
 }
 
-/* 无 JS 环境（含不执行脚本的抓取器）的兜底事实文本 */
+/* 无 JS 环境兜底文本 */
 .seo-noscript {
   @apply mx-auto mt-6 max-w-3xl rounded-xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground;
 }

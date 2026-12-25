@@ -5,7 +5,21 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.23 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.24 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.24] - 2026-12-25
+
+### Changed
+- 全站视觉重塑为「信号控制台」：Hero 改为深墨色仪表顶罩（蓝图网格 + 浅蓝强调 + 浅色实底主 CTA），工作台改为浅色纸质底 + 细线分层，输出面板以 3px 钴蓝顶线标识产物角色；设计令牌集中在 `src/app/globals.css`（新增 `--code-*`、`--hero-*`、`--shadow-panel`，暗色主按钮改深墨文字保证对比度）
+- 设计系统收紧圆角（4–12px，`tailwind.config.js` 半径映射到 `--radius-*`）、移除面板/按钮重阴影；面板标题图标改为钴蓝浅底芯片；输入区统计改为 6px 方形信号格 + 等宽数字
+- 输入/输出编辑器改为凹陷「代码纸」表面（`--code-bg`），行号槽位细线分隔；空态预览铺满预览区并隐藏空行号槽
+- 输出产物读数带改为 4 格细线栅格（值在上、标签在下，等宽数字）；操作按钮主次重排：输入区 `#parse-btn` 与输出区 `#download-btn` 主操作置最右、`#clear-btn` 悬停显露危险色；无产物时禁用 `#download-btn` / `#copy-btn`
+- 快速入门三步改为深墨罩内细线列表（等宽序号，不再使用圆徽），Hero 标题中文按标点断行（`word-break: keep-all`）避免拆词；`ui/Badge` 由胶囊改为 6px 圆角，`ui/Button` 去除阴影并统一悬停/禁用反馈
+- 页脚版本号保持等宽且移除 `/80` 透明度叠加（完整对比度）；`/about/` 事实页同步新表面与边框令牌
+
+### Docs
+- 同步 `docs/SPEC.md` §4.4 视觉层级与栅格描述、`docs/tasks.md` 实时指标与当前状态速览
+- 升级至 v3.23.24 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.23] - 2026-12-25
 

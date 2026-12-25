@@ -1,14 +1,12 @@
-// src/components/FlowViz.tsx v3.19.1
+// src/components/FlowViz.tsx v3.23.24
 // 首屏 Hero 区：信息布局（kicker / 标题 / 描述 / CTA + 快速入门三步）。
+// 视觉方向「信号控制台」：Hero 为深墨色仪表顶罩（样式见 src/styles/hero.css），
+//   主 CTA 浅色实底、次 CTA 透底描边；快速入门为细线列表（等宽序号）。
 // v3.19.1：快速入门标题 h3 → h2（消除 h1→h3 跳级），id="howto" 对齐 JSON-LD HowTo 锚点；
 //   section 去掉与唯一 h1 重复的 aria-label。
-// v3.15.2 移除右侧「黑名单/白名单」可视化窗口，首屏回归单栏；
-// v3.15.6 UI 优化：CTA 上移至描述下方更醒目；快速入门三步改为通栏卡片并以分隔线与正文区分。
-// v3.16.1 布局优化：lg+ 改为「左文案 + 右快速入门」双栏消除大屏右侧留白，
-//   快速入门在大屏竖排并以左分隔线与文案区隔；CTA 按钮升级 default 尺寸。
 'use client';
 import * as React from 'react';
-import { Sparkles, Settings2 } from 'lucide-react';
+import { ArrowDown, Settings2 } from 'lucide-react';
 import { useT } from '../context/AppContext';
 import { Button } from './ui/Button';
 
@@ -47,9 +45,9 @@ const FlowViz: React.FC<FlowVizProps> = React.memo(function FlowViz({ onStart, o
               variant="default"
               onClick={onStart}
               id="cta-start"
-              className="font-semibold"
+              className="font-semibold hero-cta-start"
             >
-              <Sparkles className="h-4 w-4 mr-1" strokeWidth={1.8} aria-hidden="true" />
+              <ArrowDown className="h-4 w-4 mr-1.5" strokeWidth={2} aria-hidden="true" />
               {t.ctaStart}
             </Button>
             <Button
@@ -57,8 +55,9 @@ const FlowViz: React.FC<FlowVizProps> = React.memo(function FlowViz({ onStart, o
               variant="outline"
               onClick={onToggleSettings}
               id="cta-settings"
+              className="hero-cta-settings"
             >
-              <Settings2 className="h-4 w-4 mr-1" strokeWidth={1.8} aria-hidden="true" />
+              <Settings2 className="h-4 w-4 mr-1.5" strokeWidth={1.8} aria-hidden="true" />
               {t.ctaSettings}
             </Button>
           </div>
