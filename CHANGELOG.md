@@ -5,7 +5,13 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.19 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.20 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.20] - 2026-12-25
+
+### Changed
+- `.gitignore` 测试类忽略规则统一：以 `**/__tests__/`、`**/test-utils/`、`**/__snapshots__/`、`e2e/`、`**/*.test.*`、`**/*.spec.*`、`**/*.bench.*`、`vitest*.config.*`、`playwright*.config.*` 替换原先仅匹配单层目录的 `*/__tests__/`，覆盖全部测试代码、测试辅助与测试配置（现有已跟踪测试类文件保持跟踪不变）
+- 升级至 v3.23.20 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.19] - 2026-12-25
 

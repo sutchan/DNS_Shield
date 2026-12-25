@@ -1,6 +1,6 @@
 {
   "name": "dns-shield",
-  "version": "3.23.19",
+  "version": "3.23.20",
   "private": true,
   "allowScripts": {
     "esbuild@0.28.2": true
