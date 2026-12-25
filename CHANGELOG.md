@@ -5,7 +5,13 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-24（与 package.json v3.23.14 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-24（与 package.json v3.23.15 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.15] - 2026-12-24
+
+### Changed
+- `PROMPT.md` 按通用接力执行模板复核并刷新至 v3.23.15：保留本项目适配（`docs/tasks.md` 单一任务源、无 `docs/STATE.md`、版本 bump 链路、并行会话冲突预防、红线与目录边界），并在验收章节前置本机快捷入口 `npm run verify:local` / `-- --full`
+- 升级至 v3.23.15 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.14] - 2026-12-24
 
