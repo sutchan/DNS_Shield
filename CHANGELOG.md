@@ -5,7 +5,16 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.17 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.18 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.18] - 2026-12-25
+
+### Fixed
+- `src/utils/parser.ts` `finalizeParsed` 白名单剔除改用 `domainMatch` 的「同域 + 子域继承」口径（与 `rulesGenerator.prepareRuleData` 一致），解析统计与生效统计不再出现 645 vs 495 两套数字
+- `src/utils/__tests__/parser.test.ts` 新增子域继承白名单剔除用例
+
+### Docs
+- 升级至 v3.23.18 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.17] - 2026-12-25
 

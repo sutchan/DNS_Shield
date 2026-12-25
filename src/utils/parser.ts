@@ -1,7 +1,8 @@
-// src/utils/parser.ts v3.22.0
+// src/utils/parser.ts v3.23.18
 import { parseDomainLine, ParseStats } from './domainValidator';
 import { CustomDnsEntry, ParsedData, RegexRule } from '../types';
 import { forEachLine, countIterableLines } from './iterateLines';
+import { buildDomainSet, isCoveredByWhitelist } from './domainMatch';
 
 // 进度回调触发间隔：每 N 行上报一次，避免高频回调拖慢解析（Worker 内 postMessage 有开销）
 const PROGRESS_INTERVAL = 2000;
@@ -130,7 +131,9 @@ export const finalizeParsed = (
   const { commentCount, invalidCount } = counters;
 
   // 去重和处理冲突
-  const whitelistSet = new Set(whitelist.map((w) => w.replace(/^\*\./, '')));
+  // 白名单剔除与规则生成器共用 domainMatch 的「同域 + 子域继承」口径，
+  // 避免解析统计（精确匹配）与导出/生效统计（子域继承）出现两套数字。
+  const whitelistSet = buildDomainSet(whitelist);
   // customDns 按 domain 去重（保留首次出现），避免生成重复 DNS 规则
   const seenCustomDns = new Set<string>();
   const uniqueCustomDns = customDns.filter((c) => {
@@ -140,9 +143,12 @@ export const finalizeParsed = (
     return true;
   });
   const customDnsSet = new Set(uniqueCustomDns.map((c) => c.domain.replace(/^\*\./, '')));
-  const excludeSet = new Set([...whitelistSet, ...customDnsSet]);
 
-  const filteredDomains = domains.filter((d) => !excludeSet.has(d.replace(/^\*\./, '')));
+  const filteredDomains = domains.filter(
+    (d) =>
+      !isCoveredByWhitelist(d, whitelistSet) &&
+      !customDnsSet.has(d.replace(/^\*\./, '')),
+  );
   const uniqueWhitelist = [...new Set(whitelist)];
 
   const stats: ParseStats = {

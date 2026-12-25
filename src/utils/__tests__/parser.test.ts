@@ -1,4 +1,4 @@
-// src/utils/__tests__/parser.test.ts v3.23.6
+// src/utils/__tests__/parser.test.ts v3.23.18
 import { describe, it, expect } from 'vitest';
 import { parseSource, sortDomains, dedupeDomains } from '../parser';
 
@@ -34,6 +34,23 @@ describe('parseSource', () => {
     const { data } = parseSource(input);
     expect(data.domains).not.toContain('dup.example.com');
     expect(data.whitelist).toContain('dup.example.com');
+  });
+
+  it('白名单按同域 + 子域继承剔除黑名单，与生成器口径一致', () => {
+    const input = [
+      'example.com',
+      'api.example.com',
+      'deep.sub.example.com',
+      'notexample.com',
+      '+example.com',
+    ].join('\n');
+    const { data, stats } = parseSource(input);
+    // 白名单 example.com 豁免自身及全部子域
+    expect(data.domains).toEqual(['notexample.com']);
+    expect(data.domains).not.toContain('api.example.com');
+    // 统计数字直接反映剔除后的有效黑名单（不再需要生成阶段二次修正）
+    expect(stats.blacklistCount).toBe(1);
+    expect(stats.validCount).toBe(2);
   });
 
   it('空输入返回空结果', () => {
