@@ -1,4 +1,4 @@
-// src/utils/__tests__/sortDedupe.test.ts v3.23.6
+// src/utils/__tests__/sortDedupe.test.ts v3.23.29
 import { describe, it, expect } from 'vitest';
 import { sortDomains, dedupeDomains } from '../sortDedupe';
 
@@ -51,6 +51,23 @@ describe('sortDomains', () => {
 
   it('空输入返回空字符串', () => {
     expect(sortDomains('')).toBe('');
+  });
+
+  it('码元排序对小写域名与数字/连字符保持确定性顺序（v3.23.29）', () => {
+    const input = ['b-2.example.com', 'a-10.example.com', 'a-2.example.com', 'a.example.com'].join('\n');
+    expect(sortDomains(input).split('\n')).toEqual([
+      'a-10.example.com',
+      'a-2.example.com',
+      'a.example.com',
+      'b-2.example.com',
+    ]);
+  });
+
+  it('万级域名块排序结果与原行集合一致且无丢失', () => {
+    const rows = Array.from({ length: 5000 }, (_, i) => `host-${String(9999 - i).padStart(5, '0')}.example.com`);
+    const out = sortDomains(rows.join('\n')).split('\n');
+    expect(out).toHaveLength(rows.length);
+    expect(out).toEqual([...rows].sort());
   });
 });
 

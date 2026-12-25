@@ -5,7 +5,20 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.28 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.29 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.29] - 2026-12-25
+
+### Added
+- 语义化 id：输入统计栏 6 项补 `stat-*` kebab-case id；`check-container-ids` 新增静态 id 命名/空值/同文件重复校验（39 个 tsx 文件）
+- 测试：新增 `ruleMatcher.index.test.ts`（索引与朴素逐条判定等价、快照缓存隔离、10 万级规则 200 次查询性能）与 `sortDedupe.test.ts` 码元排序/5000 行等价用例
+
+### Changed
+- 性能：`ruleMatcher` 按 `ParsedData` 弱引用缓存归一化规则索引并逐级后缀查询，单次匹配 O(域名标签数)；`sortDomains` 改码元比较并去掉 `sortedBlocks.flat()`
+- 全量测试扩充至 **75 套件 / 463 用例**
+
+### Docs
+- 同步 `CHANGELOG.md`、`docs/tasks.md` 实时指标与当前状态速览、`docs/SPEC.md` §4.4、各文档测试计数，升级至 v3.23.29 并同步 12 处版本展示位与 12 格式产物头
 
 ## [3.23.28] - 2026-12-25
 

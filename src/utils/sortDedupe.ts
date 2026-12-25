@@ -1,4 +1,4 @@
-// src/utils/sortDedupe.ts v3.22.4
+// src/utils/sortDedupe.ts v3.23.29
 // T-PERF-01：排序与去重改为逐行迭代，避免对整份 50MB 文本做 split('\n')
 // 产生完整行数组（原实现峰值约为文本的 2~3 倍）。块内排序仍需数组，
 // 但仅保留当前块的数据行，块结束后即可释放。
@@ -39,19 +39,19 @@ export const sortDomains = (sourceInput: string): string => {
   });
   flush();
 
-  // 块内数据按其归一化域名排序，注释头与块顺序保持原样
-  const sortedBlocks = blocks.map((blk) => {
-    if (blk.body.length === 0) {
-      return blk.headers.concat(blk.body);
-    }
-    const sortedBody = blk.body
+  // 块内数据按其归一化域名排序；使用码元比较（与 locale 无关且快于 localeCompare），
+  // 并直接累加到输出数组，避免 sortedBlocks.flat() 再分配整份行数组。
+  const out: string[] = [];
+  for (const blk of blocks) {
+    for (const header of blk.headers) out.push(header);
+    if (blk.body.length === 0) continue;
+    const pairs = blk.body
       .map((line) => ({ line, key: (parseDomainLine(line).domain || '').toLowerCase() }))
-      .sort((a, b) => a.key.localeCompare(b.key))
-      .map((item) => item.line);
-    return blk.headers.concat(sortedBody);
-  });
+      .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+    for (const item of pairs) out.push(item.line);
+  }
 
-  return sortedBlocks.flat().join('\n');
+  return out.join('\n');
 };
 
 // 去重域名（保留首次出现，返回去除行数与去重后文本）

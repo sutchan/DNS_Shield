@@ -122,7 +122,7 @@
 
 **优先级**：P1 — 文档准确性是本次系统性完善的核心目标，且漂移已经反复发生（已闭环）。
 
-**归档状态**：✅ [tasks-done T-DOC-03](./tasks-done.md)（2026-11-26 提前完成）；门禁实现见 `scripts/checks/check-doc-facts.mjs`，当前权威输出为 74 套件 / 458 用例、215 键、877 域名（历史值 127188 已失效）、12 处展示位、0 个超行源文件、12 格式。
+**归档状态**：✅ [tasks-done T-DOC-03](./tasks-done.md)（2026-11-26 提前完成）；门禁实现见 `scripts/checks/check-doc-facts.mjs`，当前权威输出为 75 套件 / 463 用例、215 键、877 域名（历史值 127188 已失效）、12 处展示位、0 个超行源文件、12 格式。
 
 ---
 
@@ -152,7 +152,7 @@
 3. 拆分后逐一跑 `npm run lint`、`node node_modules/typescript/bin/tsc --noEmit`、`npm test` 与 `npm run build`。
 4. 在 CI `data` job 增加行数扫描门禁（含 `scripts/`），超限直接失败，防止再次漂移。
 
-**实测效果**：按真实换行数实扫 `src/` + `scripts/` 为 **0 个 >200 行文件**；`npm run check:doc-facts` 已把超行数作为权威指标纳入 CI data job；全量测试 74 套件 / 458 用例全绿。
+**实测效果**：按真实换行数实扫 `src/` + `scripts/` 为 **0 个 >200 行文件**；`npm run check:doc-facts` 已把超行数作为权威指标纳入 CI data job；全量测试 75 套件 / 463 用例全绿。
 
 **优先级**：P2 — 不阻塞功能，但直接影响长期可维护性与规范可信度（已闭环）。
 

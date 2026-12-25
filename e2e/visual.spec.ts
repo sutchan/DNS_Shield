@@ -1,4 +1,4 @@
-// e2e/visual.spec.ts v3.23.25
+// e2e/visual.spec.ts v3.23.29
 // 视觉回归基线门禁：用计算样式断言锁定「信号控制台」视觉契约
 // （令牌、Hero 深墨顶罩、输出面板钴蓝顶线、代码纸编辑器、等宽读数与明暗按钮对比），
 // 相比像素截图基线不受本机字体/渲染差异影响，随 `npm run check:a11y` 一并执行。
@@ -102,7 +102,7 @@ test.describe('视觉回归 · 首页浅色主题', () => {
       return { display: s.display, cols: s.gridTemplateColumns.split(' ').length };
     });
     expect(grid).toEqual({ display: 'grid', cols: 4 });
-    expect(await page.locator('#blacklistCount').evaluate((el) => getComputedStyle(el).fontFamily)).toContain(
+    expect(await page.locator('#stat-domains').evaluate((el) => getComputedStyle(el).fontFamily)).toContain(
       'mono'
     );
 

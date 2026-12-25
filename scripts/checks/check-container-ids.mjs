@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/checks/check-container-ids.mjs v3.23.3 — 语义化 DOM id 门禁（容器 + 交互元素）
+// scripts/checks/check-container-ids.mjs v3.23.29 — 语义化 DOM id 门禁（容器 + 交互元素 + 命名/重复）
 //
 // 约定：docs/SPEC.md §4.4「语义化 DOM id」与全局用户规则第 3 条：
 //   1) 容器类元素（div / section / main / header / footer / nav / aside /
@@ -41,8 +41,13 @@ function walk(dir, out = []) {
 }
 
 /** 扫描源码中缺 id 的元素开标签，返回 [{ tag, line, kind }] */
+const KEBAB_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+
 function scanFile(file) {
-  const code = fs.readFileSync(file, 'utf8');
+  // 剥单行/块注释，避免注释或文档字符串中的 id="..." 触发误判
+  const code = fs.readFileSync(file, 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, (s) => s.replace(/[^\n]/g, ' '))
+    .replace(/^\s*\/\/.*$/gm, '');
   const skipBaseUi = BASE_UI_RE.test(file);
   const hits = [];
   for (let i = 0; i < code.length; i++) {
@@ -89,9 +94,24 @@ function scanFile(file) {
     }
     if (end === -1) continue;
     const attrs = code.slice(j, end);
+    const line = code.slice(0, i).split('\n').length;
     if (!/(?:^|\s)id\s*=/.test(attrs)) {
-      const line = code.slice(0, i).split('\n').length;
       hits.push({ tag: name, line, kind });
+    } else {
+      // 校验静态 id 字面量：必须为语义化 kebab-case、非空且同文件不重复
+      const idRe = /\bid\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/g;
+      let idMatch;
+      while ((idMatch = idRe.exec(attrs))) {
+        const literal = idMatch[1] ?? idMatch[2];
+        if (literal === undefined) {
+          if (!idMatch[3].trim()) hits.push({ tag: name, line, kind: 'empty-id' });
+          continue;
+        }
+        if (!literal.trim()) hits.push({ tag: name, line, kind: 'empty-id' });
+        else if (!KEBAB_RE.test(literal)) hits.push({ tag: name, line, kind: 'bad-id', id: literal });
+        else if (seenIds.has(literal)) hits.push({ tag: name, line, kind: 'duplicate-id', id: literal });
+        else seenIds.add(literal);
+      }
     }
     i = end;
   }
@@ -99,10 +119,12 @@ function scanFile(file) {
 }
 
 const files = walk(SRC);
+const seenIds = new Set();
 const violations = [];
 let containerTotal = 0;
 let interactiveTotal = 0;
 for (const file of files) {
+  seenIds.clear(); // 重复 id 仅在同一文件/同一 DOM 内构成冲突
   const hits = scanFile(file);
   if (hits.length) violations.push({ file: path.relative(ROOT, file).split(path.sep).join('/'), hits });
   for (const h of hits) {
@@ -113,13 +135,21 @@ for (const file of files) {
 
 if (violations.length) {
   const total = containerTotal + interactiveTotal;
-  console.error(`✗ 语义化 id 门禁失败：${violations.length} 个文件、共 ${total} 个元素缺少 id`
+  console.error(`✗ 语义化 id 门禁失败：${violations.length} 个文件、共 ${total} 处 id 违规`
     + `（容器 ${containerTotal}、交互 ${interactiveTotal}）`);
   for (const v of violations) {
     console.error(`  ${v.file}`);
     for (const h of v.hits) {
-      const label = h.kind === 'container' ? '容器' : '交互元素';
-      console.error(`    L${h.line} <${h.tag}> ${label}缺少语义化 id`);
+      if (h.kind === 'bad-id') {
+        console.error(`    L${h.line} <${h.tag}> 非 kebab-case id "${h.id}"`);
+      } else if (h.kind === 'duplicate-id') {
+        console.error(`    L${h.line} <${h.tag}> 同一文件内重复 id "${h.id}"`);
+      } else if (h.kind === 'empty-id') {
+        console.error(`    L${h.line} <${h.tag}> id 为空`);
+      } else {
+        const label = h.kind === 'container' ? '容器' : '交互元素';
+        console.error(`    L${h.line} <${h.tag}> ${label}缺少语义化 id`);
+      }
     }
   }
   console.error('\n请为上述元素补充语义化 kebab-case id（见 docs/SPEC.md §4.4）。');

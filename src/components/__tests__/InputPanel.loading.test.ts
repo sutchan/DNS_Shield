@@ -1,4 +1,4 @@
-// src/components/__tests__/InputPanel.loading.test.ts v3.23.14
+// src/components/__tests__/InputPanel.loading.test.ts v3.23.29
 // 首屏加载态契约：加载中统计区以占位符「—」替代 0，并展示加载提示，编辑器显示加载遮罩；
 // 加载完成后恢复真实统计、移除加载提示与遮罩。防止「先显示 0 再跳变为真实值」的闪变回归。
 // @vitest-environment jsdom
@@ -90,7 +90,7 @@ describe('InputPanel · 首屏加载态', () => {
   it('加载中：统计值显示占位符并出现加载提示与编辑器遮罩', () => {
     const { host, unmount } = renderPanel(makeProps({ isLoading: true }));
     expect(host.querySelector('#stats-bar')?.getAttribute('aria-busy')).toBe('true');
-    expect(host.querySelector('#blacklistCount')?.textContent).toBe('—');
+    expect(host.querySelector('#stat-domains')?.textContent).toBe('—');
     expect(host.querySelector('#stats-loading')).not.toBeNull();
     expect(host.querySelector('#editor-loading')).not.toBeNull();
     expect(host.querySelector('#source-editor')?.getAttribute('aria-busy')).toBe('true');
@@ -100,8 +100,8 @@ describe('InputPanel · 首屏加载态', () => {
   it('加载完成：显示真实统计并移除加载提示与遮罩', () => {
     const { host, unmount } = renderPanel(makeProps({ isLoading: false }));
     expect(host.querySelector('#stats-bar')?.getAttribute('aria-busy')).toBe('false');
-    expect(host.querySelector('#blacklistCount')?.textContent).toBe('495');
-    expect(host.querySelector('#whitelistCount')?.textContent).toBe('232');
+    expect(host.querySelector('#stat-domains')?.textContent).toBe('495');
+    expect(host.querySelector('#stat-whitelist')?.textContent).toBe('232');
     expect(host.querySelector('#stats-loading')).toBeNull();
     expect(host.querySelector('#editor-loading')).toBeNull();
     expect(host.querySelector('#source-editor')?.getAttribute('aria-busy')).toBe('false');
