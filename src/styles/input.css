@@ -1,4 +1,4 @@
-/* src/styles/input.css v3.23.24 — URL 导入区、预设标签、分类筛选、输入/输出编辑器
+/* src/styles/input.css v3.23.25 — URL 导入区、预设标签、分类筛选、输入/输出编辑器
    方向：编辑器为凹陷「代码纸」表面（--code-bg），行号槽位细线分隔；
    预设与分类标签统一 6px 圆角、30px 高，分类计数保持 12px。 */
 
@@ -21,10 +21,6 @@
   margin-bottom: 0;
   border: 0;
   padding: 0;
-}
-
-.url-panel {
-  @apply p-3.5 rounded-lg border border-border bg-muted/40;
 }
 
 .url-input-row {

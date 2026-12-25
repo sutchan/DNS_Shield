@@ -1,4 +1,4 @@
-/* src/styles/output.css v3.23.24 — 输出面板（工具栏 / 产物读数带）与设置弹窗
+/* src/styles/output.css v3.23.25 — 输出面板（工具栏 / 产物读数带）与设置弹窗
    方向：产物读数带为 4 格细线栅格（值在上、标签在下，值用等宽数字），
    顶部 3px 钴蓝标线由 layout.css 的 .output-panel::before 提供。 */
 
@@ -45,6 +45,8 @@
   min-width: 9.5rem;
 }
 
+/* 窄屏（≤768px）：标题独占一行，格式下拉与两个图标按钮保持同排不换行，
+   格式触发器允许收缩并截断长格式名，避免旧版「图标按钮掉到第三行」。 */
 @media (max-width: 768px) {
   .output-header {
     flex-direction: column;
@@ -53,18 +55,30 @@
   }
 
   .output-toolbar {
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    flex-wrap: nowrap;
+    gap: 0.375rem;
   }
 
   .output-format-slot {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
     min-width: 0;
     padding-left: 0;
   }
 
+  .format-controls {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .format-select-trigger {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .output-tool-actions {
-    margin-left: auto;
+    margin-left: 0;
+    gap: 0.375rem;
   }
 }
 

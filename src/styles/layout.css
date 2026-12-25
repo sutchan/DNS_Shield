@@ -1,8 +1,7 @@
-/* src/styles/layout.css v3.23.24 — 布局骨架、顶栏品牌与面板外壳
+/* src/styles/layout.css v3.23.25 — 布局骨架、顶栏品牌与面板外壳
    方向：细线分层 + 收紧圆角（8px 面板/按钮），输出面板以 3px 钴蓝顶线标识为「产物」。 */
 
-.container,
-.container-main {
+.container {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-5 sm:py-8;
 }
 
@@ -64,10 +63,6 @@
   z-index: 2;
 }
 
-.panel-body {
-  @apply p-5 sm:p-6;
-}
-
 .panel-header {
   @apply flex items-center justify-between gap-2 mb-4;
 }
@@ -91,15 +86,6 @@
 
 .input-section {
   @apply flex flex-col p-5 sm:p-6;
-}
-
-/* Section header — 区段标题栏（含折叠按钮） */
-.section-header {
-  @apply flex items-center justify-between gap-2 mb-4;
-}
-
-.section-header h2 {
-  @apply text-base font-semibold tracking-tight;
 }
 
 /* Collapse button — 折叠/展开按钮 */
