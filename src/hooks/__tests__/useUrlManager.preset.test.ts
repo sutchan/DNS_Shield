@@ -38,6 +38,10 @@ afterEach(() => {
 });
 
 describe('useUrlManager · 预设多镜像降级', () => {
+  it('内置数据预设默认指向同源 /domains.txt（public/domains.txt）', () => {
+    expect(presetMirrors.builtin).toEqual(['/domains.txt']);
+  });
+
   it('主源成功时不再尝试后续镜像', async () => {
     mocks.fetchWithCache.mockResolvedValue('preset.example.com');
     const { result, setSourceInput, showToast, unmount } = setup();
@@ -47,7 +51,7 @@ describe('useUrlManager · 预设多镜像降级', () => {
     });
 
     expect(mocks.fetchWithCache).toHaveBeenCalledTimes(1);
-    expect(mocks.fetchWithCache).toHaveBeenCalledWith(presetMirrors.builtin[0]);
+    expect(mocks.fetchWithCache).toHaveBeenCalledWith('/domains.txt');
     expect(setSourceInput).toHaveBeenCalledWith('preset.example.com');
     expect(showToast).toHaveBeenCalledWith('presetLoaded', { preset: 'builtin' });
     expect(result.current.activePreset).toBe('builtin');
@@ -56,16 +60,17 @@ describe('useUrlManager · 预设多镜像降级', () => {
 
   it('主源为空时自动降级到下一个镜像', async () => {
     mocks.fetchWithCache.mockImplementation(async (url: string) =>
-      url === presetMirrors.builtin[0] ? null : 'mirror.example.com'
+      url === presetMirrors.adguard[0] ? null : 'mirror.example.com'
     );
     const { result, setSourceInput, unmount } = setup();
 
     await act(async () => {
-      await result.current.loadPreset('builtin');
+      await result.current.loadPreset('adguard');
     });
 
     expect(mocks.fetchWithCache).toHaveBeenCalledTimes(2);
     expect(setSourceInput).toHaveBeenCalledWith('mirror.example.com');
+    expect(result.current.activePreset).toBe('adguard');
     unmount();
   });
 

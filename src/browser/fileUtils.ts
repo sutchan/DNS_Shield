@@ -1,5 +1,6 @@
-// src/browser/fileUtils.ts v3.23.5
+// src/browser/fileUtils.ts v3.23.23
 import { logger } from '../utils/logger';
+import { isSameOriginPath } from '../utils/fetchGuards';
 
 const MAX_URL_LENGTH = 2048;
 const MAX_FILENAME_LENGTH = 255;
@@ -109,7 +110,8 @@ const readBodyWithSizeLimit = async (response: Response, maxSize: number): Promi
 // 若目标域名被 CSP 拦截，浏览器会抛出 TypeError（"Failed to fetch"），
 // 这里会将其归类为"网络/CSP 拦截"错误，便于给用户可读的提示。
 export const fetchFromUrl = async (url: string, timeout = 10000): Promise<string> => {
-  if (!isValidHttpUrl(url)) {
+  // 同源静态相对路径（如内置数据 /domains.txt）同样允许，协议相对 '//host' 仍被排除
+  if (!isSameOriginPath(url) && !isValidHttpUrl(url)) {
     throw new Error(`无效的 URL（仅支持 http/https，且长度 ≤ ${MAX_URL_LENGTH}）：${url}`);
   }
 

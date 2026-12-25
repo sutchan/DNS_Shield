@@ -41,6 +41,7 @@ describe('useUrlManager · 初始状态', () => {
   it('URL 输入框为受控状态，初值取自 config.domainsUrl', () => {
     const { result, unmount } = setup();
     expect(result.current.urlInput).toBe(config.domainsUrl);
+    expect(result.current.urlInput).toBe('/domains.txt');
     expect(result.current.urls).toEqual([]);
     expect(result.current.activePreset).toBe('builtin');
     expect(result.current.isLoading).toBe(false);

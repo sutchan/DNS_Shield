@@ -1,11 +1,12 @@
-// src/hooks/useDomainData.sources.ts v3.23.14
-// 从 useDomainData.ts 拆出的远端/本地域名源加载编排（T-REFACTOR-01）。
-// 保持原有行为：远端预设优先、本地 /domains.txt 回退、草稿优先保护与用户可见失败提示。
+// src/hooks/useDomainData.sources.ts v3.23.23
+// 从 useDomainData.ts 拆出的数据源加载编排（T-REFACTOR-01）。
+// 默认直接加载站点自带内置数据 public/domains.txt（同源 /domains.txt），
+// 仅在 NEXT_PUBLIC_DOMAINS_URL 覆写为外部源时保留「外部源优先、同源兜底」行为。
 import { useCallback, useEffect, useState } from 'react';
 import type * as React from 'react';
 import { fetchWithCache } from '../utils/cachedFetch';
 import { generateLineNumbers } from './useLineNumbers';
-import { config } from '../config';
+import { config, SAME_ORIGIN_DOMAINS_URL } from '../config';
 import { logger } from '../utils/logger';
 import { isValidAutosave } from '../browser/autosaveStorage';
 
@@ -45,17 +46,20 @@ export const useDomainSources = ({
   const loadDomainData = useCallback(async () => {
     setIsLoading(true);
     try {
-      // 网络往返期间本地草稿可能已恢复：此时放弃远端内容，避免覆盖用户草稿（T-P1-11）
-      const remote = await fetchWithCache(config.domainsUrl);
+      // 内置数据默认即同源 /domains.txt（对应 public/domains.txt）；
+      // 环境变量覆写为外部源时，失败/空白再回退同源兜底，避免对同一地址重复拉取。
+      const primary = await fetchWithCache(config.domainsUrl);
       if (autosaveRestoredRef.current && sourceInputRef.current.trim()) return;
-      if (remote && remote.trim()) {
-        await loadLocalDomains(remote);
+      if (primary && primary.trim()) {
+        await loadLocalDomains(primary);
         return;
       }
-      const local = await fetchWithCache('/domains.txt');
-      if (local && local.trim()) {
-        await loadLocalDomains(local);
-        return;
+      if (config.domainsUrl !== SAME_ORIGIN_DOMAINS_URL) {
+        const local = await fetchWithCache(SAME_ORIGIN_DOMAINS_URL);
+        if (local && local.trim()) {
+          await loadLocalDomains(local);
+          return;
+        }
       }
       logger.warn('Could not load any domains source (remote and local both empty).');
       showToastRef.current('domainsLoadFailed');

@@ -47,7 +47,7 @@ afterEach(() => {
 });
 
 describe('useDomainData · 防抖解析（T-P1-05）', () => {
-  it('挂载时状态为空，且远端加载失败时保留空状态', async () => {
+  it('挂载时状态为空，且默认内置源加载失败时保留空状态', async () => {
     const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
     await advance(0);
 
@@ -55,8 +55,9 @@ describe('useDomainData · 防抖解析（T-P1-05）', () => {
     expect(result.current.parsedData.domains).toEqual([]);
     expect(result.current.stats.domainCount).toBe(0);
     expect(result.current.isLoading).toBe(false);
-    // 远端与同源回退均失败：各尝试一次
+    // 默认内置源即同源 /domains.txt：仅尝试一次，不再重复回退
     expect(fetchWithCacheMock).toHaveBeenCalledWith('/domains.txt');
+    expect(fetchWithCacheMock).toHaveBeenCalledTimes(1);
     unmount();
   });
 

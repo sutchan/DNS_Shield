@@ -91,6 +91,27 @@ describe('useUrlManager · URL 校验与增删', () => {
     unmount();
   });
 
+  it('同源相对路径（默认内置 /domains.txt）可入列，协议相对 //host 仍被拒绝', () => {
+    const { result, showToast, unmount } = setup();
+    act(() => {
+      result.current.setUrlInput('/domains.txt');
+    });
+    act(() => {
+      result.current.addUrl();
+    });
+    expect(result.current.urls).toEqual(['/domains.txt']);
+
+    act(() => {
+      result.current.setUrlInput('//evil.example.com/list.txt');
+    });
+    act(() => {
+      result.current.addUrl();
+    });
+    expect(showToast).toHaveBeenCalledWith('invalidUrl');
+    expect(result.current.urls).toEqual(['/domains.txt']);
+    unmount();
+  });
+
   it('sortUrls 按字典序排序并提示 urlsSorted', () => {
     const { result, showToast, unmount } = setup();
     act(() => {

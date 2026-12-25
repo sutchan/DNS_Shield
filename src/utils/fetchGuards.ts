@@ -1,4 +1,4 @@
-// src/utils/fetchGuards.ts v3.22.0
+// src/utils/fetchGuards.ts v3.23.23
 // 出站 fetch 护栏（T-AUD-L02 / T-AUD-M02 共用）：
 //   - 体积上限：响应体超 MAX_FETCH_BYTES 即拒绝，避免恶意/失控上游耗尽内存。
 //   - 重定向校验：仅允许 https 且落在允许 host 集合内的跳转，防止 SSRF / 出站 host 伪造。
@@ -8,6 +8,12 @@
 export const MAX_FETCH_BYTES = 32 * 1024 * 1024;
 /** 最大重定向跳数 */
 export const MAX_REDIRECTS = 5;
+
+/** 判定是否为同源静态相对路径（以单个 '/' 开头；排除 '//host' 协议相对 URL）。
+ *  仅用于浏览器端同源读取站点自带文件（如 /domains.txt）；服务端出站仍走 host 白名单。 */
+export function isSameOriginPath(rawUrl: string): boolean {
+  return rawUrl.startsWith('/') && !rawUrl.startsWith('//');
+}
 
 /** 判定 URL 是否允许出站：协议必须 https，host 必须在白名单内（大小写不敏感）。
  *  host 白名单为空时表示「不限制 host」，仍强制 https。 */

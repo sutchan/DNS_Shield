@@ -51,6 +51,14 @@ describe('fetchFromUrl 安全与健壮性', () => {
     await expect(fetchFromUrl('javascript:alert(1)')).rejects.toThrow(/无效的 URL/);
   });
 
+  it('允许同源相对路径 /domains.txt，拒绝协议相对 //host', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(makeStreamResponse(12));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(fetchFromUrl('/domains.txt')).resolves.toHaveLength(12);
+    expect(fetchMock).toHaveBeenCalledWith('/domains.txt', expect.anything());
+    await expect(fetchFromUrl('//evil.example.com/x.txt')).rejects.toThrow(/无效的 URL/);
+  });
+
   it('正常读取小体积响应', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeStreamResponse(50)));
     const text = await fetchFromUrl('https://example.com/list.txt');

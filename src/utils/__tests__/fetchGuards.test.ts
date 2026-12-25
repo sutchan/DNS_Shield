@@ -2,10 +2,21 @@
 // 出站 fetch 护栏纯函数回归（T-AUD-L02 / T-AUD-M02）。
 import { describe, it, expect } from 'vitest';
 import {
-  MAX_FETCH_BYTES, MAX_REDIRECTS, isAllowedFetchUrl, parseContentLength, exceedsSizeLimit, isAllowedRedirect,
+  MAX_FETCH_BYTES, MAX_REDIRECTS, isAllowedFetchUrl, isSameOriginPath,
+  parseContentLength, exceedsSizeLimit, isAllowedRedirect,
 } from '../fetchGuards';
 
 const HOSTS = new Set(['raw.githubusercontent.com', 'easylist.to']);
+
+describe('isSameOriginPath', () => {
+  it('仅放行单个 / 开头的同源路径', () => {
+    expect(isSameOriginPath('/domains.txt')).toBe(true);
+    expect(isSameOriginPath('/sub/domains.txt')).toBe(true);
+    expect(isSameOriginPath('//evil.example.com/domains.txt')).toBe(false);
+    expect(isSameOriginPath('https://example.com/domains.txt')).toBe(false);
+    expect(isSameOriginPath('domains.txt')).toBe(false);
+  });
+});
 
 describe('isAllowedFetchUrl', () => {
   it('允许 https 且 host 在白名单内（大小写不敏感）', () => {

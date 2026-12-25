@@ -1,12 +1,16 @@
-// src/hooks/useUrlManager.ts v3.22.14
+// src/hooks/useUrlManager.ts v3.23.23
 import { useState, useCallback } from 'react';
 import { fetchFromUrls, type FetchUrlsResult } from '../browser/fileUtils';
 import { fetchWithCache } from '../utils/cachedFetch';
 import { generateLineNumbers } from './useLineNumbers';
 import { config, presetMirrors, type PresetName } from '../config/index';
 import { ALLOWED_FETCH_HOSTS } from '../config/fetchHosts';
-import { isAllowedFetchUrl } from '../utils/fetchGuards';
+import { isAllowedFetchUrl, isSameOriginPath } from '../utils/fetchGuards';
 import { useLoading } from './useLoading';
+
+// 客户端可请求的 URL：同源相对路径（内置 /domains.txt）或 https host 白名单
+const isAllowedClientUrl = (url: string): boolean =>
+  isSameOriginPath(url) || isAllowedFetchUrl(url, ALLOWED_FETCH_HOSTS);
 
 export const useUrlManager = (
   setSourceInput: (value: string) => void,
@@ -30,7 +34,7 @@ export const useUrlManager = (
     }
     // T-AUD-M02：自定义 URL 复用服务端聚合脚本同一套 host 白名单判定，
     // 非 https 或不在白名单内的 host 一律拒绝，并复用既有 invalidUrl 提示。
-    if (!isAllowedFetchUrl(url, ALLOWED_FETCH_HOSTS)) {
+    if (!isAllowedClientUrl(url)) {
       showToast('invalidUrl');
       return { isValid: false };
     }
@@ -119,7 +123,7 @@ export const useUrlManager = (
 
   // 获取全部 URLs（仅处理有效的 HTTP/HTTPS URLs）
   const fetchAllUrls = useCallback(async () => {
-    const validUrls = urls.filter(url => isAllowedFetchUrl(url, ALLOWED_FETCH_HOSTS));
+    const validUrls = urls.filter(isAllowedClientUrl);
 
     if (validUrls.length === 0) {
       showToast('invalidUrl');
