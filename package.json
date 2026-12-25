@@ -1,6 +1,6 @@
 {
   "name": "dns-shield",
-  "version": "3.23.26",
+  "version": "3.23.27",
   "private": true,
   "allowScripts": {
     "esbuild@0.28.2": true
@@ -18,6 +18,7 @@
     "verify:local": "node scripts/checks/verify-local.mjs",
     "check:locales": "node scripts/checks/check-locales.mjs",
     "check:container-ids": "node scripts/checks/check-container-ids.mjs",
+    "check:prototype-ids": "node scripts/checks/check-prototype-ids.mjs",
     "check:category-index": "node scripts/checks/check-category-index.mjs",
     "check:online": "node scripts/checks/check-online-consistency.mjs",
     "check:task-drift": "node scripts/checks/check-task-drift.mjs",

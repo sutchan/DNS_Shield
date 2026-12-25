@@ -5,7 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.26 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.27 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.27] - 2026-12-25
+
+### Added
+- 新增原型语义化 id 只读门禁 `scripts/checks/check-prototype-ids.mjs`（`npm run check:prototype-ids`，接入 CI lint job）：校验 `archive/prototype/dashboard.html` 的 194 个 id 无重复、均为 kebab-case，9 个 `for` 与 6 个 `aria-labelledby` 共 15 处引用均指向已存在 id；支持 `--file <path>` 指定待检文件
+
+### Docs
+- 同步 `docs/SPEC.md` §4.4 与目录树、`PROMPT.md` 验收命令、`docs/tasks.md` 实时指标与当前状态速览；升级至 v3.23.27 并同步 12 处版本展示位与 12 格式产物头
 
 ## [3.23.26] - 2026-12-25
 

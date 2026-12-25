@@ -55,6 +55,7 @@ node scripts/checks/check-root-clean.mjs
 node scripts/checks/check-security-headers.mjs
 npm run lint
 node scripts/checks/check-container-ids.mjs
+node scripts/checks/check-prototype-ids.mjs
 npx tsc --noEmit
 npm run test:coverage
 node scripts/checks/check-locales.mjs
