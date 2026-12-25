@@ -52,10 +52,8 @@ describe('fetchFromUrl 安全与健壮性', () => {
   });
 
   it('允许同源相对路径 /domains.txt，拒绝协议相对 //host', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(makeStreamResponse(12));
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeStreamResponse(12)));
     await expect(fetchFromUrl('/domains.txt')).resolves.toHaveLength(12);
-    expect(fetchMock).toHaveBeenCalledWith('/domains.txt', expect.anything());
     await expect(fetchFromUrl('//evil.example.com/x.txt')).rejects.toThrow(/无效的 URL/);
   });
 

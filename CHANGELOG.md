@@ -5,7 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.22 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.23 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.23] - 2026-12-25
+
+### Fixed
+- 修复「内置数据」默认来源错误：`src/config/index.ts` 的 `PRESET_MIRRORS.builtin` 与 `config.domainsUrl` 默认由外部 GitHub raw / jsdelivr 镜像改为站点自带 `public/domains.txt` 的同源路径 `/domains.txt`（`SAME_ORIGIN_DOMAINS_URL`），`NEXT_PUBLIC_DOMAINS_URL` / `NEXT_PUBLIC_PRESET_BUILTIN` 仍可覆写
+- `useDomainData.sources.ts`：默认内置源即 `/domains.txt` 时不再重复回退拉取同一地址；仅环境变量覆写外部源时保留「外部源失败/空白回退同源」行为
+- URL 校验/抓取放行同源相对路径（`isSameOriginPath` 抽取至 `fetchGuards`，`useUrlManager`、`domainFetch`、`fileUtils` 共用），默认 URL 输入 `/domains.txt` 可直接获取/添加；协议相对 `//host` 与白名单外地址仍被拒绝
+
+### Docs
+- 同步 `docs/SPEC.md` §1/§4.1/§9.3、`docs/03-modules.md`、`.env.example`、`DEPLOYMENT.md`、`docs/README.md`、`docs/01-overview.md`、`docs/05-user-guide.md`、`docs/06-faq-troubleshooting.md`、`README.md`、`README.en.md` 的内置数据说明
+- 升级至 v3.23.23 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.22] - 2026-12-25
 

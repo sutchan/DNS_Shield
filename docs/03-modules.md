@@ -35,16 +35,16 @@
 ### 2.1 输入来源与优先级
 
 1. **本地草稿**：存在 IndexedDB / localStorage 的用户编辑内容，优先级最高。
-2. **预设清单**：`public/domains.txt`（唯一事实来源），远端拉取失败时回退同源静态文件。
-3. **URL 导入**：用户提供的 http/https URL，单响应 10MB、批量 50MB、每批最多 5 个 URL。
+2. **预设清单**：内置数据即站点自带的 `public/domains.txt`（同源 `/domains.txt`），默认直接同源加载；仅当 `NEXT_PUBLIC_DOMAINS_URL` 覆写为外部源时走「外部源优先、同源兜底」。
+3. **URL 导入**：用户提供的 http/https URL 或同源相对路径（如 `/domains.txt`），单响应 10MB、批量 50MB、每批最多 5 个 URL。
 4. **手动粘贴**：`source-editor` 输入框，支持与预设合并或替换。
 
 ```mermaid
 flowchart TD
     S["loadDomainData"] --> D{"存在草稿?"}
     D -- 是 --> R["恢复草稿"]
-    D -- 否 --> U["拉取远端清单"]
-    U -- 失败 --> L["同源 domains.txt 兜底"]
+    D -- 否 --> U["加载数据源（默认同源 /domains.txt）"]
+    U -- "外部源覆写失败" --> L["同源 /domains.txt 兜底"]
     U -- 成功 --> P["解析为域名条目"]
     L --> P
     R --> P
@@ -148,7 +148,7 @@ flowchart LR
     I -- 否 --> L["写入 localStorage"]
     A --> R["刷新后恢复草稿"]
     L --> R
-    R --> G["覆盖远端预设清单"]
+    R --> G["覆盖内置预设清单"]
 ```
 
 ## 8. M7 规则测试器

@@ -57,7 +57,7 @@
 | 解析 | 把任意格式输入转为统一域名条目的过程 | `parseDomainLine` / `parser.ts` |
 | Worker 分片 | 大输入按行边界切分后由 Web Worker 并行解析 | `useWorkerPool.ts` / `parseShard.worker.ts` |
 | 单飞 | 相同输入复用同一解析任务，避免重复派发 | `useWorkerPool.ts` 内容键 |
-| 草稿 | 用户本地未导出的编辑内容，优先于远端清单 | `src/hooks/useAutosave.ts` |
+| 草稿 | 用户本地未导出的编辑内容，优先于内置/远端清单 | `src/hooks/useAutosave.ts` |
 | 端点 | 本项目仅指真实存在的 HTTP 路由（见 [04 API](./04-api.md)），不含 `robots.txt` 中的声明性 `/api/` | `src/app/**/route.ts` |
 | 冻结快照 | `archive/prototype/`、`archive/AUDIT-REPORT-v3.19.0.md`、`archive/STRUCTURE-REVIEW.md` 等按当时状态留档，不回填当前指标 | 各文档头部「冻结快照声明」 |
 

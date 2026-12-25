@@ -43,7 +43,7 @@
 
 ### Q7：草稿会上传到服务器吗？
 
-不会。草稿 30 秒自动保存到浏览器本地 IndexedDB（失败回退 localStorage），刷新后恢复且优先于远端预设清单；只有用户主动清空才会删除。本站没有接收清单的上传接口。
+不会。草稿 30 秒自动保存到浏览器本地 IndexedDB（失败回退 localStorage），刷新后恢复且优先于内置/远端预设清单；只有用户主动清空才会删除。本站没有接收清单的上传接口。
 
 ### Q8：支持多少语言？如何切换？
 
@@ -120,7 +120,7 @@ flowchart TD
 | `AppProvider value` | 已用 `useMemo` 稳定，消费者不再全量重渲染 | [tasks-done.md](./tasks-done.md) |
 | Node / npm 约束 | `.npmrc` 已启用 `engine-strict=true`；Node ≥24.15.0 / npm ≥11 已完成实机验证 | [tasks-done T-COMPAT-01](./tasks-done.md) |
 | 域名计数 | `public/domains.txt` 当前 877 条（黑名单 645 + 白名单 232，从 `316bebb` 恢复后实算）；旧值 127188 / 644 已失效，以 `node scripts/generators/count-domains.mjs` 为准 | [tasks.md](./tasks.md) 实时指标 |
-| 测试规模 | 实测 67 套件 / 433 用例全绿（2026-12-25 `vitest run --pool=vmForks`） | [tasks.md](./tasks.md) 实时指标 |
+| 测试规模 | 实测 67 套件 / 439 用例全绿（2026-12-25 `vitest run --pool=vmForks`） | [tasks.md](./tasks.md) 实时指标 |
 
 ## 3. 仍未解决的问题
 
