@@ -50,6 +50,14 @@ describe('isValidIp', () => {
     expect(isValidIp('::')).toBe(true);
   });
 
+  // v3.23.26：`::` 紧跟 IPv4 与精确 6 组 + IPv4 的地址都必须判为合法
+  it('接受 :: 紧邻内嵌 IPv4 与 8 组边界形式', () => {
+    expect(isValidIp('::192.0.2.1')).toBe(true);
+    expect(isValidIp('1:2:3:4:5:6:1.2.3.4')).toBe(true);
+    expect(isValidIp('1:2:3:4:5:6:7:1.2.3.4')).toBe(false);
+    expect(isValidIp(':192.0.2.1')).toBe(false);
+  });
+
   it('拒绝组数超限、多个 :: 与非法内嵌 IPv4', () => {
     expect(isValidIp('1:2:3:4:5:6:7:8:9')).toBe(false);
     expect(isValidIp('1::2::3')).toBe(false);

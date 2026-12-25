@@ -1,0 +1,111 @@
+/* src/styles/settings.css v3.23.26 — 设置弹窗（居中模态）、选项卡片网格与格式开关
+   自 v3.23.26 由 output.css 拆出（原文件超 200 行）；输出面板工具栏/读数带留在 output.css。 */
+
+/* ============================================
+   Settings Panel（居中弹窗）
+   ============================================ */
+.settings-modal {
+  @apply fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 overflow-y-auto;
+  background: hsl(var(--overlay) / 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.settings-dialog {
+  @apply relative w-full max-w-[600px] mt-12 sm:mt-16 rounded-2xl border border-border bg-card;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  box-shadow: 0 24px 48px -16px hsl(var(--shadow-panel) / 0.45);
+}
+
+.settings-dialog-header {
+  @apply flex items-center justify-between px-5 py-3.5 border-b border-border sticky top-0 bg-card z-10;
+}
+
+.settings-dialog-title {
+  @apply text-sm font-semibold text-foreground;
+}
+
+.settings-close {
+  @apply inline-flex items-center justify-center h-8 w-8 rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+}
+
+.settings-inner {
+  @apply p-4 sm:p-5;
+}
+
+.settings-group {
+  @apply flex flex-col gap-2.5 pt-4 mt-4 border-t border-border first:border-t-0 first:pt-0 first:mt-0;
+}
+
+.settings-group-title {
+  @apply text-[0.8125rem] font-semibold text-muted-foreground;
+}
+
+.theme-seg-btn {
+  @apply inline-flex items-center gap-1.5 h-9 px-3 rounded-md text-sm border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+}
+
+.theme-seg-btn.active {
+  @apply bg-primary text-primary-foreground border-primary font-medium;
+}
+
+.settings-language-select {
+  @apply w-full h-10 rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/50;
+}
+
+/* 生成选项卡片 checkbox 网格（2 列） */
+.opt-grid {
+  @apply grid grid-cols-2 gap-2.5 mt-2;
+}
+
+.opt-card {
+  @apply inline-flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-sm cursor-pointer select-none transition-colors;
+}
+
+.opt-card:hover {
+  @apply border-primary/40 bg-accent/40;
+}
+
+.opt-card:has(input[data-state="checked"]) {
+  @apply border-primary;
+  background: hsl(var(--primary) / 0.08);
+}
+
+.opt-card-wide {
+  grid-column: 1 / -1;
+}
+
+.opt-card-inline {
+  @apply mb-2.5;
+}
+
+.opt-card-label {
+  @apply text-sm text-foreground;
+}
+
+/* 输出规则类型：12 个格式等宽 3 列（≤480px 回落 2 列） */
+.fmt-grid {
+  @apply grid grid-cols-3 gap-2 mt-1;
+}
+
+.fmt-box {
+  @apply inline-flex items-center justify-center px-2 py-2.5 rounded-md border border-border bg-card text-xs font-medium text-muted-foreground cursor-pointer select-none transition-colors;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fmt-box:hover {
+  @apply border-primary/40 bg-accent/40 text-accent-foreground;
+}
+
+.fmt-box.on {
+  @apply border-primary bg-primary text-primary-foreground font-semibold;
+}
+
+@media (max-width: 480px) {
+  .fmt-grid {
+    @apply grid-cols-2;
+  }
+}

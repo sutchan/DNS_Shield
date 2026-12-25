@@ -67,7 +67,7 @@ DNS Shield 解决三个具体问题：
 | `src/workers/` | 后台解析 | `parseShard.worker.ts`、`ruleProcessor.worker.ts` |
 | `src/config/` `src/types/` | 配置、站点事实与类型契约 | `config/index.ts`、`seo-content.ts`、`site.ts`、`languages.ts`、`types/formats.ts` |
 | `src/context/` `src/locales/` | 全局 Context 与 16 语翻译 | `AppContext.tsx`、`locales/zh-cn.json`（回退基准） |
-| `src/app/globals.css` / `src/styles/` | 全局样式入口与按职责拆分的 8 个样式模块 | `src/app/globals.css`（Tailwind 指令与 design tokens）、`src/styles/layout.css`、`hero.css`、`output.css`、`seo.css` 等 |
+| `src/app/globals.css` / `src/styles/` | 全局样式入口与按职责拆分的 11 个样式模块 | `src/app/globals.css`（Tailwind 指令与基础层）、`src/styles/tokens.css`（design tokens）、`layout.css`、`hero.css`、`input.css`、`editor.css`、`output.css`、`settings.css`、`seo.css` 等 |
 | `src/test-utils/` | 测试装置 | `renderHook.ts`、`domainDataTestKit.ts` 等 |
 | `scripts/` | 数据派生与文档校验 | `gen-format-files.mjs`、`sync-facts.mjs`、`check-locales.mjs` |
 
@@ -122,4 +122,4 @@ flowchart TB
 - `public/category-index.txt` 已纳入 aggregate / release / CI 清单，线上分类筛选的 404 降级风险已消除（T-REL-01 已归档）。
 - 生产 CSP 的 `script-src` 仍包含 `'unsafe-inline'`（首屏内联脚本所需），Trusted Types 未启用；评估结论为「暂不启用，待 staging + Report-Only 条件」，证据见 [CSP 评估](./05-security-assessment-csp.md)（T-SEC-01 / O-08 已归档）。
 - `parser.ts` / `sortDedupe.ts` 均已改用 `iterateLines.ts` 逐行迭代，`parseAggregate.ts` 的分片改为换行边界扫描且 `push(...arr)` 已改逐项 push；50MB 基准实测峰值约 1.0× 文本（阈值 1.5×），已纳入 `npm run benchmark:large`（T-PERF-01 / O-01 已归档）。
-- 测试实测 **67 套件 / 439 用例全绿**（2026-12-25 `vitest run --pool=vmForks` 实跑），旧记录 67/433、66/426、66/425、65/422、65/423、61/381、59/376、57/364、54/349 均为历史快照。
+- 测试实测 **68 套件 / 446 用例全绿**（2026-12-25 `vitest run --pool=vmForks` 实跑），旧记录 67/439、67/433、66/426、66/425、65/422、65/423、61/381、59/376、57/364、54/349 均为历史快照。

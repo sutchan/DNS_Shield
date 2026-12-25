@@ -5,7 +5,24 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.25 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.26 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.26] - 2026-12-25
+
+### Fixed
+- IPv6 校验修正：压缩形式紧邻内嵌 IPv4（如 `::192.0.2.1`）此前会残留悬空 `:` 被误判非法，现按 `:0:0` 补足组数后与 8 组边界一致校验（`domainPrimitives.ts`）
+- 响应体积护栏补漏：无 body 的响应分支在 `content-length` 缺失或伪造时绕过 10MB 上限，现将声明长度（缺失/非法回退 0）与解码后正文长度统一走 `exceedsSizeLimit`（`fileUtils.ts`，新增 `fileUtilsSizeGuard.test.ts` 3 用例）
+- Pi-hole 路由器脚本 `curl` 改为 `curl -fsS -m 30`，HTTP 错误不再静默写出坏文件（`scriptGenerator.ts`）
+- `OutputPanel.tsx` `ruleLines` 缩进修正
+
+### Changed
+- 样式拆分全部超 200 行源文件：`globals.css` 只留 Tailwind 指令与基础层，设计令牌移入 `src/styles/tokens.css`（未分层），编辑器/预览样式移入 `src/styles/editor.css`，设置弹窗样式移入 `src/styles/settings.css`；`src/styles/` 共 11 个模块 + `globals.css`，`layout.tsx` 按级联顺序导入
+- 大文本预览性能优化：新增 `src/utils/lineSlice.ts`（行偏移表 + 按需行切片），`OutputPreview.tsx` 虚拟滚动模式不再对全量文本 `split('\\n')`，仅切片可视行
+- 原型 `archive/prototype/dashboard.html` 补齐语义化 kebab-case id（新增约 115 个，含表单控件 `for` 关联、状态屏、弹窗、移动工具栏、页脚链接），无重复与 camelCase
+- 全量测试扩充至 **68 套件 / 446 用例**
+
+### Docs
+- 同步 `docs/SPEC.md` 样式/工具目录说明、`docs/01-overview.md`、`docs/06-faq-troubleshooting.md`、`docs/07-improvements.md`、`README.md` / `README.en.md` 模块数与测试计数；升级至 v3.23.26 并同步 12 处版本展示位与 12 格式产物头
 
 ## [3.23.25] - 2026-12-25
 

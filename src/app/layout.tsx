@@ -1,15 +1,20 @@
-// src/app/layout.tsx v3.23.13
+// src/app/layout.tsx v3.23.26
 // 字体策略：不使用 next/font/google。构建期它会请求 fonts.googleapis.com，
 // EdgeOne / CI 等离线构建环境取不到 CSS 时，next/font loader 会抛 TypeError
-// 导致 next build 失败；字体统一由 globals.css 的系统字体栈提供。
+// 导致 next build 失败；字体统一由 src/styles/tokens.css 的系统字体栈提供。
 import type { ReactNode } from 'react';
-// 全局样式：globals.css 提供 Tailwind 指令与基础层 token，其余样式按职责拆分到
-// src/styles/*.css。导入顺序即级联顺序，须与拆分前的 globals.css 保持一致。
+// 全局样式：tokens.css 提供 design tokens（未分层，globals.css 之前加载），
+// globals.css 提供 Tailwind 指令与基础层，其余样式按职责拆分到 src/styles/*.css。
+// 导入顺序即级联顺序：layout → stats → input（URL/预设/分类）→ editor（编辑器/预览）
+// → output（工具栏/读数带）→ settings（设置弹窗）→ footer → feedback → hero → seo。
+import '../styles/tokens.css';
 import './globals.css';
 import '../styles/layout.css';
 import '../styles/stats.css';
 import '../styles/input.css';
+import '../styles/editor.css';
 import '../styles/output.css';
+import '../styles/settings.css';
 import '../styles/footer.css';
 import '../styles/feedback.css';
 import '../styles/hero.css';

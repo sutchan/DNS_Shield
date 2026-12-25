@@ -34,6 +34,8 @@ describe('scriptGenerator', () => {
     const script = generateRouterScript({ ruleUrl: testUrl, target: 'pihole' });
     expect(script).toContain('/etc/pihole/custom.list');
     expect(script).toContain('pihole restartdns reload');
+    // v3.23.26：下载失败必须由 curl 以非零码中止并给出错误，不再静默继续
+    expect(script).toContain('curl -fsS');
   });
 
   // T-AUD-H03：脚本以 root 覆盖 dnsmasq 配置，任何 TLS 校验降级都属高危回归

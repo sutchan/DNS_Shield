@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-25（与 package.json v3.23.25 对齐） · 文档集版本：v3.23.17
+> 最后审查：2026-12-25（与 package.json v3.23.26 对齐） · 文档集版本：v3.23.17
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.25 |
+| 当前版本 | v3.23.26 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -125,7 +125,7 @@ dns-shield/
 │   │   ├── page.tsx                # 主页面入口
 │   │   ├── about/page.tsx          # 独立「关于 / FAQ」事实页（v3.20.0，Server Component 预渲染）
 │   │   ├── Home.tsx                # 主组件（组合各业务组件与 hook）
-│   │   ├── globals.css             # 全局样式入口（Tailwind 指令 + 基础层 design tokens）
+│   │   ├── globals.css             # 全局样式入口（Tailwind 指令 + 基础层；设计令牌在 styles/tokens.css）
 │   │   ├── layout.tsx              # 根布局（Metadata + SEO + 安全头部接入，按序导入 src/styles/*.css）
 │   │   ├── robots.ts               # 自动生成 robots.txt（含 sitemap 索引与 AI 爬虫白名单）
 │   │   ├── sitemap.ts              # 自动生成 sitemap.xml（首页 + /about/ 两条真实路由）
@@ -209,11 +209,14 @@ dns-shield/
 │   │   ├── hi.json, id.json, it.json, nl.json
 │   │   ├── pl.json, ru.json, sv.json, th.json
 │   │   ├── tr.json, vi.json, zh-cn.json, zh-tw.json
-│   ├── styles/                     # 设计系统样式模块（v3.13.6 由 globals.css 按职责拆分）
+│   ├── styles/                     # 设计系统样式模块（11 个，按职责拆分）
+│   │   ├── tokens.css              # design tokens（:root 浅色 / .dark 深色，未分层）
 │   │   ├── layout.css              # 布局骨架与面板容器
 │   │   ├── stats.css               # 统计胶囊与 Worker 进度条
-│   │   ├── input.css               # URL 导入区 / 编辑器 / 预览 / 预设标签
-│   │   ├── output.css              # 输出面板与设置弹窗
+│   │   ├── input.css               # URL 导入区 / 预设标签 / 分类筛选
+│   │   ├── editor.css              # 输入编辑器 / 预览空态与操作按钮
+│   │   ├── output.css              # 输出面板工具栏与产物读数带
+│   │   ├── settings.css            # 设置弹窗 / 主题分段 / 格式栅格
 │   │   ├── footer.css              # 页脚与使用指南
 │   │   ├── feedback.css            # 加载态 / 弹窗 / 可访问性工具类
 │   │   ├── hero.css                # Hero/FlowViz / 预览统计 / 动效降级
@@ -251,6 +254,7 @@ dns-shield/
 │       ├── httpCache.ts / cachedFetch.ts # ETag 条件请求 + 离线缓存
 │       ├── logger.ts              # 生产日志收敛（T-P0-03）
 │       ├── lineCount.ts           # 非分配换行计数（T-P1-08）
+│       ├── lineSlice.ts           # 行偏移表与按需行切片（虚拟预览，v3.23.26）
 │       ├── domainPrimitives.ts     # 原始域名/IP 类型原语
 │       └── __tests__/              # 纯逻辑单测与 largeInput.bench.ts
 ├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约，npm run check:a11y）
@@ -361,7 +365,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.25 |
+| 版本号 | 3.23.26 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |

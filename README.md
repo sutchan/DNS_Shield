@@ -6,7 +6,7 @@
 
 > 最后审查：2026-12-25（与 package.json v3.23.17 对齐）
 
-[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.25-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.26-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 基于 DNS 的广告过滤规则库：在路由器或 DNS 服务上配置一次，即可为全屋设备拦截广告与追踪域名。既支持从统一域名数据源**生成** 12 种格式规则，也支持把已有清单在**常见格式之间互相转换**。
 
@@ -116,7 +116,7 @@
 - `src/components/` — 业务组件；`ui/` 为 shadcn 基础组件
 - `src/hooks/` `src/utils/` `src/workers/` — 状态逻辑、纯函数与 Web Worker（含 Vitest 单测）
 - `src/locales/` — 16 种语言翻译（`zh-cn` 为缺失键回退基准）
-- `src/styles/` — 设计系统样式（按职责拆分）
+- `src/styles/` — 设计系统样式（11 个模块，按职责拆分；设计令牌见 `tokens.css`）
 - `src/config/` `src/types/` `src/context/` — 默认设置 / 站点事实 / 类型 / 全局 Context
 - `src/test-utils/` — Vitest 共享测试装置
 
@@ -129,7 +129,7 @@ npm install          # 安装依赖
 npm run dev              # 开发模式（http://localhost:3000）
 npm run build            # 生产构建（standalone 输出）
 npm run lint             # ESLint 检查（ESLint 9 flat config，`eslint .`）
-npm run test             # Vitest 单元测试（67 套件 / 439 用例）
+npm run test             # Vitest 单元测试（68 套件 / 446 用例）
 npm run test:coverage    # 覆盖率报告（门槛 80/75/85/80）
 ```
 
@@ -192,4 +192,4 @@ MIT License
 
 ## 版本
 
-当前版本：v3.23.25，完整变更见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：v3.23.26，完整变更见 [CHANGELOG.md](CHANGELOG.md)。

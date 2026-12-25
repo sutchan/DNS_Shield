@@ -156,23 +156,23 @@
   </style>
 </head>
 <body id="app-body">
-  <a class="skip" href="#main-content">跳到主要内容</a>
+  <a class="skip" id="skip-link" href="#main-content">跳到主要内容</a>
 
   <header class="app-header" id="app-header">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">DS</span><span>DNS Shield</span></div>
-    <span class="badge">v3.22.2</span>
-    <div class="header-spacer"></div>
+    <div class="brand" id="header-brand"><span class="brand-mark" id="brand-mark" aria-hidden="true">DS</span><span id="brand-name">DNS Shield</span></div>
+    <span class="badge" id="header-version-badge">v3.22.2</span>
+    <div class="header-spacer" id="header-spacer"></div>
     <!-- v3.22.2：顶栏仅 Share / Settings 两个入口；主题与语言已迁入设置弹窗 -->
     <button class="icon-btn" id="share-btn" aria-label="分享" onclick="toast('链接已复制')">↗</button>
     <button class="icon-btn" id="settings-btn" aria-label="设置" onclick="openDlg('settings-modal')">⚙</button>
   </header>
 
   <!-- 原型专属界面切换器（非产品 UI） -->
-  <nav class="screen-switch" aria-label="原型界面导航">
-    <button data-screen="desktop" data-active="true" onclick="showScreen('desktop')">桌面 · 生成器</button>
-    <button data-screen="mobile" onclick="showScreen('mobile')">移动端</button>
-    <button data-screen="about" onclick="showScreen('about')">关于 / FAQ</button>
-    <button data-screen="states" onclick="showScreen('states')">状态页</button>
+  <nav class="screen-switch" id="prototype-screen-switch" aria-label="原型界面导航">
+    <button id="screen-switch-desktop" data-screen="desktop" data-active="true" onclick="showScreen('desktop')">桌面 · 生成器</button>
+    <button id="screen-switch-mobile" data-screen="mobile" onclick="showScreen('mobile')">移动端</button>
+    <button id="screen-switch-about" data-screen="about" onclick="showScreen('about')">关于 / FAQ</button>
+    <button id="screen-switch-states" data-screen="states" onclick="showScreen('states')">状态页</button>
   </nav>
 
   <main id="main-content" class="shell">
@@ -180,13 +180,13 @@
     <section class="screen" data-screen="desktop" data-active="true" id="screen-desktop">
       <div class="hero" id="hero">
         <h1 id="hero-title">把域名清单，变成路由器能读懂的规则</h1>
-        <p>本地解析、12 种格式、实时预览。域名清单不会离开你的浏览器。</p>
+        <p id="hero-desc">本地解析、12 种格式、实时预览。域名清单不会离开你的浏览器。</p>
         <ol class="steps" id="howto" aria-label="使用步骤">
-          <li class="step"><span class="step-n">1</span>粘贴或导入域名</li>
-          <li class="step"><span class="step-n">2</span>选择目标格式</li>
-          <li class="step"><span class="step-n">3</span>复制或下载规则</li>
+          <li class="step" id="usage-step-1"><span class="step-n">1</span>粘贴或导入域名</li>
+          <li class="step" id="usage-step-2"><span class="step-n">2</span>选择目标格式</li>
+          <li class="step" id="usage-step-3"><span class="step-n">3</span>复制或下载规则</li>
         </ol>
-        <div class="cta-row">
+        <div class="cta-row" id="hero-cta-row">
           <button class="btn btn-primary" id="cta-start" onclick="document.getElementById('source-editor').focus()">开始生成</button>
           <button class="btn" id="cta-settings" onclick="openDlg('settings-modal')">设置格式</button>
         </div>
@@ -195,19 +195,19 @@
       <div class="pipeline" id="pipeline">
         <!-- 左：源 -->
         <section class="panel" id="input-panel" aria-labelledby="input-title">
-          <div class="panel-head"><h2 id="input-title">域名来源</h2><button class="btn" id="toggle-url-section-btn" onclick="toast('URL 区域已切换')">URL</button></div>
+          <div class="panel-head" id="input-panel-head"><h2 id="input-title">域名来源</h2><button class="btn" id="toggle-url-section-btn" onclick="toast('URL 区域已切换')">URL</button></div>
           <div class="stats-bar" id="stats-bar">
-            <span><i class="stat-dot"></i>黑名单 <strong id="stat-domains">127,188</strong></span>
-            <span><i class="stat-dot wl"></i>白名单 <strong>0</strong></span>
-            <span><i class="stat-dot ip"></i>改道 <strong>0</strong></span>
+            <span><i class="stat-dot" aria-hidden="true"></i>黑名单 <strong id="stat-domains">127,188</strong></span>
+            <span><i class="stat-dot wl" aria-hidden="true"></i>白名单 <strong id="stat-whitelist">0</strong></span>
+            <span><i class="stat-dot ip" aria-hidden="true"></i>改道 <strong id="stat-custom-dns">0</strong></span>
           </div>
-          <div class="toolbar">
+          <div class="toolbar" id="input-toolbar">
             <button class="btn" id="parse-btn">解析</button>
             <button class="btn" id="sort-btn">排序</button>
             <button class="btn" id="dedupe-btn">去重</button>
             <button class="btn" id="clear-btn">清空</button>
           </div>
-          <div class="editor-grid">
+          <div class="editor-grid" id="input-editor-grid">
             <div class="line-numbers" id="editor-line-numbers" aria-hidden="true">1
 2
 3
@@ -224,30 +224,30 @@ tracker.example.net
             <button class="btn" id="fetch-url-btn" onclick="toast('正在抓取订阅…')">抓取</button>
           </div>
           <div class="presets" id="preset-section" aria-label="预设源">
-            <button class="chip" data-active="true">内置清单</button>
-            <button class="chip">AdGuard</button><button class="chip">EasyList</button><button class="chip">NeoHosts</button>
+            <button class="chip" id="preset-builtin" data-active="true">内置清单</button>
+            <button class="chip" id="preset-adguard">AdGuard</button><button class="chip" id="preset-easylist">EasyList</button><button class="chip" id="preset-neohosts">NeoHosts</button>
           </div>
           <div class="filter" id="category-filter" aria-label="按上游来源筛选">
-            <button class="chip" data-active="true">全部来源</button>
-            <button class="chip">广告</button><button class="chip">追踪</button><button class="chip">恶意</button>
+            <button class="chip" id="category-chip-all" data-active="true">全部来源</button>
+            <button class="chip" id="category-chip-ads">广告</button><button class="chip" id="category-chip-tracking">追踪</button><button class="chip" id="category-chip-malware">恶意</button>
           </div>
         </section>
 
         <!-- 右：产物 -->
         <section class="panel" id="output-panel" aria-labelledby="output-title">
-          <div class="panel-head">
+          <div class="panel-head" id="output-panel-head">
             <h2 id="output-title">规则预览</h2>
             <div class="format-controls" id="output-format-controls">
               <button class="select-btn" id="output-format-select-btn" onclick="openDlg('format-menu')"><span id="current-format-label">dnsmasq.conf</span><span aria-hidden="true">▾</span></button>
             </div>
           </div>
           <div class="preview-stats" id="preview-stats">
-            <span class="preview-stat">当前格式 <strong id="preview-format">dnsmasq</strong></span>
-            <span class="preview-stat">规则行数 <strong id="preview-lines">127,188</strong></span>
-            <span class="preview-stat">域名总数 <strong>127,188</strong></span>
-            <span class="preview-stat">可见格式 <strong>12</strong></span>
+            <span class="preview-stat" id="preview-stat-format">当前格式 <strong id="preview-format">dnsmasq</strong></span>
+            <span class="preview-stat" id="preview-stat-lines">规则行数 <strong id="preview-lines">127,188</strong></span>
+            <span class="preview-stat" id="preview-stat-domains">域名总数 <strong id="preview-domains">127,188</strong></span>
+            <span class="preview-stat" id="preview-stat-formats">可见格式 <strong id="preview-formats">12</strong></span>
           </div>
-          <div class="toolbar">
+          <div class="toolbar" id="output-toolbar">
             <button class="btn btn-primary" id="generate-rules-btn" onclick="toast('规则已生成')">生成</button>
             <button class="btn" id="copy-btn" onclick="toast('已复制')">复制</button>
             <button class="btn" id="download-btn" onclick="toast('已下载')">下载</button>
@@ -274,26 +274,26 @@ address=/tracker.example.net/0.0.0.0
 
     <!-- 移动端：单列，同一组件语义，触控友好 -->
     <section class="screen" data-screen="mobile" id="screen-mobile">
-      <div class="hero"><h1>随时生成过滤规则</h1><p>手机端把「源」与「产物」纵向排列，操作入口保持Thumb-friendly。</p></div>
+      <div class="hero" id="mobile-hero"><h1 id="mobile-hero-title">随时生成过滤规则</h1><p id="mobile-hero-desc">手机端把「源」与「产物」纵向排列，操作入口保持Thumb-friendly。</p></div>
       <div class="panel" id="mobile-input-panel" style="margin-bottom:16px">
-        <div class="panel-head"><h2>域名来源</h2></div>
-        <div class="stats-bar"><span><i class="stat-dot"></i>黑名单 <strong>127,188</strong></span><span><i class="stat-dot wl"></i>白名单 0</span></div>
-        <div class="toolbar"><button class="btn btn-primary">解析</button><button class="btn">排序</button><button class="btn">去重</button><button class="btn">清空</button></div>
-        <textarea aria-label="域名输入">ads.example.com&#10;tracker.example.net</textarea>
-        <div class="url-row"><input placeholder="订阅地址" aria-label="订阅地址" /><button class="btn">抓取</button></div>
+        <div class="panel-head" id="mobile-input-panel-head"><h2 id="mobile-input-title">域名来源</h2></div>
+        <div class="stats-bar" id="mobile-stats-bar"><span><i class="stat-dot" aria-hidden="true"></i>黑名单 <strong id="mobile-stat-domains">127,188</strong></span><span><i class="stat-dot wl" aria-hidden="true"></i>白名单 <strong id="mobile-stat-whitelist">0</strong></span></div>
+        <div class="toolbar" id="mobile-input-toolbar"><button class="btn btn-primary" id="mobile-parse-btn">解析</button><button class="btn" id="mobile-sort-btn">排序</button><button class="btn" id="mobile-dedupe-btn">去重</button><button class="btn" id="mobile-clear-btn">清空</button></div>
+        <textarea id="mobile-source-editor" aria-label="域名输入">ads.example.com&#10;tracker.example.net</textarea>
+        <div class="url-row" id="mobile-url-row"><input id="mobile-url-input" placeholder="订阅地址" aria-label="订阅地址" /><button class="btn" id="mobile-fetch-url-btn">抓取</button></div>
       </div>
       <div class="panel" id="mobile-output-panel">
-        <div class="panel-head"><h2>规则预览</h2><button class="select-btn">dnsmasq ▾</button></div>
-        <div class="preview-stats"><span>规则行数 <strong>127,188</strong></span><span>格式 <strong>dnsmasq</strong></span></div>
-        <div class="toolbar"><button class="btn btn-primary">生成</button><button class="btn">复制</button><button class="btn">下载</button></div>
-        <pre class="code-block">address=/ads.example.com/0.0.0.0
+        <div class="panel-head" id="mobile-output-panel-head"><h2 id="mobile-output-title">规则预览</h2><button class="select-btn" id="mobile-output-format-select-btn">dnsmasq ▾</button></div>
+        <div class="preview-stats" id="mobile-preview-stats"><span id="mobile-preview-stat-lines">规则行数 <strong>127,188</strong></span><span id="mobile-preview-stat-format">格式 <strong>dnsmasq</strong></span></div>
+        <div class="toolbar" id="mobile-output-toolbar"><button class="btn btn-primary" id="mobile-generate-rules-btn">生成</button><button class="btn" id="mobile-copy-btn">复制</button><button class="btn" id="mobile-download-btn">下载</button></div>
+        <pre class="code-block" id="mobile-output-preview">address=/ads.example.com/0.0.0.0
 address=/tracker.example.net/0.0.0.0</pre>
       </div>
     </section>
 
     <!-- 关于 / FAQ（对应实现 /about/） -->
     <section class="screen prose" data-screen="about" id="screen-about">
-      <nav class="toc" aria-label="页面目录"><a href="#about-intro">关于</a><a href="#about-formats">支持格式</a><a href="#about-deploy">部署</a><a href="#faq">常见问题</a></nav>
+      <nav class="toc" id="about-toc" aria-label="页面目录"><a id="about-toc-link-intro" href="#about-intro">关于</a><a id="about-toc-link-formats" href="#about-formats">支持格式</a><a id="about-toc-link-deploy" href="#about-deploy">部署</a><a id="about-toc-link-faq" href="#faq">常见问题</a></nav>
       <h1 id="about-page-heading" style="font-size:2rem;letter-spacing:-.03em">关于 DNS Shield</h1>
       <div id="about-intro"><p>DNS Shield 是免费的路由器级广告过滤规则生成工具。域名解析与规则生成全部在浏览器本地完成，不上传任何清单。</p></div>
       <h2 id="about-formats">支持的 12 种格式</h2>
@@ -301,70 +301,70 @@ address=/tracker.example.net/0.0.0.0</pre>
       <h2 id="about-deploy">常见部署方式</h2>
       <ol><li>生成规则文件</li><li>上传到路由器或 DNS 服务</li><li>重载服务后生效</li></ol>
       <h2 id="faq">常见问题</h2>
-      <details><summary>域名清单会上传到服务器吗？</summary><p>不会。解析与生成全部在浏览器本地完成。</p></details>
-      <details><summary>白名单如何生效？</summary><p>以 + 开头的域名会从黑名单规则中剔除。</p></details>
-      <details><summary>支持移动端吗？</summary><p>支持。手机端自动切换为单列布局。</p></details>
+      <details id="faq-upload"><summary>域名清单会上传到服务器吗？</summary><p>不会。解析与生成全部在浏览器本地完成。</p></details>
+      <details id="faq-whitelist"><summary>白名单如何生效？</summary><p>以 + 开头的域名会从黑名单规则中剔除。</p></details>
+      <details id="faq-mobile"><summary>支持移动端吗？</summary><p>支持。手机端自动切换为单列布局。</p></details>
     </section>
 
     <!-- 状态页：加载 / 错误 / 404 -->
     <section class="screen" data-screen="states" id="screen-states">
-      <div class="panel" style="margin-bottom:16px" id="route-loading"><h2>加载中</h2><div class="progress"><i style="width:100%"></i></div><p style="color:hsl(var(--muted-foreground));margin-top:10px">正在准备规则生成器…</p></div>
-      <div class="panel" style="margin-bottom:16px" id="error-page"><h2>出了点问题</h2><p style="color:hsl(var(--muted-foreground));margin:10px 0">规则加载失败。可以重试，或返回首页重新导入域名。</p><button class="btn btn-primary" onclick="toast('重试')">重试</button> <button class="btn" onclick="showScreen('desktop')">返回首页</button></div>
-      <div class="panel" id="not-found-page"><h2>页面不存在</h2><p style="color:hsl(var(--muted-foreground));margin:10px 0">这个地址没有内容。</p><button class="btn btn-primary" onclick="showScreen('desktop')">回到生成器</button></div>
+      <div class="panel" style="margin-bottom:16px" id="route-loading"><h2>加载中</h2><div class="progress" id="route-loading-progress"><i style="width:100%"></i></div><p style="color:hsl(var(--muted-foreground));margin-top:10px">正在准备规则生成器…</p></div>
+      <div class="panel" style="margin-bottom:16px" id="error-page"><h2>出了点问题</h2><p style="color:hsl(var(--muted-foreground));margin:10px 0">规则加载失败。可以重试，或返回首页重新导入域名。</p><button class="btn btn-primary" id="error-retry-btn" onclick="toast('重试')">重试</button> <button class="btn" id="error-back-home-btn" onclick="showScreen('desktop')">返回首页</button></div>
+      <div class="panel" id="not-found-page"><h2>页面不存在</h2><p style="color:hsl(var(--muted-foreground));margin:10px 0">这个地址没有内容。</p><button class="btn btn-primary" id="not-found-home-btn" onclick="showScreen('desktop')">回到生成器</button></div>
     </section>
   </main>
 
   <!-- 弹窗集合 -->
   <div class="overlay" id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="dialog" id="settings-dialog">
-      <div class="dialog-head"><h2 id="settings-title">生成设置</h2><button class="icon-btn" aria-label="关闭" onclick="closeDlg('settings-modal')">×</button></div>
-      <div class="field"><label for="project-name-input">项目名称</label><input id="project-name-input" value="DNS Shield" /></div>
-      <div class="field"><label for="version-input">版本号</label><input id="version-input" value="3.22.2" /></div>
-      <div class="field"><label for="ipv4-input">IPv4 拦截地址</label><input id="ipv4-input" value="0.0.0.0" /></div>
-      <label class="check"><input type="checkbox" checked /> 生成规则头注释</label>
-      <label class="check"><input type="checkbox" /> 屏蔽 IPv6</label>
-      <label class="check"><input type="checkbox" checked /> 去重域名</label>
-      <div class="field"><label for="settings-language">界面语言（16 种）</label><select id="settings-language" onchange="toast('语言已切换，html lang 同步')"><option>中文简体</option><option>中文繁體</option><option>English</option><option>العربية</option></select></div>
+      <div class="dialog-head" id="settings-dialog-header"><h2 id="settings-title">生成设置</h2><button class="icon-btn" id="settings-close-btn" aria-label="关闭" onclick="closeDlg('settings-modal')">×</button></div>
+      <div class="field" id="settings-field-project-name"><label for="project-name-input">项目名称</label><input id="project-name-input" value="DNS Shield" /></div>
+      <div class="field" id="settings-field-version"><label for="version-input">版本号</label><input id="version-input" value="3.22.2" /></div>
+      <div class="field" id="settings-field-ipv4"><label for="ipv4-input">IPv4 拦截地址</label><input id="ipv4-input" value="0.0.0.0" /></div>
+      <label class="check" for="add-header"><input id="add-header" type="checkbox" checked /> 生成规则头注释</label>
+      <label class="check" for="block-ipv6"><input id="block-ipv6" type="checkbox" /> 屏蔽 IPv6</label>
+      <label class="check" for="dedup-domains"><input id="dedup-domains" type="checkbox" checked /> 去重域名</label>
+      <div class="field" id="settings-field-language"><label for="settings-language">界面语言（16 种）</label><select id="settings-language" onchange="toast('语言已切换，html lang 同步')"><option>中文简体</option><option>中文繁體</option><option>English</option><option>العربية</option></select></div>
       <h3 style="margin:16px 0 8px;font-size:.95rem">外观</h3>
-      <div class="seg"><button data-active="true">跟随系统</button><button>浅色</button><button>深色</button></div>
+      <div class="seg" id="settings-theme-segment"><button id="theme-seg-system" data-active="true">跟随系统</button><button id="theme-seg-light">浅色</button><button id="theme-seg-dark">深色</button></div>
     </div>
   </div>
 
   <div class="overlay" id="format-menu" hidden role="dialog" aria-modal="true" aria-labelledby="format-menu-title">
-    <div class="dialog" style="width:min(420px,100%)">
-      <div class="dialog-head"><h2 id="format-menu-title">选择格式</h2><button class="icon-btn" aria-label="关闭" onclick="closeDlg('format-menu')">×</button></div>
+    <div class="dialog" id="format-dialog" style="width:min(420px,100%)">
+      <div class="dialog-head" id="format-menu-dialog-header"><h2 id="format-menu-title">选择格式</h2><button class="icon-btn" id="format-menu-close-btn" aria-label="关闭" onclick="closeDlg('format-menu')">×</button></div>
       <div class="presets" id="format-list">
-        <button class="chip" data-active="true" onclick="chooseFormat(this,'dnsmasq.conf')">dnsmasq</button><button class="chip" onclick="chooseFormat(this,'hosts.txt')">hosts</button>
-        <button class="chip" onclick="chooseFormat(this,'adguard.txt')">AdGuard</button><button class="chip" onclick="chooseFormat(this,'pihole.txt')">Pi-hole</button>
-        <button class="chip" onclick="chooseFormat(this,'unbound.conf')">Unbound</button><button class="chip" onclick="chooseFormat(this,'clash_dns.yaml')">Clash Meta</button>
-        <button class="chip" onclick="chooseFormat(this,'rpz.db')">Bind RPZ</button><button class="chip" onclick="chooseFormat(this,'smartdns.conf')">SmartDNS</button>
+        <button class="chip" id="format-chip-dnsmasq" data-active="true" onclick="chooseFormat(this,'dnsmasq.conf')">dnsmasq</button><button class="chip" id="format-chip-hosts" onclick="chooseFormat(this,'hosts.txt')">hosts</button>
+        <button class="chip" id="format-chip-adguard" onclick="chooseFormat(this,'adguard.txt')">AdGuard</button><button class="chip" id="format-chip-pihole" onclick="chooseFormat(this,'pihole.txt')">Pi-hole</button>
+        <button class="chip" id="format-chip-unbound" onclick="chooseFormat(this,'unbound.conf')">Unbound</button><button class="chip" id="format-chip-clash" onclick="chooseFormat(this,'clash_dns.yaml')">Clash Meta</button>
+        <button class="chip" id="format-chip-rpz" onclick="chooseFormat(this,'rpz.db')">Bind RPZ</button><button class="chip" id="format-chip-smartdns" onclick="chooseFormat(this,'smartdns.conf')">SmartDNS</button>
       </div>
     </div>
   </div>
 
   <div class="overlay" id="rule-tester-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rule-tester-title">
-    <div class="dialog">
-      <div class="dialog-head"><h2 id="rule-tester-title">规则测试器</h2><button class="icon-btn" aria-label="关闭" onclick="closeDlg('rule-tester-modal')">×</button></div>
-      <div class="field"><label for="rule-tester-input">输入域名</label><input id="rule-tester-input" value="ads.example.com" /></div>
-      <button class="btn btn-primary" onclick="toast('匹配结果：黑名单')">测试匹配</button>
+    <div class="dialog" id="rule-tester-dialog">
+      <div class="dialog-head" id="rule-tester-dialog-header"><h2 id="rule-tester-title">规则测试器</h2><button class="icon-btn" id="rule-tester-close-btn" aria-label="关闭" onclick="closeDlg('rule-tester-modal')">×</button></div>
+      <div class="field" id="rule-tester-field-input"><label for="rule-tester-input">输入域名</label><input id="rule-tester-input" value="ads.example.com" /></div>
+      <button class="btn btn-primary" id="rule-tester-run-btn" onclick="toast('匹配结果：黑名单')">测试匹配</button>
       <div class="code-block" id="rule-tester-result-card" style="margin-top:12px">结果：命中黑名单规则 address=/ads.example.com/0.0.0.0</div>
     </div>
   </div>
 
   <div class="overlay" id="script-generator-modal" hidden role="dialog" aria-modal="true" aria-labelledby="script-title">
-    <div class="dialog">
-      <div class="dialog-head"><h2 id="script-title">路由器同步脚本</h2><button class="icon-btn" aria-label="关闭" onclick="closeDlg('script-generator-modal')">×</button></div>
-      <div class="field"><label for="script-target-select">目标环境</label><select id="script-target-select"><option>OpenWrt</option><option>梅林固件</option><option>AdGuard Home</option></select></div>
-      <pre class="code-block">wget -O /etc/dnsmasq.d/dns-shield.conf \
+    <div class="dialog" id="script-generator-dialog">
+      <div class="dialog-head" id="script-generator-dialog-header"><h2 id="script-title">路由器同步脚本</h2><button class="icon-btn" id="script-generator-close-btn" aria-label="关闭" onclick="closeDlg('script-generator-modal')">×</button></div>
+      <div class="field" id="script-generator-field-target"><label for="script-target-select">目标环境</label><select id="script-target-select"><option>OpenWrt</option><option>梅林固件</option><option>AdGuard Home</option></select></div>
+      <pre class="code-block" id="script-preview">wget -O /etc/dnsmasq.d/dns-shield.conf \
   https://dns.ewuse.com/dnsmasq.conf
 /etc/init.d/dnsmasq restart</pre>
-      <button class="btn btn-primary" style="margin-top:12px" onclick="toast('脚本已复制')">复制脚本</button>
+      <button class="btn btn-primary" id="script-copy-btn" style="margin-top:12px" onclick="toast('脚本已复制')">复制脚本</button>
     </div>
   </div>
 
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-  <footer class="footer" id="app-footer"><span id="project-name">DNS Shield</span><span id="footer-version">v3.22.2</span><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">sitemap.xml</a><a href="/robots.txt">robots.txt</a></footer>
+  <footer class="footer" id="app-footer"><span id="project-name">DNS Shield</span><span id="footer-version">v3.22.2</span><a id="footer-llms-link" href="/llms.txt">llms.txt</a><a id="footer-sitemap-link" href="/sitemap.xml">sitemap.xml</a><a id="footer-robots-link" href="/robots.txt">robots.txt</a></footer>
 
   <script>
     function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(window._tt);window._tt=setTimeout(function(){t.hidden=true},2600)}

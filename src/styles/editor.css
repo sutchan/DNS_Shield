@@ -1,0 +1,142 @@
+/* src/styles/editor.css v3.23.26 — 输入/输出共用的代码编辑器、行号槽、预览与空态
+   方向：编辑器为凹陷「代码纸」表面（--code-bg），行号槽位细线分隔；
+   自 v3.23.26 由 input.css 拆出（原文件超 200 行），URL/预设/分类样式留在 input.css。 */
+
+/* ============================================
+   Editor（输入/输出共用）
+   ============================================ */
+.editor-container,
+.editor-wrapper {
+  @apply relative mb-4 border border-input rounded-lg overflow-hidden h-[504px];
+  background: hsl(var(--code-bg));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.editor-container:focus-within,
+.editor-wrapper:focus-within {
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.16);
+}
+
+.line-numbers {
+  @apply absolute left-0 top-0 bottom-0 text-right text-xs select-none overflow-hidden font-mono;
+  width: 2.75rem;
+  padding: 0.75rem 0.625rem 0.75rem 0;
+  line-height: 1.5rem;
+  color: hsl(var(--code-gutter));
+  background: hsl(var(--muted) / 0.5);
+  border-right: 1px solid hsl(var(--border));
+  white-space: pre;
+  pointer-events: none;
+}
+
+.editor-textarea {
+  /* 固定高度 = 20 行（24px × 20）+ 上下内边距（12px × 2）= 504px，
+     与容器 h-[504px] 对齐，左右面板严格等高 */
+  @apply w-full h-full pl-[3.25rem] pr-3 text-[0.8125rem] resize-none font-mono;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  line-height: 1.5rem;
+  tab-size: 2;
+  background: transparent;
+  color: hsl(var(--code-fg));
+  border: 0;
+}
+
+.editor-textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.editor-textarea:focus {
+  outline: none;
+}
+
+/* 首屏数据加载完成前覆盖编辑器的加载遮罩（不阻塞点击） */
+.editor-loading {
+  @apply absolute inset-0 z-10 flex items-center justify-center gap-2 text-xs text-muted-foreground;
+  background: hsl(var(--code-bg) / 0.86);
+  pointer-events: none;
+}
+
+.editor-loading-spinner {
+  @apply h-4 w-4 animate-spin rounded-full border-2;
+  border-color: hsl(var(--border));
+  border-top-color: hsl(var(--primary));
+}
+
+.editor-preview {
+  @apply w-full h-full pl-[3.25rem] pr-3 text-[0.8125rem] font-mono overflow-auto whitespace-pre-wrap;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  line-height: 1.5rem;
+  tab-size: 2;
+  background: transparent;
+  color: hsl(var(--code-fg));
+  /* 长文本预览：屏外跳过渲染，降低首次布局/绘制成本 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 504px;
+}
+
+.editor-preview.is-virtualized {
+  white-space: pre;
+}
+
+.preview-virtual {
+  position: relative;
+  width: 100%;
+}
+
+.preview-virtual-rows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  will-change: transform;
+}
+
+.preview-line {
+  line-height: 1.5rem;
+  min-height: 1.5rem;
+  white-space: pre;
+}
+
+/* 空态预览：铺满编辑器并居中；无内容时不显示空行号槽 */
+.editor-wrapper:has(#output-preview-empty) .line-numbers {
+  display: none;
+}
+
+#output-preview-empty {
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem;
+}
+
+#output-preview-empty p {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: hsl(var(--muted-foreground));
+}
+
+#output-preview-empty-icon {
+  color: hsl(var(--primary) / 0.5);
+}
+
+.editor-actions {
+  @apply flex flex-wrap items-center gap-2 justify-end mt-auto;
+}
+
+/* 清空为破坏性次级操作：默认低调，悬停才显露危险色 */
+.editor-actions #clear-btn {
+  color: hsl(var(--muted-foreground));
+}
+
+.editor-actions #clear-btn:hover {
+  color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive) / 0.45);
+  background: hsl(var(--destructive) / 0.08);
+}
+
+.editor-actions #parse-btn {
+  font-weight: 600;
+  min-width: 6.5rem;
+}

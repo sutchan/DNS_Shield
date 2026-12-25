@@ -1,0 +1,143 @@
+/* src/styles/tokens.css v3.23.26 — 设计令牌（HSL 通道值、字体栈、圆角、滚动条）
+   设计方向「信号控制台」：深墨色仪表顶罩 Hero + 浅色纸质工作台；
+   唯一强调色为品牌钴蓝，等宽字体只用于数据/代码/版本号；圆角收紧至 4–12px。
+   自 v3.23.26 由 src/app/globals.css 拆出（原文件超 200 行），
+   由 app/layout.tsx 在 globals.css 之前 side-effect 导入（未分层，.dark 覆盖 :root）。 */
+
+:root {
+  /* --- Color tokens (HSL) --- */
+  --background: 216 33% 97%;
+  --foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
+  /* 品牌钴蓝（与 public/logo.svg / archive/brand-colors.md 600 对齐） */
+  --primary: 217 89% 47%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 215 24% 91%;
+  --secondary-foreground: 222 40% 15%;
+
+  --muted: 215 28% 94%;
+  /* 辅助文本对比度 ≥4.5:1（WCAG AA），禁止再叠透明度 */
+  --muted-foreground: 220 14% 38%;
+  /* 弹窗遮罩统一 token，替代散落的硬编码 rgba */
+  --overlay: 222 47% 8%;
+
+  --accent: 216 85% 94%;
+  --accent-foreground: 217 89% 42%;
+
+  --destructive: 4 74% 45%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 158 74% 27%;
+  --warning: 35 92% 38%;
+  --info: 217 89% 47%;
+
+  --border: 216 22% 86%;
+  --input: 214 20% 80%;
+  --ring: 217 89% 47%;
+
+  /* 代码区（输入/输出编辑器）专属表面：比卡片略暗的凹陷纸质面 */
+  --code-bg: 216 32% 96.5%;
+  --code-fg: 222 40% 14%;
+  --code-gutter: 220 14% 40%;
+  --code-line: 216 22% 88%;
+
+  /* Hero 仪表顶罩（明暗主题都使用深墨底，形成产品记忆点） */
+  --hero-bg: 221 58% 12%;
+  --hero-bg-2: 219 50% 16%;
+  --hero-fg: 210 40% 97%;
+  --hero-muted: 215 24% 78%;
+  --hero-line: 219 34% 30%;
+  --hero-accent: 213 100% 82%;
+  --hero-glow: 217 89% 47%;
+  --hero-cta-fg: 221 58% 10%;
+
+  /* 阴影基色（避免散落 rgba 硬编码） */
+  --shadow-panel: 220 48% 12%;
+
+  /* Scrollbar tokens */
+  --scrollbar-track: 216 24% 93%;
+  --scrollbar-thumb: 216 16% 76%;
+  --scrollbar-thumb-hover: 217 14% 64%;
+
+  --radius: 0.5rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+
+  /* --- Typography tokens --- */
+  /* 字体策略：不加载任何外部字体。next/font/google 在构建期会请求
+     fonts.googleapis.com，EdgeOne / CI 等离线构建环境取不到 CSS 时
+     next/font loader 会抛 TypeError（null[1]）导致 next build 失败。
+     如需恢复品牌字体，请改为自托管 woff2 + next/font/local。 */
+  /* 正文：系统 UI 栈（含中文回退） */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  /* 等宽/代码：系统等宽栈 */
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+  /* v3.19.0：标题统一走 sans 600/700 + 负字距。原 --font-serif 的
+     Georgia/SimSun 回退会让中文标题出现「宋体标题 + 黑体正文」混排，
+     且与离线构建（无外部字体）的现状不符；设计系统文档已同步。 */
+}
+
+.dark {
+  --background: 222 42% 5%;
+  --foreground: 214 32% 95%;
+
+  --card: 220 33% 9%;
+  --card-foreground: 214 32% 95%;
+
+  --popover: 220 32% 10%;
+  --popover-foreground: 214 32% 95%;
+
+  /* 深色下钴蓝提亮，实体按钮改用深墨文字保证 ≥4.5:1 */
+  --primary: 217 92% 65%;
+  --primary-foreground: 222 47% 8%;
+
+  --secondary: 218 24% 16%;
+  --secondary-foreground: 214 28% 90%;
+
+  --muted: 218 26% 13%;
+  --muted-foreground: 216 18% 68%;
+  --overlay: 222 45% 3%;
+
+  --accent: 218 46% 18%;
+  --accent-foreground: 214 92% 76%;
+
+  --destructive: 4 78% 60%;
+  --destructive-foreground: 222 47% 8%;
+
+  --success: 156 55% 48%;
+  --warning: 38 92% 58%;
+  --info: 217 92% 65%;
+
+  --border: 218 22% 18%;
+  --input: 218 20% 24%;
+  --ring: 217 92% 65%;
+
+  --code-bg: 222 38% 7%;
+  --code-fg: 214 28% 88%;
+  --code-gutter: 217 14% 52%;
+  --code-line: 218 22% 16%;
+
+  --hero-bg: 222 54% 8%;
+  --hero-bg-2: 220 46% 12%;
+  --hero-line: 218 32% 23%;
+  --hero-glow: 217 92% 65%;
+
+  --shadow-panel: 222 45% 3%;
+
+  /* Scrollbar tokens — subtle in dark mode */
+  --scrollbar-track: 220 30% 9%;
+  --scrollbar-thumb: 218 20% 24%;
+  --scrollbar-thumb-hover: 218 18% 34%;
+}

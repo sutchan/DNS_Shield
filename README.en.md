@@ -4,7 +4,7 @@
 
 <!-- Last reviewed: 2026-12-25 (aligned with package.json v3.23.17) -->
 
-[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.25-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.26-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Router-level DNS-based ad blocking filter list with a web management tool. It both **generates** rule lists from a unified domain source and **converts** existing lists between different formats.
 
@@ -97,7 +97,7 @@ Full module list in [docs/SPEC.md](docs/SPEC.md) §2. Core directories:
 - `src/components/` — UI components (`ui/` are shadcn primitives)
 - `src/hooks/` `src/utils/` — business logic and pure functions (with Vitest tests)
 - `src/locales/` — 16 language translations (zh-cn fallback)
-- `src/styles/` — design-system styles (8 modules by responsibility)
+- `src/styles/` — design-system styles (11 modules by responsibility; design tokens in `tokens.css`)
 - `src/config/` — defaults / version / site facts / SEO copy
 
 ## Development

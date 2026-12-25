@@ -1,6 +1,6 @@
-// src/browser/fileUtils.ts v3.23.23
+// src/browser/fileUtils.ts v3.23.26
 import { logger } from '../utils/logger';
-import { isSameOriginPath } from '../utils/fetchGuards';
+import { isSameOriginPath, parseContentLength, exceedsSizeLimit } from '../utils/fetchGuards';
 
 const MAX_URL_LENGTH = 2048;
 const MAX_FILENAME_LENGTH = 255;
@@ -72,11 +72,17 @@ const readBodyWithSizeLimit = async (response: Response, maxSize: number): Promi
   if (!reader) {
     // 无流式读取能力时（少数环境），回退一次性读取前先按 content-length 硬拒，
     // 避免绕过 10MB 体积上限（DoS 护栏）一次性载入超大响应。
-    const declaredLength = Number(response.headers.get('content-length') ?? 0);
-    if (declaredLength > maxSize) {
+    // v3.23.26：content-length 校验与流式路径共用 fetchGuards 纯函数；
+    // 头缺失/伪造时再按实际 UTF-8 字节数校验，与 domainFetch 的无流分支口径一致。
+    const declaredLength = parseContentLength(response.headers.get('content-length'));
+    if (exceedsSizeLimit(declaredLength, 0, maxSize)) {
       throw new Error(`响应体积超过上限（${Math.round(maxSize / 1024 / 1024)}MB）`);
     }
-    return await response.text();
+    const plainText = await response.text();
+    if (exceedsSizeLimit(null, new TextEncoder().encode(plainText).length, maxSize)) {
+      throw new Error(`响应体积超过上限（${Math.round(maxSize / 1024 / 1024)}MB）`);
+    }
+    return plainText;
   }
   let received = 0;
   let result = '';

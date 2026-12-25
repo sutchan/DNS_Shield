@@ -1,4 +1,4 @@
-// src/utils/domainPrimitives.ts v3.23.2
+// src/utils/domainPrimitives.ts v3.23.26
 // 域名/IP 校验与规范化原始能力，供 domainValidator 编排及各格式解析器复用。
 // 解析结果类型 ParseResult/ParseStats 统一在 types/formats.ts 定义，此处仅做类型引用。
 
@@ -17,13 +17,12 @@ const IPV4_REGEX = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d
 const isValidIpv6 = (ip: string): boolean => {
   if (!ip || ip.includes(':::') || ip.split('::').length > 2) return false;
   let tail = ip;
-  let ipv4Groups = 0;
   const ipv4Match = tail.match(/:((?:\d{1,3}\.){3}\d{1,3})$/);
-  if (ipv4Match) {
+  if (ipv4Match && ipv4Match.index !== undefined) {
     if (!IPV4_REGEX.test(ipv4Match[1])) return false;
-    ipv4Groups = 2;
-    tail = tail.slice(0, -ipv4Match[1].length - 1);
-    if (tail === '') return true; // `::ffff:192.0.2.1` 之类的纯压缩前缀
+    // v3.23.26：把尾部 IPv4 折算为两个占位组再统一按 '::' 拆分。
+    // 原实现直接截掉 ':IPv4'，对 `::192.0.2.1` 会留下单个 ':'（漏判合法地址）。
+    tail = tail.slice(0, ipv4Match.index) + ':0:0';
   }
   const compressed = tail.includes('::');
   const [left = '', right = ''] = tail.split('::');
@@ -32,7 +31,7 @@ const isValidIpv6 = (ip: string): boolean => {
     ...(right ? right.split(':') : []),
   ];
   if (groups.some((group) => !/^[0-9a-fA-F]{1,4}$/.test(group))) return false;
-  const total = groups.length + ipv4Groups;
+  const total = groups.length;
   return compressed ? total < 8 : total === 8;
 };
 

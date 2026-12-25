@@ -1,4 +1,4 @@
-// src/utils/scriptGenerator.ts v3.22.0
+// src/utils/scriptGenerator.ts v3.23.26
 // 路由器与 DNS 守护进程一键同步脚本生成器：
 // 支持针对 AsusWRT-Merlin / OpenWrt / SmartDNS / Pi-hole 生成自动拉取、备份与重启的 Shell 脚本。
 // v3.22.0：移除 curl -k / wget --no-check-certificate 降级（T-AUD-H03），脚本以 root 覆盖
@@ -133,7 +133,7 @@ CUSTOM_LIST="/etc/pihole/custom.list"
 TMP_FILE="/tmp/pihole_shield.tmp"
 URL=${shellQuote(safeUrl)}
 
-curl -s -m 30 -o "$TMP_FILE" "$URL"
+curl -fsS -m 30 -o "$TMP_FILE" "$URL"
 if [ -s "$TMP_FILE" ]; then
   mv "$TMP_FILE" "$CUSTOM_LIST"
   pihole restartdns reload
