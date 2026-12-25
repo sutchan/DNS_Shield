@@ -7,6 +7,20 @@
 
 > 最后审查：2026-12-25（与 package.json v3.23.29 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
+## [3.23.30] - 2026-12-25
+
+### Changed
+- 白名单最高优先：黑名单与自定义 DNS 均按同域 + 子域继承豁免剔除，运行时 `parser.finalizeParsed` / `prepareRuleData`、规则测试器 `ruleMatcher` 与预生成 `scripts/lib/domainSource.mjs` 口径一致
+- AdGuard 改道输出：自定义 DNS 改为 `! 改道 domain -> IP` 注释而非 `||domain^` 阻断规则，消除与白名单 `@@||domain^` 的冲突；构建期 `formatRules.mjs` 复用 zh-cn 标签保持一致
+- 入站改道识别：`address=/domain/IP` 与 `server /domain/IP` 在目标 IP 为合法非黑洞地址时解析为 `customDns`；`0.0.0.0` / `127.0.0.1` / `::` / `::1` 仍归黑名单
+- 模块拆分：`parseLine.redirect.ts` / `parseLine.vendor.ts` 从 `parseLine.ts` 拆出，主文件保持 ≤200 行
+
+### Added
+- 新增 `redirectWhitelist.test.ts`（8 用例）覆盖入站改道、白名单豁免、四侧生成/统计/测试器一致性与 AdGuard 注释输出；全量测试扩充至 **76 套件 / 471 用例**
+
+### Docs
+- 同步 `docs/SPEC.md` §3.1/§3.2 白名单与入站改道口径、`docs/tasks.md` 第六十一轮与实时指标、各文档测试计数，升级至 v3.23.30 并同步 12 处版本展示位与 12 格式产物头
+
 ## [3.23.29] - 2026-12-25
 
 ### Added

@@ -1,13 +1,17 @@
-// src/utils/parseLine.ts v3.23.28
+// src/utils/parseLine.ts v3.23.30
 // 单行域名解析：支持 12 种过滤格式的入站解析（hosts/dnsmasq/AdGuard/Pi-hole/Bind RPZ/
 // SmartDNS/Unbound/纯域名/白名单），实现「粘贴任意格式 → 统一结构」。
 // 校验原语（isValidDomain/isValidIp/normalizeDomain）复用 domainPrimitives，避免重复定义；
 // 类型 ParseResult/ParseStats 定义在 types/formats.ts。
+// v3.23.30：dnsmasq address=/domain/IP 与 SmartDNS server /domain/IP 识别为自定义 DNS
+// （黑洞 IP 仍归黑名单）；厂商专有格式分支拆至 parseLine.vendor.ts。
 
 import { type ParseResult } from '../types/formats';
 import { isValidDomain, isValidIp, normalizeDomain } from './domainPrimitives';
 import { parseRegexRule } from './regexRules';
 import { isUnsupportedExtendedRule, findInlineCommentIndex } from './parseLine.comments';
+import { parseRedirectLine } from './parseLine.redirect';
+import { parseVendorLine } from './parseLine.vendor';
 
 // 解析单行域名
 export const parseDomainLine = (line: string): ParseResult => {
@@ -94,6 +98,11 @@ export const parseDomainLine = (line: string): ParseResult => {
     return { type: 'comment', originalLine: line };
   }
 
+  // 入站改道规则（dnsmasq address=/domain/IP、SmartDNS server /domain/IP）；
+  // 黑洞 IP 返回 null，继续走下方黑名单分支
+  const redirect = parseRedirectLine(content, line);
+  if (redirect) return redirect;
+
   // Hosts 格式：<IP> <域名>（任意合法 IP，空格或 Tab 分隔；多别名行取首个域名）
   const hostsMatch = content.match(/^(\S+)[ \t]+(\S+)/);
   if (hostsMatch && isValidIp(hostsMatch[1])) {
@@ -138,55 +147,9 @@ export const parseDomainLine = (line: string): ParseResult => {
     };
   }
 
-  // Unbound 格式：local-zone: "domain" refuse（黑名单） / transparent（白名单）
-  if (content.startsWith('local-zone:')) {
-    const m = content.match(
-      /^local-zone:\s*"([^"]+)"\s+(refuse|transparent|always_refuse|always_transparent)\s*$/
-    );
-    if (m) {
-      const domain = normalizeDomain(m[1]);
-      const isWl = m[2].startsWith('transparent');
-      return {
-        type: isWl ? 'whitelist' : 'adguard',
-        domain,
-        isValid: isValidDomain(domain),
-        originalLine: line,
-      };
-    }
-    return { type: 'comment', originalLine: line };
-  }
-
-  // SmartDNS 格式：address /domain/#（黑名单） / server /domain/ip（黑名单） / nameserver /domain/#（白名单）
-  if (
-    content.startsWith('address /') ||
-    content.startsWith('server /') ||
-    content.startsWith('nameserver /')
-  ) {
-    const m = content.match(/^(?:address|server|nameserver)\s+\/([^/]+)\//);
-    if (m) {
-      const domain = normalizeDomain(m[1]);
-      const isWl = content.startsWith('nameserver');
-      return {
-        type: isWl ? 'whitelist' : 'adguard',
-        domain,
-        isValid: isValidDomain(domain),
-        originalLine: line,
-      };
-    }
-    return { type: 'comment', originalLine: line };
-  }
-
-  // Bind RPZ 格式：domain CNAME . 或 *.domain CNAME .（黑名单，保留通配符）
-  if (/\s+CNAME\s+\.\s*$/.test(content)) {
-    const dom = content.split(/\s+/)[0];
-    const domain = normalizeDomain(dom);
-    return {
-      type: 'adguard',
-      domain,
-      isValid: isValidDomain(domain),
-      originalLine: line,
-    };
-  }
+  // 厂商专有格式（Unbound / SmartDNS / Bind RPZ）
+  const vendor = parseVendorLine(content, line);
+  if (vendor) return vendor;
 
   // 纯域名
   const domain = normalizeDomain(content);

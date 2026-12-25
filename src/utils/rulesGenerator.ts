@@ -1,9 +1,10 @@
-// src/utils/rulesGenerator.ts v3.23.13
+// src/utils/rulesGenerator.ts v3.23.30
 // 规则生成核心：将解析后的域名数据转换为 Dnsmasq / Hosts / AdGuard / 白名单 /
 // Unbound / Pi-hole / 纯域名 / Bind RPZ / SmartDNS 12 种格式。纯函数、可单测。
 // 头部注释配置（HEADER_CONFIGS）已拆分至 headerConfigs.ts。
 // v3.23.0：白名单剔除改为「全等 + 子域继承」，与 ruleMatcher 共用 domainMatch 的单一实现。
 // v3.23.13：头部「演示」地址改由 SITE_URL 派生，不再硬编码旧域名。
+// v3.23.30：白名单最高优先——自定义 DNS 同样按同域 + 子域继承豁免剔除。
 import { CustomDnsEntry, Settings, OutputContent, Translation, FormatType, ParsedData, Stats, RegexRule } from '../types';
 import { HEADER_CONFIGS } from './headerConfigs';
 import { buildDomainSet, isCoveredByWhitelist } from './domainMatch';
@@ -102,10 +103,13 @@ export const prepareRuleData = (
   // 列表中排除白名单域名，使白名单在 dnsmasq/hosts 格式下真正生效（而非仅注释）。
   // v3.23.0：与 ruleMatcher 统一为「全等 + 子域继承」语义——白名单 example.com 同样
   // 豁免 api.example.com，否则测试器判定已豁免、导出产物仍会拦截该子域。
+  // v3.23.30：白名单同时优先于自定义 DNS，否则测试器判「白名单豁免」而导出仍下发
+  // address=/domain/IP 改道规则，两侧口径漂移。
   const whitelistSet = buildDomainSet(filteredWhitelist);
   const blockedDomains = filteredDomains.filter((domain) => !isCoveredByWhitelist(domain, whitelistSet));
+  const filteredCustomDns = customDns.filter((item) => !isCoveredByWhitelist(item.domain, whitelistSet));
 
-  return { filteredWhitelist, blockedDomains, customDns };
+  return { filteredWhitelist, blockedDomains, customDns: filteredCustomDns };
 };
 
 // 生成规则：编排解析后的数据经过格式拼接（已拆分至 formatGenerators.ts）
@@ -119,18 +123,23 @@ export const generateRules = (
 ): OutputContent => {
   const { addHeader } = settings;
 
-  const { filteredWhitelist, blockedDomains } = prepareRuleData(domains, whitelist, customDns, settings);
+  const { filteredWhitelist, blockedDomains, customDns: filteredCustomDns } = prepareRuleData(
+    domains,
+    whitelist,
+    customDns,
+    settings
+  );
 
   const now = new Date();
   const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
 
-  const totalDomains = blockedDomains.length + customDns.length;
+  const totalDomains = blockedDomains.length + filteredCustomDns.length;
   const whitelistCount = filteredWhitelist.length;
 
   const contents = mergeContents(
     buildHeaders(totalDomains, whitelistCount, dateStr, settings, t),
     buildBlockedRules(blockedDomains, settings),
-    buildCustomDnsRules(customDns),
+    buildCustomDnsRules(filteredCustomDns, t),
     buildRegexRules(regexRules),
     buildWhitelistRules(filteredWhitelist, settings, t, addHeader)
   );

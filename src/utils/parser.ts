@@ -1,4 +1,4 @@
-// src/utils/parser.ts v3.23.18
+// src/utils/parser.ts v3.23.30
 import { parseDomainLine, ParseStats } from './domainValidator';
 import { CustomDnsEntry, ParsedData, RegexRule } from '../types';
 import { forEachLine, countIterableLines } from './iterateLines';
@@ -142,7 +142,10 @@ export const finalizeParsed = (
     seenCustomDns.add(key);
     return true;
   });
-  const customDnsSet = new Set(uniqueCustomDns.map((c) => c.domain.replace(/^\*\./, '')));
+  // v3.23.30：白名单最高优先——自定义 DNS 也按同域 + 子域继承豁免剔除，
+  // 与 prepareRuleData / domainSource.mjs / ruleMatcher 口径一致
+  const effectiveCustomDns = uniqueCustomDns.filter((c) => !isCoveredByWhitelist(c.domain, whitelistSet));
+  const customDnsSet = new Set(effectiveCustomDns.map((c) => c.domain.replace(/^\*\./, '')));
 
   const filteredDomains = domains.filter(
     (d) =>
@@ -157,7 +160,7 @@ export const finalizeParsed = (
     commentCount,
     blacklistCount: filteredDomains.length,
     whitelistCount: uniqueWhitelist.length,
-    customDnsCount: uniqueCustomDns.length,
+    customDnsCount: effectiveCustomDns.length,
     totalLines: counters.totalLines,
     invalidCount
   };
@@ -166,7 +169,7 @@ export const finalizeParsed = (
     data: {
       domains: filteredDomains,
       whitelist: uniqueWhitelist,
-      customDns: uniqueCustomDns,
+      customDns: effectiveCustomDns,
       regexRules
     },
     stats

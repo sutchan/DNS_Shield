@@ -1,4 +1,4 @@
-// src/utils/formatGenerators.ts v3.22.14
+// src/utils/formatGenerators.ts v3.23.30
 // 12 种输出格式的单行规则拼接逻辑，从 rulesGenerator.ts 拆分以保持生成器主文件聚焦编排。
 // 每个 helper 返回 OutputContent（12 个格式字段），调用方按阶段累加。
 // v3.22.14：黑名单与自定义 DNS 改为复用 ruleLines 的单一实现（T-AUD-M15 约定）——
@@ -41,12 +41,13 @@ export function buildBlockedRules(
 
 /** 自定义 DNS 的 11 格式规则（dnsmasq/hosts/adguard/pihole/smartdns/coredns 生效，其余返回空串） */
 export function buildCustomDnsRules(
-  customDns: CustomDnsEntry[]
+  customDns: CustomDnsEntry[],
+  t: Translation
 ): Contents {
   const out = emptyContents();
   customDns.forEach((item) => {
     for (const format of RULE_FORMATS) {
-      out[format] += customDnsRuleLine(format, item.domain, item.ip);
+      out[format] += customDnsRuleLine(format, item.domain, item.ip, t.customDnsCount);
     }
   });
   return out;

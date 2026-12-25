@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-25（与 package.json v3.23.29 对齐） · 文档集版本：v3.23.17
+> 最后审查：2026-12-25（与 package.json v3.23.30 对齐） · 文档集版本：v3.23.17
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.29 |
+| 当前版本 | v3.23.30 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -318,7 +318,9 @@ dns-shield/
 | `@` | 自定义 DNS 指向 | `@example.com=0.0.0.0` |
 | `#` | 注释行 | `# 这是注释` |
 
-**白名单匹配口径（v3.23.0 起统一，v3.23.13 扩展到预生成生成器）**：白名单按**同域 + 子域继承豁免**——`+example.com` 同时豁免 `example.com` 与其下所有子域（`a.b.example.com` 视为被覆盖）；带 `*.` 前缀的黑名单项与不带前缀写法等价，均先归一化为裸域名再判定。运行时生成侧（`rulesGenerator.prepareRuleData`）、测试器（`ruleMatcher.isDomainMatch`）与预生成生成器（`scripts/lib/domainSource.mjs`）共用 `src/utils/domainMatch.ts` 的单一实现，禁止任一侧另写一套比较逻辑。
+**白名单匹配口径（v3.23.0 起统一，v3.23.13 扩展到预生成生成器，v3.23.30 扩展到自定义 DNS）**：白名单**最高优先**，按**同域 + 子域继承豁免**——`+example.com` 同时豁免 `example.com` 与其下所有子域（`a.b.example.com` 视为被覆盖），也豁免 `@example.com=IP` / `@www.example.com=IP` 等改道规则；带 `*.` 前缀的黑名单项与不带前缀写法等价，均先归一化为裸域名再判定。运行时生成侧（`rulesGenerator.prepareRuleData`、`parser.finalizeParsed`）、测试器（`ruleMatcher`）与预生成生成器（`scripts/lib/domainSource.mjs`）共用 `src/utils/domainMatch.ts` 的单一实现，禁止任一侧另写一套比较逻辑。
+
+**入站改道口径（v3.23.30）**：`address=/domain/IP` 与 `server /domain/IP` 在目标 IP 为合法非黑洞地址时解析为自定义 DNS（`type: customDns`）；`0.0.0.0` / `127.0.0.1` / `::` / `::1` 等黑洞地址仍归黑名单，避免导入本项目自身产出的 `dnsmasq.conf` 时把黑名单误判为改道。
 
 ### 3.2 输出格式
 
@@ -327,6 +329,8 @@ dns-shield/
 | Dnsmasq | `address=/example.com/127.0.0.1` | `server=/example.com/` |
 | Hosts | `127.0.0.1 example.com` | `# 已白名单: example.com` |
 | AdGuard | `\|\|example.com^` | `@@\|\|example.com^` |
+
+> AdGuard 无法表达「域名指向指定 IP」，v3.23.30 起自定义 DNS 在 AdGuard 产物中输出 `! 改道 domain -> IP` 注释而非 `\|\|domain^` 阻断规则，避免与白名单 `@@\|\|domain^` 冲突。
 
 ## 4. Web 管理工具功能
 
@@ -365,7 +369,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.29 |
+| 版本号 | 3.23.30 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |

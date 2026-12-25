@@ -1,4 +1,4 @@
-// src/utils/formatGenerators.single.ts v3.22.4
+// src/utils/formatGenerators.single.ts v3.23.30
 // 单格式规则生成：与 formatGenerators.ts 的全量生成语义 1:1 对齐，
 // 但只拼接目标格式的字符串，避免超大输入（10 万行 × 12 格式）下生成其余 11 种
 // 格式的冗余字符串开销（T-P1-06：runGenerate 按当前格式惰性生成）。
@@ -109,7 +109,7 @@ export function generateSingleFormat(
   });
 
   filteredCustomDns.forEach((item) => {
-    out += customDnsRuleLine(format, item.domain, item.ip);
+    out += customDnsRuleLine(format, item.domain, item.ip, t.customDnsCount);
   });
 
   if (regexRules.length > 0) {

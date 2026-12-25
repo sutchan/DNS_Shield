@@ -1,7 +1,8 @@
-// src/utils/ruleLines.ts v3.22.14
+// src/utils/ruleLines.ts v3.23.30
 // 框架无关的规则行单一实现（T-AUD-M15）：运行时惰性生成器与构建期产物生成器共用。
 // 仅覆盖「黑名单 / 自定义 DNS」这两类两侧语义完全一致的行；白名单因发布产物
 // 兼容历史格式（pihole/bind 等带注释）仍由各侧保留适配层，避免改变既有产物字节。
+// v3.23.30：AdGuard 下自定义 DNS 无法表达「指向指定 IP」，改为注释说明而非 ||domain^ 阻断。
 import type { FormatType } from '../types';
 
 export interface RuleLineSettings {
@@ -53,15 +54,16 @@ export function blockedRuleLines(
   }
 }
 
-/** 自定义 DNS 在指定格式下的规则行（无对应语法的格式返回空串） */
-export function customDnsRuleLine(format: FormatType, domain: string, ip: string): string {
+/** 自定义 DNS 在指定格式下的规则行（无对应语法的格式返回空串；noteLabel 用于 AdGuard 注释） */
+export function customDnsRuleLine(format: FormatType, domain: string, ip: string, noteLabel = ''): string {
   switch (format) {
     case 'dnsmasq':
       return `address=/${domain}/${ip}\n`;
     case 'hosts':
       return `${ip} ${domain}\n`;
     case 'adguard':
-      return `||${domain}^\n`;
+      // AdGuard 不支持指定解析 IP：输出注释而非阻断规则，避免与白名单 @@||domain^ 冲突
+      return noteLabel ? `! ${noteLabel} ${domain} -> ${ip}\n` : '';
     case 'pihole':
       return `${ip} ${domain}\n`;
     case 'smartdns':

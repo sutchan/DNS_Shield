@@ -1,4 +1,4 @@
-// scripts/lib/formatRules.mjs v3.22.4
+// scripts/lib/formatRules.mjs v3.23.30
 // 各输出格式的规则行生成逻辑，与 src/utils/formatGenerators.ts 1:1 对齐。
 // 纯函数：接收统一中间结构与设置，返回规则行数组（不含头部）。
 import { readFileSync } from 'node:fs';
@@ -12,6 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ZH_CN = JSON.parse(readFileSync(resolve(ROOT, 'src/locales/zh-cn.json'), 'utf8'));
 const WHITELIST_TITLE = ZH_CN.whitelist.title;
 const HOSTS_NOTE = ZH_CN.whitelist.hostsNote;
+const CUSTOM_DNS_LABEL = ZH_CN.customDnsCount;
 
 const linesOf = (text) => (text ? text.slice(0, -1).split('\n') : []);
 
@@ -26,7 +27,7 @@ function blockedRules(format, domains, settings) {
 function customDnsRules(format, items) {
   const out = [];
   for (const { domain, ip } of items) {
-    const line = customDnsRuleLine(format, domain, ip);
+    const line = customDnsRuleLine(format, domain, ip, CUSTOM_DNS_LABEL);
     if (line) out.push(line.slice(0, -1));
   }
   return out;

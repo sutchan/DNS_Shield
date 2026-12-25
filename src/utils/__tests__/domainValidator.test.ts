@@ -1,4 +1,4 @@
-// src/utils/__tests__/domainValidator.test.ts v3.23.6
+// src/utils/__tests__/domainValidator.test.ts v3.23.30
 import { describe, it, expect } from 'vitest';
 import {
   isValidDomain,
@@ -172,14 +172,20 @@ describe('parseDomainLine', () => {
     expect(r2.isValid).toBe(true);
   });
 
-  it('解析 SmartDNS 格式（address/server 黑名单，nameserver 白名单）', () => {
+  it('解析 SmartDNS 格式（address/server 黑名单，server 带 IP 为改道，nameserver 白名单）', () => {
     const r1 = parseDomainLine('address /ads.example.com/#');
     expect(r1.type).toBe('adguard');
     expect(r1.domain).toBe('ads.example.com');
 
+    // v3.23.30：带非黑洞 IP 的 server /domain/IP 识别为自定义 DNS
     const r2 = parseDomainLine('server /ads.example.com/1.2.3.4');
-    expect(r2.type).toBe('adguard');
+    expect(r2.type).toBe('customDns');
     expect(r2.domain).toBe('ads.example.com');
+    expect(r2.ip).toBe('1.2.3.4');
+
+    const r2b = parseDomainLine('server /ads.example.com/#');
+    expect(r2b.type).toBe('adguard');
+    expect(r2b.domain).toBe('ads.example.com');
 
     const r3 = parseDomainLine('nameserver /good.example.com/#');
     expect(r3.type).toBe('whitelist');
