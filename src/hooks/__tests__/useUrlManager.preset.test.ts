@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useUrlManager.preset.test.ts v3.15.0
+// src/hooks/__tests__/useUrlManager.preset.test.ts v3.23.31
 // @vitest-environment jsdom
 // 预设多镜像降级契约（依次尝试镜像直至成功）
 // （原 useUrlManager.test.ts 按关注点拆分，本文件承接其中一个分组）
@@ -11,9 +11,9 @@ import { setup } from '../../test-utils/urlManagerTestKit';
 // fetchWithCache 由本文件直接控制；fetchFromUrls 替换 fileUtils 的网络副作用，
 // isValidHttpUrl 保留真实实现（校验语义正是本文件的断言对象）。
 const mocks = vi.hoisted(() => ({
-  fetchWithCache: vi.fn<(url: string) => Promise<string | null>>(),
+  fetchWithCache: vi.fn<(url: string, options?: { signal?: AbortSignal }) => Promise<string | null>>(),
   fetchFromUrls: vi.fn<
-    (urls: string[]) => Promise<{ content: string; failedUrls: { url: string; error: string }[] }>
+    (urls: string[], timeout?: number, signal?: AbortSignal) => Promise<{ content: string; failedUrls: { url: string; error: string }[] }>
   >()
 }));
 
@@ -51,7 +51,7 @@ describe('useUrlManager · 预设多镜像降级', () => {
     });
 
     expect(mocks.fetchWithCache).toHaveBeenCalledTimes(1);
-    expect(mocks.fetchWithCache).toHaveBeenCalledWith('/domains.txt');
+    expect(mocks.fetchWithCache).toHaveBeenCalledWith('/domains.txt', { signal: expect.any(AbortSignal) });
     expect(setSourceInput).toHaveBeenCalledWith('preset.example.com');
     expect(showToast).toHaveBeenCalledWith('presetLoaded', { preset: 'builtin' });
     expect(result.current.activePreset).toBe('builtin');

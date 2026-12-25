@@ -14,7 +14,7 @@ import { countLines } from '../utils/lineCount';
 import type { RuleWorkerResponse, RuleWorkerTask } from '../workers/ruleProcessor.worker';
 import { useWorkerPool } from './useWorkerPool';
 import { runParallelParse, shouldUseParallelParse } from '../workers/ruleWorkerParallel';
-import { WORKER_LINE_THRESHOLD, type PendingTask, type RuleProgress, type RuleWorkerResult } from './useRuleWorker.types';
+import { type PendingTask, type RuleProgress, type RuleWorkerResult } from './useRuleWorker.types';
 
 export { WORKER_LINE_THRESHOLD } from './useRuleWorker.types';
 export type { RuleProgress, RuleWorkerResult } from './useRuleWorker.types';

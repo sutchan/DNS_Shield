@@ -13,7 +13,10 @@ export const fetchWithCache = async (
   options: { signal?: AbortSignal } = {}
 ): Promise<string | null> => {
   const cached = await getCachedResponse(url);
-  const res = await fetchDomainsText(url, { etag: cached?.etag ?? null, signal: options.signal });
+  const res = await fetchDomainsText(url, {
+    etag: cached?.etag ?? null,
+    ...(options.signal ? { signal: options.signal } : {}),
+  });
 
   // 调用方主动取消：视为过期请求，不回退缓存
   if (res.error === 'aborted') return null;

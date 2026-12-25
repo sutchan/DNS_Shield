@@ -1,5 +1,5 @@
-// src/hooks/useUrlManager.ts v3.23.23
-import { useState, useCallback } from 'react';
+// src/hooks/useUrlManager.ts v3.23.31
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { fetchFromUrls, type FetchUrlsResult } from '../browser/fileUtils';
 import { fetchWithCache } from '../utils/cachedFetch';
 import { generateLineNumbers } from './useLineNumbers';
@@ -24,6 +24,16 @@ export const useUrlManager = (
   const [urlInput, setUrlInput] = useState(config.domainsUrl);
 
   const { isLoading, withLoading } = useLoading(showToast);
+
+  // 在途请求控制器（v3.23.31）：新请求取消上一次请求，卸载时同样取消
+  const abortRef = useRef<AbortController | null>(null);
+  const beginRequest = useCallback((): AbortSignal => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    return controller.signal;
+  }, []);
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   // URL 验证函数（从受控状态读取）
   const validateUrlInput = useCallback((): { isValid: boolean; url?: string } => {
@@ -50,9 +60,10 @@ export const useUrlManager = (
         if (!mirrors) {
           throw new Error('Preset not found');
         }
+        const signal = beginRequest();
         // 依次尝试各镜像（带 ETag 增量缓存与离线兜底），返回第一个成功获取的文本内容
         for (const url of mirrors) {
-          const text = await fetchWithCache(url);
+          const text = await fetchWithCache(url, { signal });
           if (text && text.trim()) {
             return text;
           }
@@ -69,7 +80,7 @@ export const useUrlManager = (
       successToast: { key: 'presetLoaded', params: { preset } },
       errorToast: { key: 'presetFailed' }
     });
-  }, [setSourceInput, parseSourceData, lineNumbersRef, withLoading]);
+  }, [setSourceInput, parseSourceData, lineNumbersRef, withLoading, beginRequest]);
 
   // 从 URL 获取域名（带 URL 验证）
   const fetchFromUrl = useCallback(async () => {
@@ -84,8 +95,9 @@ export const useUrlManager = (
         if (!url) {
           throw new Error('URL not provided');
         }
+        const signal = beginRequest();
         // 走 ETag 增量缓存：内容未变时复用本地缓存，离线时亦可加载
-        const text = await fetchWithCache(url);
+        const text = await fetchWithCache(url, { signal });
         if (!text || !text.trim()) {
           throw new Error('Empty response');
         }
@@ -100,7 +112,7 @@ export const useUrlManager = (
       successToast: { key: 'domainsFetched' },
       errorToast: { key: 'fetchFailed' }
     });
-  }, [urlInput, validateUrlInput, setSourceInput, parseSourceData, lineNumbersRef, withLoading]);
+  }, [urlInput, validateUrlInput, setSourceInput, parseSourceData, lineNumbersRef, withLoading, beginRequest]);
 
   // 添加 URL（带 URL 验证）
   const addUrl = useCallback(() => {
@@ -138,7 +150,8 @@ export const useUrlManager = (
       beforeLoad: () => true,
       loadingToast: { key: 'loading' },
       fetchFn: async () => {
-        const result = await fetchFromUrls(validUrls);
+        const signal = beginRequest();
+        const result = await fetchFromUrls(validUrls, 10000, signal);
         if (result.failedUrls.length > 0) {
           const failedCount = result.failedUrls.length;
           showToast('invalidUrlsFiltered', { count: failedCount });
@@ -158,7 +171,7 @@ export const useUrlManager = (
       successToast: { key: 'urlsFetched' },
       errorToast: { key: 'fetchFailed' }
     });
-  }, [urls, setSourceInput, parseSourceData, lineNumbersRef, withLoading, showToast]);
+  }, [urls, setSourceInput, parseSourceData, lineNumbersRef, withLoading, showToast, beginRequest]);
 
   return {
     urls,

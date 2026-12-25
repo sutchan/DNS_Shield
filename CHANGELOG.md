@@ -5,7 +5,20 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.29 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.31 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.31] - 2026-12-25
+
+### Added
+- 解析校验补强：`domainPrimitives.isValidDomain` 拒绝单标签超长（>63）、域名总长超限（>253）与纯数字 TLD / IP 字面量，新增 `domainPrimitivesRules.test.ts`（3 用例）
+- 自动保存可靠性：`useAutosave` 在 `pagehide` / `visibilitychange(hidden)` 时立即落盘且不弹失败提示（新增 `useAutosave.test.ts` 5 用例）；`autosaveStorage` 旧草稿迁移标记仅在正文写入成功后打上、写入前校验 50M 上限（新增 `autosaveMigration.test.ts` 3 用例）
+- 任务中断与清理：`useRuleWorker` 卸载后由 `disposedRef` 阻止再次创建 Worker（类型与阈值拆至 `useRuleWorker.types.ts`）；`useUrlManager` 统一 AbortController，新请求或卸载即取消在途请求；`fetchWithCache` / `fetchDomainsText` / `fetchFromUrl` / `fetchFromUrls` 透传 `AbortSignal`，主动取消返回 `aborted` / `null` / 「请求已取消」且不回退缓存（新增 `fetchCancel.test.ts` 3 用例，并扩充 cachedFetch / domainFetch / useWorkerPool 回归）
+
+### Changed
+- `src/browser/fileUtils.ts` 拆出 `src/browser/bodyReader.ts`（`MAX_RESPONSE_SIZE` / `readBodyWithSizeLimit`），主文件保持 ≤200 行
+
+### Docs
+- 同步 `docs/tasks.md` 第六十二轮与实时指标（80 套件 / 490 用例）、各文档测试计数，升级至 v3.23.31 并同步 12 处版本展示位与 12 格式产物头
 
 ## [3.23.30] - 2026-12-25
 

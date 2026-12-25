@@ -70,4 +70,22 @@ describe('cachedFetch · fetchWithCache', () => {
 
     await expect(fetchWithCache('https://raw.example.com/list.txt')).resolves.toBeNull();
   });
+
+  it('调用方取消（error=aborted）时不回退缓存，直接返回 null', async () => {
+    getCachedResponse.mockResolvedValue({ text: 'old.com', etag: null });
+    fetchDomainsText.mockResolvedValue({ ok: false, error: 'aborted' });
+
+    await expect(fetchWithCache('https://raw.example.com/list.txt')).resolves.toBeNull();
+  });
+
+  it('传入取消信号时透传给抓取器', async () => {
+    const signal = new AbortController().signal;
+    fetchDomainsText.mockResolvedValue({ ok: true, notModified: false, text: 'a.com', etag: null });
+
+    await expect(fetchWithCache('https://raw.example.com/list.txt', { signal })).resolves.toBe('a.com');
+    expect(fetchDomainsText).toHaveBeenCalledWith(
+      'https://raw.example.com/list.txt',
+      expect.objectContaining({ signal })
+    );
+  });
 });

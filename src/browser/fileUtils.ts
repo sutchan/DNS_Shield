@@ -64,66 +64,21 @@ export const copyToClipboard = async (content: string): Promise<boolean> => {
   }
 };
 
-// 单次响应体积上限（10MB），防止恶意/异常大响应耗尽内存（DoS 防护）
-const MAX_RESPONSE_SIZE = 10 * 1024 * 1024;
-
-// 以流式方式读取响应体，并在超过体积上限时立即中止，避免一次性载入大响应
-const readBodyWithSizeLimit = async (response: Response, maxSize: number): Promise<string> => {
-  const reader = response.body?.getReader();
-  if (!reader) {
-    // 无流式读取能力时（少数环境），回退一次性读取前先按 content-length 硬拒，
-    // 避免绕过 10MB 体积上限（DoS 护栏）一次性载入超大响应。
-    // v3.23.26：content-length 校验与流式路径共用 fetchGuards 纯函数；
-    // 头缺失/伪造时再按实际 UTF-8 字节数校验，与 domainFetch 的无流分支口径一致。
-    const declaredLength = parseContentLength(response.headers.get('content-length'));
-    if (exceedsSizeLimit(declaredLength, 0, maxSize)) {
-      throw new Error(`响应体积超过上限（${Math.round(maxSize / 1024 / 1024)}MB）`);
-    }
-    const plainText = await response.text();
-    if (exceedsSizeLimit(null, new TextEncoder().encode(plainText).length, maxSize)) {
-      throw new Error(`响应体积超过上限（${Math.round(maxSize / 1024 / 1024)}MB）`);
-    }
-    return plainText;
-  }
-  let received = 0;
-  let result = '';
-  const decoder = new TextDecoder();
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      received += value.byteLength;
-      if (received > maxSize) {
-        throw new Error(`响应体积超过上限（${Math.round(maxSize / 1024 / 1024)}MB）`);
-      }
-      result += decoder.decode(value, { stream: true });
-    }
-    // 仅在正常结束时解码尾部，避免超体积抛错后 finally 中 decode 抛异常
-    // 掩盖原始"响应过大"错误信息
-    result += decoder.decode();
-  } catch (err) {
-    if (received > maxSize) {
-      // 超限时主动关闭底层流，避免下载在后台继续占用带宽与内存
-      void reader.cancel().catch(() => {});
-      throw new Error(`响应体积超过上限（${Math.round(maxSize / 1024 / 1024)}MB）`);
-    }
-    throw err;
-  }
-  return result;
-};
-
 // 从URL获取内容（带超时与体积上限控制）
 // 说明：浏览器 CSP 的 connect-src 决定了哪些域名可被 fetch。
 // 若目标域名被 CSP 拦截，浏览器会抛出 TypeError（"Failed to fetch"），
 // 这里会将其归类为"网络/CSP 拦截"错误，便于给用户可读的提示。
-export const fetchFromUrl = async (url: string, timeout = 10000): Promise<string> => {
+export const fetchFromUrl = async (url: string, timeout = 10000, signal?: AbortSignal): Promise<string> => {
   // 同源静态相对路径（如内置数据 /domains.txt）同样允许，协议相对 '//host' 仍被排除
   if (!isSameOriginPath(url) && !isValidHttpUrl(url)) {
     throw new Error(`无效的 URL（仅支持 http/https，且长度 ≤ ${MAX_URL_LENGTH}）：${url}`);
   }
+  if (signal?.aborted) throw new Error('请求已取消');
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeout);
+  const onExternalAbort = () => controller.abort();
+  signal?.addEventListener('abort', onExternalAbort, { once: true });
 
   try {
     const response = await fetch(url, { signal: controller.signal });
@@ -135,6 +90,8 @@ export const fetchFromUrl = async (url: string, timeout = 10000): Promise<string
     // 后续 reader.read() 可无限等待，调用方的加载态永不结束（阻塞性缺陷）
     return await readBodyWithSizeLimit(response, MAX_RESPONSE_SIZE);
   } catch (error) {
+    // 调用方主动取消：与超时区分，交由上层按过期请求丢弃
+    if (signal?.aborted) throw new Error('请求已取消');
     // 跨 realm 的 DOMException（iframe / Worker / vm）不满足 instanceof Error，按 name 判定
     if (error && typeof error === 'object' && 'name' in error && error.name === 'AbortError') {
       throw new Error(`请求超时（>${Math.round(timeout / 1000)}s）`);
@@ -146,6 +103,7 @@ export const fetchFromUrl = async (url: string, timeout = 10000): Promise<string
     throw error;
   } finally {
     clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', onExternalAbort);
   }
 };
 
@@ -163,14 +121,23 @@ const MAX_TOTAL_SIZE = 50 * 1024 * 1024;
 // 避免 N×10MB 内容同时驻留内存（诊断 P2：20×10MB≈200MB 峰值 OOM 风险）。
 const URL_BATCH_SIZE = 5;
 
-export const fetchFromUrls = async (urls: string[], timeout = 10000): Promise<FetchUrlsResult> => {
+export const fetchFromUrls = async (
+  urls: string[],
+  timeout = 10000,
+  signal?: AbortSignal
+): Promise<FetchUrlsResult> => {
   const failedUrls: { url: string; error: string }[] = [];
   let allContent = '';
   let totalSize = 0;
   // 每批独立并发，批间检查总量；超限后剩余 URL 直接记为失败，不再发起请求
   for (let start = 0; start < urls.length; start += URL_BATCH_SIZE) {
+    // 外部取消后不再发起后续批次，剩余 URL 直接记失败
+    if (signal?.aborted) {
+      urls.slice(start).forEach((url) => failedUrls.push({ url, error: '请求已取消' }));
+      break;
+    }
     const batch = urls.slice(start, start + URL_BATCH_SIZE);
-    const results = await Promise.allSettled(batch.map((url) => fetchFromUrl(url, timeout)));
+    const results = await Promise.allSettled(batch.map((url) => fetchFromUrl(url, timeout, signal)));
     for (let i = 0; i < batch.length; i++) {
       const url = batch[i];
       const result = results[i];

@@ -4,6 +4,8 @@ import { fetchDomainsText } from '../domainFetch';
 
 // 构造一个指定长度的文本 body，用于模拟超长响应
 const bigText = 'x'.repeat(11 * 1024 * 1024); // 超过 10MB 上限
+// 模块加载期捕获原生实现：beforeEach 会用桩类替换全局 AbortController
+const NativeAbortController = globalThis.AbortController;
 
 describe('fetchDomainsText', () => {
   beforeEach(() => {
@@ -69,5 +71,27 @@ describe('fetchDomainsText', () => {
     const res = await fetchDomainsText('//evil.com/list.txt');
     expect(res.ok).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('已取消的外部信号直接返回 aborted 且不发起请求', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const signal = { aborted: true, addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as AbortSignal;
+    const res = await fetchDomainsText('https://example.com/list.txt', { signal });
+    expect(res).toEqual({ ok: false, error: 'aborted' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('请求进行中被外部取消时返回 aborted（与超时区分）', async () => {
+    vi.stubGlobal('AbortController', NativeAbortController);
+    const controller = new AbortController();
+    vi.stubGlobal('fetch', vi.fn().mockImplementation((_url: string, init: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+      })
+    ));
+    const pending = fetchDomainsText('https://example.com/list.txt', { signal: controller.signal });
+    controller.abort();
+    await expect(pending).resolves.toEqual({ ok: false, error: 'aborted' });
   });
 });

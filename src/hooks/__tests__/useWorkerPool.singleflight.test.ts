@@ -123,4 +123,13 @@ describe('useRuleWorker · 串行路径单飞', () => {
 
     await expect(p1).resolves.toBeNull();
   });
+
+  it('卸载后不再创建 Worker（run 返回 null）', async () => {
+    const { result, unmount } = renderHook(() => useRuleWorker());
+    const { run } = result.current;
+    unmount();
+
+    await expect(run('parse', 'after-unmount.example.com')).resolves.toBeNull();
+    expect(MockWorker.instances).toHaveLength(0);
+  });
 });

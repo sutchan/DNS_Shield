@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useUrlManager.fetch.test.ts v3.22.4
+// src/hooks/__tests__/useUrlManager.fetch.test.ts v3.23.31
 // @vitest-environment jsdom
 // 单 URL 抓取契约（超时、失败提示、成功写回）
 // （原 useUrlManager.test.ts 按关注点拆分，本文件承接其中一个分组）
@@ -11,9 +11,9 @@ import { setup } from '../../test-utils/urlManagerTestKit';
 // fetchWithCache 由本文件直接控制；fetchFromUrls 替换 fileUtils 的网络副作用，
 // isValidHttpUrl 保留真实实现（校验语义正是本文件的断言对象）。
 const mocks = vi.hoisted(() => ({
-  fetchWithCache: vi.fn<(url: string) => Promise<string | null>>(),
+  fetchWithCache: vi.fn<(url: string, options?: { signal?: AbortSignal }) => Promise<string | null>>(),
   fetchFromUrls: vi.fn<
-    (urls: string[]) => Promise<{ content: string; failedUrls: { url: string; error: string }[] }>
+    (urls: string[], timeout?: number, signal?: AbortSignal) => Promise<{ content: string; failedUrls: { url: string; error: string }[] }>
   >()
 }));
 
@@ -63,7 +63,7 @@ describe('useUrlManager · 单 URL 抓取', () => {
       await result.current.fetchFromUrl();
     });
 
-    expect(mocks.fetchWithCache).toHaveBeenCalledWith('https://raw.githubusercontent.com/list.txt');
+    expect(mocks.fetchWithCache).toHaveBeenCalledWith('https://raw.githubusercontent.com/list.txt', { signal: expect.any(AbortSignal) });
     expect(setSourceInput).toHaveBeenCalledWith('a.example.com\nb.example.com');
     expect(parseSourceData).toHaveBeenCalledWith('a.example.com\nb.example.com');
     // withLoading 以 showToast(key, params) 调用，无参时第二参为 undefined

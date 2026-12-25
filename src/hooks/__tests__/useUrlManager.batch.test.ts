@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useUrlManager.batch.test.ts v3.22.4
+// src/hooks/__tests__/useUrlManager.batch.test.ts v3.23.31
 // @vitest-environment jsdom
 // 批量抓取契约（无效项过滤、失败保护与提示）
 // （原 useUrlManager.test.ts 按关注点拆分，本文件承接其中一个分组）
@@ -11,9 +11,9 @@ import { setup } from '../../test-utils/urlManagerTestKit';
 // fetchWithCache 由本文件直接控制；fetchFromUrls 替换 fileUtils 的网络副作用，
 // isValidHttpUrl 保留真实实现（校验语义正是本文件的断言对象）。
 const mocks = vi.hoisted(() => ({
-  fetchWithCache: vi.fn<(url: string) => Promise<string | null>>(),
+  fetchWithCache: vi.fn<(url: string, options?: { signal?: AbortSignal }) => Promise<string | null>>(),
   fetchFromUrls: vi.fn<
-    (urls: string[]) => Promise<{ content: string; failedUrls: { url: string; error: string }[] }>
+    (urls: string[], timeout?: number, signal?: AbortSignal) => Promise<{ content: string; failedUrls: { url: string; error: string }[] }>
   >()
 }));
 
@@ -64,7 +64,7 @@ describe('useUrlManager · 批量抓取', () => {
 
     expect(showToast).toHaveBeenCalledWith('invalidUrlsFiltered', { count: 1 });
     // 仅把合法 URL 交给抓取器
-    expect(mocks.fetchFromUrls).toHaveBeenCalledWith(['https://raw.githubusercontent.com/ok.txt']);
+    expect(mocks.fetchFromUrls).toHaveBeenCalledWith(['https://raw.githubusercontent.com/ok.txt'], 10000, expect.any(AbortSignal));
     expect(showToast).toHaveBeenCalledWith('loading', undefined);
     unmount();
   });
