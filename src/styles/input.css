@@ -1,4 +1,6 @@
-/* src/styles/input.css v3.23.14 — URL 导入区、编辑器、预览、预设标签（原 globals.css 相应段） */
+/* src/styles/input.css v3.23.24 — URL 导入区、预设标签、分类筛选、输入/输出编辑器
+   方向：编辑器为凹陷「代码纸」表面（--code-bg），行号槽位细线分隔；
+   预设与分类标签统一 6px 圆角、30px 高，分类计数保持 12px。 */
 
 /* ============================================
    URL Section (collapsible)
@@ -6,11 +8,11 @@
 .url-section {
   overflow: hidden;
   transition: max-height 350ms cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 250ms ease,
-              margin 250ms ease;
+              opacity 220ms ease,
+              margin 220ms ease;
   max-height: 600px;
   opacity: 1;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .url-section.collapsed {
@@ -22,7 +24,7 @@
 }
 
 .url-panel {
-  @apply p-4 rounded-xl border border-border bg-muted/40;
+  @apply p-3.5 rounded-lg border border-border bg-muted/40;
 }
 
 .url-input-row {
@@ -42,7 +44,7 @@
 }
 
 .url-item {
-  @apply flex items-center gap-2 px-2 py-1.5 rounded-lg bg-muted/50 text-[0.8125rem] font-mono;
+  @apply flex items-center gap-2 px-2 py-1.5 rounded-sm bg-muted/60 text-xs font-mono;
 }
 
 .url-item-icon {
@@ -54,59 +56,86 @@
 }
 
 .url-remove-btn {
-  @apply flex-shrink-0 h-6 w-6;
+  @apply flex-shrink-0;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 /* ============================================
-   Editor
+   Editor（输入/输出共用）
    ============================================ */
 .editor-container,
 .editor-wrapper {
-  @apply relative mb-5 border border-border rounded-xl overflow-hidden h-[504px];
-  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  @apply relative mb-4 border border-input rounded-lg overflow-hidden h-[504px];
+  background: hsl(var(--code-bg));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .editor-container:focus-within,
 .editor-wrapper:focus-within {
   border-color: hsl(var(--ring));
-  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.16);
 }
 
 .line-numbers {
-  @apply absolute left-0 top-0 bottom-0 w-11 pt-3 pr-2 text-right text-[0.75rem] leading-6 text-muted-foreground select-none bg-muted/40 font-mono overflow-hidden border-r border-border;
+  @apply absolute left-0 top-0 bottom-0 text-right text-xs select-none overflow-hidden font-mono;
+  width: 2.75rem;
+  padding: 0.75rem 0.625rem 0.75rem 0;
+  line-height: 1.5rem;
+  color: hsl(var(--code-gutter));
+  background: hsl(var(--muted) / 0.5);
+  border-right: 1px solid hsl(var(--border));
   white-space: pre;
   pointer-events: none;
 }
 
 .editor-textarea {
   /* 固定高度 = 20 行（24px × 20）+ 上下内边距（12px × 2）= 504px，
-     避免内容增减导致输入框忽高忽低；禁止拖拽 resize。
-     容器已固定 h-[504px]，此处同步高度保证左右严格对齐 */
-  @apply w-full h-full pt-3 pb-3 pl-[3.25rem] pr-3 text-[0.8125rem] font-mono bg-transparent resize-none;
+     与容器 h-[504px] 对齐，左右面板严格等高 */
+  @apply w-full h-full pl-[3.25rem] pr-3 text-[0.8125rem] resize-none font-mono;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
   line-height: 1.5rem;
   tab-size: 2;
+  background: transparent;
+  color: hsl(var(--code-fg));
+  border: 0;
 }
 
 .editor-textarea::placeholder {
-  @apply text-muted-foreground/80;
-}
-
-/* v3.23.14：首屏数据加载完成前覆盖编辑器的加载遮罩（不阻塞点击，遮罩本身 pointer-events: none） */
-.editor-loading {
-  @apply absolute inset-0 z-10 flex items-center justify-center gap-2 bg-background/80 text-xs text-muted-foreground;
-  pointer-events: none;
-}
-
-.editor-loading-spinner {
-  @apply h-4 w-4 animate-spin rounded-full border-2 border-muted border-t-primary;
+  color: hsl(var(--muted-foreground));
 }
 
 .editor-textarea:focus {
   outline: none;
 }
 
-/* Output preview (div-based, no resize, allow scroll) */
-/* 虚拟化预览：仅渲染可视区切片，容器保持总高度以维持滚动条比例 */
+/* 首屏数据加载完成前覆盖编辑器的加载遮罩（不阻塞点击） */
+.editor-loading {
+  @apply absolute inset-0 z-10 flex items-center justify-center gap-2 text-xs text-muted-foreground;
+  background: hsl(var(--code-bg) / 0.86);
+  pointer-events: none;
+}
+
+.editor-loading-spinner {
+  @apply h-4 w-4 animate-spin rounded-full border-2;
+  border-color: hsl(var(--border));
+  border-top-color: hsl(var(--primary));
+}
+
+.editor-preview {
+  @apply w-full h-full pl-[3.25rem] pr-3 text-[0.8125rem] font-mono overflow-auto whitespace-pre-wrap;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  line-height: 1.5rem;
+  tab-size: 2;
+  background: transparent;
+  color: hsl(var(--code-fg));
+  /* 长文本预览：屏外跳过渲染，降低首次布局/绘制成本 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 504px;
+}
+
 .editor-preview.is-virtualized {
   white-space: pre;
 }
@@ -130,71 +159,128 @@
   white-space: pre;
 }
 
-/* 域名分类筛选 chips：按上游来源多选过滤（数值来自真实分类索引） */
-.category-filter {
-  @apply flex flex-wrap items-center gap-2 mb-3;
+/* 空态预览：铺满编辑器并居中；无内容时不显示空行号槽 */
+.editor-wrapper:has(#output-preview-empty) .line-numbers {
+  display: none;
 }
 
-.category-chip {
-  @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs text-muted-foreground transition-colors;
+#output-preview-empty {
+  position: absolute;
+  inset: 0;
+  padding: 1.5rem;
 }
 
-.category-chip:hover {
-  @apply bg-muted;
+#output-preview-empty p {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: hsl(var(--muted-foreground));
 }
 
-.category-chip.active {
-  @apply border-primary bg-primary/10 text-primary;
-}
-
-.category-chip-count {
-  @apply rounded-full bg-background/70 px-1.5 text-[0.65rem] tabular-nums;
-}
-
-.category-chip.clear {
-  @apply border-dashed;
-}
-
-.editor-preview {
-  /* 与输入区一致固定 20 行高度（504px），内容超出内部滚动，避免面板忽高忽低。
-     容器已固定 h-[504px]，此处 h-full 保证与左侧输入框严格等高对齐 */
-  @apply w-full h-full pt-3 pb-3 pl-[3.25rem] pr-3 text-[0.8125rem] font-mono bg-transparent overflow-auto whitespace-pre-wrap;
-  line-height: 1.5rem;
-  tab-size: 2;
-  /* 长文本预览：屏外跳过渲染，降低首次布局/绘制成本（contain-intrinsic-size 防止滚动条抖动） */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 504px;
+#output-preview-empty-icon {
+  color: hsl(var(--primary) / 0.5);
 }
 
 .editor-actions {
-  @apply flex flex-wrap gap-2 justify-end mt-auto;
+  @apply flex flex-wrap items-center gap-2 justify-end mt-auto;
+}
+
+/* 清空为破坏性次级操作：默认低调，悬停才显露危险色 */
+.editor-actions #clear-btn {
+  color: hsl(var(--muted-foreground));
+}
+
+.editor-actions #clear-btn:hover {
+  color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive) / 0.45);
+  background: hsl(var(--destructive) / 0.08);
+}
+
+.editor-actions #parse-btn {
+  font-weight: 600;
+  min-width: 6.5rem;
 }
 
 /* ============================================
-   Presets
+   Presets（预设标签行）
    ============================================ */
-.preset-group,
 .preset-section {
-  @apply flex flex-wrap items-center gap-2 mb-4;
+  @apply flex flex-wrap items-center gap-2 mb-4 pb-3.5;
+  border-bottom: 1px dashed hsl(var(--border));
 }
 
 .preset-tags {
   @apply flex flex-wrap items-center gap-1.5;
 }
 
-.preset-label {
-  @apply text-[0.8125rem] font-medium text-muted-foreground mr-1;
-}
-
-.preset-chip,
 .preset-tag {
-  @apply inline-flex items-center px-2.5 py-1 rounded-lg text-[0.75rem] font-medium cursor-pointer transition-all duration-150;
+  @apply inline-flex items-center cursor-pointer text-xs font-medium;
+  min-height: 1.875rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-md);
 }
 
-.preset-chip-default {
-  @apply bg-primary text-primary-foreground shadow-sm;
+.preset-tag[aria-pressed='false'] {
+  background: hsl(var(--muted) / 0.7);
+  border-color: transparent;
+  color: hsl(var(--muted-foreground));
 }
 
-.preset-chip-outline {
-  @apply bg-muted text-muted-foreground hover:bg-secondary;
+.preset-tag[aria-pressed='false']:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.preset-tag[aria-pressed='true'] {
+  font-weight: 600;
+}
+
+/* ============================================
+   Category Filter（域名分类筛选）
+   ============================================ */
+.category-filter {
+  @apply flex flex-wrap items-center gap-1.5 mb-3.5;
+}
+
+.category-chip {
+  @apply inline-flex items-center gap-1.5 border text-xs cursor-pointer;
+  min-height: 1.875rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-md);
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.category-chip:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  background: hsl(var(--accent) / 0.6);
+  color: hsl(var(--foreground));
+}
+
+.category-chip.active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+
+.category-chip.clear {
+  border-style: dashed;
+  color: hsl(var(--muted-foreground));
+}
+
+.category-chip-count {
+  padding: 0 0.25rem;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--muted));
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-chip.active .category-chip-count {
+  background: hsl(var(--primary) / 0.16);
 }

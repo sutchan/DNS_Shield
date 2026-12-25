@@ -1,18 +1,17 @@
-/* src/styles/output.css v3.19.0 — 输出面板与设置面板（原 globals.css 相应段） */
+/* src/styles/output.css v3.23.24 — 输出面板（工具栏 / 产物读数带）与设置弹窗
+   方向：产物读数带为 4 格细线栅格（值在上、标签在下，值用等宽数字），
+   顶部 3px 钴蓝标线由 layout.css 的 .output-panel::before 提供。 */
 
-/* ============================================
-   Output Panel Specific
-   ============================================ */
 .output-body {
   @apply flex flex-1 flex-col p-5 sm:p-6;
 }
 
 .output-header {
-  @apply flex items-center justify-between gap-3 mb-5 flex-wrap;
+  @apply flex items-center justify-between gap-3 mb-4 flex-wrap;
 }
 
 .output-header .panel-title {
-  @apply flex items-center gap-2.5 flex-shrink-0;
+  @apply flex items-center gap-2 flex-shrink-0;
 }
 
 .output-toolbar {
@@ -20,9 +19,10 @@
 }
 
 /* 工具栏两个分区：格式区可压缩，图标按钮区固定且置于上层（z-index），
-   杜绝标签栏溢出后覆盖按钮（v3.15.4 线上实测修复）。 */
+   防止窄屏溢出后覆盖按钮（v3.15.4 线上实测修复） */
 .output-format-slot {
   @apply flex-1 min-w-0 flex items-center;
+  padding-left: 0.75rem;
 }
 
 .output-tool-actions {
@@ -31,24 +31,20 @@
   z-index: 1;
 }
 
-/* 格式控制区：v3.15.5 起为单一「格式」下拉（FormatSelect），12 种格式收敛到一个
-   菜单，不再有核心标签栏与「更多格式」两级入口；窄屏天然单行，
-   彻底消除标签栏溢出覆盖工具按钮的问题（v3.15.4 线上实测重叠 155px）。 */
+.output-tool-actions button {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
 .format-controls {
   @apply flex items-center gap-1.5 min-w-0 max-w-full flex-nowrap;
 }
 
 .format-select-trigger {
-  @apply flex-shrink-0;
+  @apply flex-shrink-0 justify-between font-medium;
+  min-width: 9.5rem;
 }
 
-/* v3.17.4：格式下拉与面板标题之间留出呼吸位（此前紧贴标题，读起来像同一串文字） */
-.output-format-slot {
-  padding-left: 0.75rem;
-}
-
-/* 窄屏（≤768px）：标题 / 格式区 / 图标按钮分三行垂直排列，
-   彻底消除横向挤压、文字截断与按钮重叠。 */
 @media (max-width: 768px) {
   .output-header {
     flex-direction: column;
@@ -72,41 +68,71 @@
   }
 }
 
-/* v3.19.0：移除与输入区重复的 merge-info 后，输出面板只保留一条产物统计带，
-   分隔线保留用于区分「预览区」与「操作区」。 */
-.output-stats {
-  @apply text-[0.8125rem] text-muted-foreground mb-1 px-0.5 pt-3;
-  border-top: 1px solid hsl(var(--border));
+/* 产物读数带：4 格细线栅格，值（等宽）在上、标签在下 */
+.preview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+  background: hsl(var(--border));
+  overflow: hidden;
+}
+
+.preview-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  background: hsl(var(--card));
+}
+
+.preview-stat-value {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: hsl(var(--foreground));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-stat-label {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .preview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ============================================
-   Settings Panel
+   Settings Panel（居中弹窗）
    ============================================ */
-.settings-panel {
-  overflow: hidden;
-  transition: max-height 350ms cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 250ms ease,
-              margin 250ms ease;
-  max-height: 800px;
-  opacity: 1;
-  margin-bottom: 1.25rem;
-}
-
-/* L2：设置面板改为居中弹窗 modal（对齐原型 settings-modal / settings-dialog） */
 .settings-modal {
   @apply fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 overflow-y-auto;
-  background: hsl(var(--overlay) / 0.5);
+  background: hsl(var(--overlay) / 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
 .settings-dialog {
-  /* v3.16.1：宽度由 560px 放宽至 600px，给 2 列字段与 3 列格式开关留出呼吸感 */
-  @apply relative w-full max-w-[600px] mt-12 sm:mt-16 rounded-xl border border-border bg-background shadow-xl;
+  @apply relative w-full max-w-[600px] mt-12 sm:mt-16 rounded-2xl border border-border bg-card;
   max-height: calc(100vh - 6rem);
   overflow-y: auto;
+  box-shadow: 0 24px 48px -16px hsl(var(--shadow-panel) / 0.45);
 }
 
 .settings-dialog-header {
-  @apply flex items-center justify-between px-5 py-4 border-b border-border sticky top-0 bg-background z-10;
+  @apply flex items-center justify-between px-5 py-3.5 border-b border-border sticky top-0 bg-card z-10;
 }
 
 .settings-dialog-title {
@@ -114,7 +140,7 @@
 }
 
 .settings-close {
-  @apply inline-flex items-center justify-center h-8 w-8 rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-accent;
+  @apply inline-flex items-center justify-center h-8 w-8 rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
 }
 
 .settings-inner {
@@ -122,7 +148,7 @@
 }
 
 .settings-group {
-  @apply flex flex-col gap-2 pt-3 mt-3 border-t border-border first:border-t-0 first:pt-0 first:mt-0;
+  @apply flex flex-col gap-2.5 pt-4 mt-4 border-t border-border first:border-t-0 first:pt-0 first:mt-0;
 }
 
 .settings-group-title {
@@ -130,32 +156,35 @@
 }
 
 .theme-seg-btn {
-  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm border border-border bg-background text-muted-foreground transition-colors hover:bg-accent;
+  @apply inline-flex items-center gap-1.5 h-9 px-3 rounded-md text-sm border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
 }
 
 .theme-seg-btn.active {
-  @apply bg-primary text-primary-foreground border-primary;
+  @apply bg-primary text-primary-foreground border-primary font-medium;
 }
 
-/* v3.22.1：设置弹窗语言选择（由顶栏迁入），与项目信息输入框同视觉语言 */
 .settings-language-select {
-  @apply w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent;
+  @apply w-full h-10 rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/50;
 }
 
-/* C：设置生成选项卡片 checkbox 网格（对齐原型 .opt-row + .box 视觉，2 列） */
+/* 生成选项卡片 checkbox 网格（2 列） */
 .opt-grid {
   @apply grid grid-cols-2 gap-2.5 mt-2;
 }
 
 .opt-card {
-  @apply inline-flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-background text-sm cursor-pointer select-none transition-colors hover:bg-accent;
+  @apply inline-flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-sm cursor-pointer select-none transition-colors;
+}
+
+.opt-card:hover {
+  @apply border-primary/40 bg-accent/40;
 }
 
 .opt-card:has(input[data-state="checked"]) {
-  @apply border-primary bg-primary/5;
+  @apply border-primary;
+  background: hsl(var(--primary) / 0.08);
 }
 
-/* v3.16.1：奇数个卡片时末项整行铺满，避免右下角半行留白 */
 .opt-card-wide {
   grid-column: 1 / -1;
 }
@@ -168,26 +197,26 @@
   @apply text-sm text-foreground;
 }
 
-/* 输出规则类型：12 个格式独立显示/隐藏开关（对齐原型 .box + .on）。
-   v3.16.1：由 auto-fill(minmax 80px) 改等宽 3 列——原方案在同一行塞下 5 个
-   按钮，长标签（AdGuard 黑名单 / 纯域名列表）被迫折行且各按钮宽度不一。 */
+/* 输出规则类型：12 个格式等宽 3 列（≤480px 回落 2 列） */
 .fmt-grid {
   @apply grid grid-cols-3 gap-2 mt-1;
 }
 
 .fmt-box {
-  /* 等高 + 单行不折行，长度差异仅体现在留白而非行高 */
-  @apply inline-flex items-center justify-center px-2 py-2.5 rounded-md border border-border bg-background text-[0.8125rem] font-medium text-muted-foreground cursor-pointer select-none transition-colors hover:bg-accent;
+  @apply inline-flex items-center justify-center px-2 py-2.5 rounded-md border border-border bg-card text-xs font-medium text-muted-foreground cursor-pointer select-none transition-colors;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.fmt-box.on {
-  @apply border-primary bg-primary text-primary-foreground;
+.fmt-box:hover {
+  @apply border-primary/40 bg-accent/40 text-accent-foreground;
 }
 
-/* 窄屏（≤480px）：格式开关回落 2 列，保证最长的「AdGuard 黑名单」不被截断 */
+.fmt-box.on {
+  @apply border-primary bg-primary text-primary-foreground font-semibold;
+}
+
 @media (max-width: 480px) {
   .fmt-grid {
     @apply grid-cols-2;

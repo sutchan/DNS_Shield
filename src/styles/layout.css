@@ -1,21 +1,18 @@
-/* src/styles/layout.css v3.22.1 — 布局骨架与面板容器（原 globals.css Layout/Panel 段） */
+/* src/styles/layout.css v3.23.24 — 布局骨架、顶栏品牌与面板外壳
+   方向：细线分层 + 收紧圆角（8px 面板/按钮），输出面板以 3px 钴蓝顶线标识为「产物」。 */
 
-/* ============================================
-   Layout
-   ============================================ */
 .container,
 .container-main {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-5 sm:py-8;
 }
 
-/* 工作台左右两栏等宽：md 起 1:1（此前 lg 为 5:7 非对称，按需求统一回等宽）；窄屏单列。
-   两列均用 minmax(0,1fr) 防止长域名/预览内容撑破栅格。 */
+/* 工作台左右两栏等宽（md 起 1:1），窄屏单列；minmax(0,1fr) 防止长域名撑破栅格 */
 .main-content {
-  @apply grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)];
+  @apply grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-6;
 }
 
 .app-header {
-  @apply flex flex-col gap-3 mb-6;
+  @apply mb-5 pb-4 border-b border-border;
 }
 
 .header-top {
@@ -27,25 +24,44 @@
 }
 
 .brand-icon {
-  @apply flex items-center justify-center w-10 h-10 rounded-xl;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.12), hsl(var(--primary) / 0.04));
+  @apply flex items-center justify-center w-9 h-9 rounded-lg border;
+  background: hsl(var(--accent));
+  border-color: hsl(var(--primary) / 0.25);
 }
 
 .app-title {
-  @apply text-[1.625rem] sm:text-2xl font-bold tracking-tight leading-tight;
+  @apply text-[1.125rem] font-bold tracking-tight leading-tight;
   letter-spacing: -0.02em;
 }
 
 .app-subtitle {
-  @apply text-sm text-muted-foreground tracking-normal;
+  @apply text-[0.8125rem] text-muted-foreground leading-snug mt-0.5;
+}
+
+/* 顶栏图标按钮：36px 方形、1px 描边，不抢工作台操作区权重 */
+#header-actions button {
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 /* ============================================
    Panel — the container for input/output
    ============================================ */
-/* v3.15.6：面板阴影由 1px/0.04 加强为双层柔和阴影，与 98.5% 背景拉开层次 */
 .panel {
-  @apply flex flex-col flex-1 rounded-xl border border-border bg-card shadow-[0_1px_3px_0_rgba(0,0,0,0.06),0_1px_2px_-1px_rgba(0,0,0,0.04)] overflow-hidden;
+  @apply relative flex flex-col flex-1 rounded-xl border border-border bg-card overflow-hidden;
+  box-shadow: 0 1px 2px hsl(var(--shadow-panel) / 0.05);
+}
+
+/* 输出面板是「产物」：顶部 3px 钴蓝标线，与输入面板的素面区分角色 */
+.output-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: hsl(var(--primary));
+  z-index: 2;
 }
 
 .panel-body {
@@ -53,44 +69,46 @@
 }
 
 .panel-header {
-  @apply flex items-center justify-between mb-5;
+  @apply flex items-center justify-between gap-2 mb-4;
 }
 
 .panel-title {
-  @apply flex items-center gap-2.5;
+  @apply flex items-center gap-2;
 }
 
-/* v3.15.6：面板标题图标统一主色，输入/输出两侧视觉一致 */
+/* 面板标题图标：26px 钴蓝浅底芯片，让左右面板标题形成统一仪表语言 */
 .panel-title > svg {
-  @apply text-primary;
+  @apply flex-shrink-0 p-[0.3rem] rounded-md text-primary;
+  width: 1.625rem;
+  height: 1.625rem;
+  background: hsl(var(--primary) / 0.1);
 }
 
 .panel-title h2 {
-  @apply text-[1.0625rem] font-semibold tracking-tight;
+  @apply text-base font-semibold tracking-tight;
+  letter-spacing: -0.01em;
 }
 
-/* Input section — 输入面板的左边框强调；
-   内边距与 output-body（p-5 sm:p-6）保持一致，使左右面板文本框在同一基线对齐 */
 .input-section {
   @apply flex flex-col p-5 sm:p-6;
 }
 
 /* Section header — 区段标题栏（含折叠按钮） */
 .section-header {
-  @apply flex items-center justify-between mb-4 gap-2;
+  @apply flex items-center justify-between gap-2 mb-4;
 }
 
 .section-header h2 {
-  @apply text-[1.0625rem] font-semibold tracking-tight;
+  @apply text-base font-semibold tracking-tight;
 }
 
 /* Collapse button — 折叠/展开按钮 */
 .collapse-btn {
-  @apply inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground;
+  @apply inline-flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground hover:text-foreground;
 }
 
 .collapse-icon {
-  @apply inline-block text-[0.625rem] transition-transform duration-200;
+  @apply inline-block transition-transform duration-200;
   transform: rotate(0deg);
 }
 

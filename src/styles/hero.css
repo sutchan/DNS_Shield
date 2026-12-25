@@ -1,135 +1,186 @@
-/* src/styles/hero.css v3.19.0 — Hero 区、预览统计、动效降级（原 globals.css 相应段） */
+/* src/styles/hero.css v3.23.24 — 深墨仪表顶罩 Hero、快速入门三步与动效降级
+   方向：「信号控制台」——深墨底 + 蓝图网格 + 白色文案；右侧快速入门为细线列表，
+   序号用等宽数字而非蓝色圆徽，避免首屏出现第三个主色块。 */
 
-/* ============================================
-   Hero（v3.15.2 移除右侧 black/white 面板；v3.15.6 单栏视觉增强；
-   v3.16.1 lg+ 改「左文案 + 右快速入门」双栏，消除大屏右侧留白；
-   v3.17.0 双栏竖向分隔线改由伪元素绘制并定位在两栏间隙中点，视觉居中）
-   ============================================ */
-/* v3.19.0：去掉双层渐变「洗白」，工具型产品以纯色 + 1px 边框保持安静；
-   同时压缩内边距与外边距，把首屏权重让给下方编辑器。 */
 .hero {
-  @apply mb-5 rounded-xl border-0 bg-muted/40 overflow-hidden;
+  position: relative;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-2xl);
+  border: 1px solid hsl(var(--hero-line));
+  color: hsl(var(--hero-fg));
+  overflow: hidden;
+  background:
+    radial-gradient(120% 130% at 88% -10%, hsl(var(--hero-glow) / 0.42), transparent 58%),
+    linear-gradient(180deg, hsl(var(--hero-bg)) 0%, hsl(var(--hero-bg-2)) 100%);
+}
+
+/* 蓝图坐标网格：只在顶罩上半部微微显现，底部渐隐，不干扰文案 */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(hsl(var(--hero-line) / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--hero-line) / 0.55) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, hsl(0 0% 0% / 0.85), transparent 88%);
+  mask-image: linear-gradient(180deg, hsl(0 0% 0% / 0.85), transparent 88%);
 }
 
 .hero-inner {
-  @apply grid grid-cols-1 gap-4 px-5 py-5 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-10;
+  @apply relative grid grid-cols-1 gap-5 px-5 py-6 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-10;
 }
 
 .hero-copy {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-3.5;
 }
 
 .hero-kicker {
-  @apply inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-primary;
+  @apply inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold;
+  color: hsl(var(--hero-accent));
+  letter-spacing: 0.01em;
 }
 
-/* v3.17.4：标题用 text-wrap: balance 消除「末字单独成行」的孤字断行，
-   字号略降一档（lg 2.375rem → 2.25rem）以适配更窄的文案列。 */
-/* v3.19.0：中文标题统一走 sans 700 + 负字距，避免 Georgia/SimSun 与
-   系统黑体正文混排；标题略收一档以配合压缩后的 Hero。 */
 .hero-title {
-  @apply text-[1.625rem] sm:text-[2rem] font-bold tracking-tight leading-[1.2] font-sans;
-  letter-spacing: -0.02em;
+  @apply font-bold font-sans;
+  font-size: clamp(1.75rem, 1.15rem + 2.4vw, 2.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: hsl(var(--hero-fg));
   text-wrap: balance;
 }
 
 .hero-desc {
-  @apply text-[0.9375rem] sm:text-[1rem] leading-relaxed text-muted-foreground;
-  max-width: 38rem;
-  text-wrap: balance;
+  @apply text-[0.9375rem] sm:text-base;
+  max-width: 34rem;
+  line-height: 1.7;
+  color: hsl(var(--hero-muted));
+  text-wrap: pretty;
 }
 
-/* CTA 组：位于描述下方、快速入门之前，主次按钮并排（v3.15.6 上移更醒目） */
 .hero-cta {
-  @apply flex flex-wrap items-center gap-2.5;
+  @apply flex flex-wrap items-center gap-2.5 mt-1;
 }
 
-/* 快速入门：窄屏与正文以细分隔线区分，三步卡片通栏铺开；
-   大屏（lg+）移入右栏竖排，竖向分隔线改由伪元素绘制（v3.17.0） */
+/* Hero 内按钮：主 CTA 为浅色实底（在墨色罩上最高对比），次 CTA 为透底描边 */
+.hero-cta .hero-cta-start {
+  @apply font-semibold;
+  background: hsl(var(--hero-fg));
+  color: hsl(var(--hero-cta-fg));
+  border-color: transparent;
+}
+
+.hero-cta .hero-cta-start:hover {
+  background: hsl(var(--hero-fg) / 0.9);
+  color: hsl(var(--hero-cta-fg));
+}
+
+.hero-cta .hero-cta-settings {
+  background: transparent;
+  color: hsl(var(--hero-fg));
+  border-color: hsl(var(--hero-line));
+}
+
+.hero-cta .hero-cta-settings:hover {
+  background: hsl(var(--hero-fg) / 0.08);
+  color: hsl(var(--hero-fg));
+  border-color: hsl(var(--hero-line));
+}
+
+/* 焦点环在深墨底上改用浅蓝 accent，保证可见 */
+.hero *:focus-visible {
+  outline-color: hsl(var(--hero-accent));
+}
+
+/* 快速入门：窄屏置于文案下方并以顶线分隔；lg+ 移入右栏竖排 */
 .quickstart {
-  @apply mt-1 pt-5 border-t border-border/70;
+  position: relative;
+  padding-top: 1.25rem;
+  border-top: 1px solid hsl(var(--hero-line));
 }
 
 .quickstart .usage-guide-title {
-  @apply mb-3;
+  @apply text-[0.875rem] font-semibold mb-2;
+  letter-spacing: 0.01em;
+  color: hsl(var(--hero-fg));
 }
 
-/* Hero 内快速入门贴住卡片底部，去掉 Footer 场景的 mb-4 */
 .quickstart .usage-steps {
-  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.quickstart .usage-step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5625rem 0.375rem;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid hsl(var(--hero-line) / 0.85);
+  border-radius: 0;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.quickstart .usage-step:first-child {
+  border-top: 0;
+}
+
+.quickstart .usage-step:hover {
+  background: hsl(var(--hero-fg) / 0.07);
+}
+
+.quickstart .step-number {
+  flex: none;
+  width: auto;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+  color: hsl(var(--hero-accent));
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.quickstart .step-content {
+  @apply flex flex-col gap-0.5;
+}
+
+.quickstart .step-title {
+  @apply text-[0.875rem] font-semibold;
+  color: hsl(var(--hero-fg));
+  transition: color 150ms ease;
+}
+
+.quickstart .step-desc {
+  @apply text-[0.8125rem];
+  line-height: 1.55;
+  color: hsl(var(--hero-muted));
+}
+
+.quickstart .usage-step:hover .step-title {
+  color: hsl(var(--hero-accent));
+}
+
+.quickstart .usage-step:focus-visible {
+  outline: 2px solid hsl(var(--hero-accent));
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 @media (min-width: 1024px) {
   .quickstart {
-    @apply relative mt-0 border-t-0 pt-0 pl-10;
+    padding-top: 0;
+    padding-left: 2rem;
+    border-top: 0;
+    border-left: 1px solid hsl(var(--hero-line));
   }
-
-  /* 竖向分隔线：原 border-l 贴住右栏内容左缘、偏居间隙一侧；
-     改为绝对定位在 lg:gap-10（2.5rem）的中点（右栏左缘外 1.25rem），
-     使线条在 hero-inner 两栏之间居中，高度与右栏内容齐平 */
-  .quickstart::before {
-    content: "";
-    @apply absolute top-0 bottom-0 w-px;
-    left: -1.25rem;
-    background: hsl(var(--border) / 0.7);
-  }
-
-  .quickstart .usage-steps {
-    @apply grid-cols-1 gap-3;
-  }
-
-  .quickstart .usage-step {
-    @apply p-3;
-  }
-}
-
-/* ============================================
-   Output Preview Stats (对齐原型 previewStats)
-   ============================================ */
-.preview-stats {
-  /* v3.17.1：取消胶囊后改由间距分隔（与输入区 .stats-compact 的 gap-x-5 统一）
-     v3.19.0：移除重复的 merge-info 后，此处是输出面板唯一的「产物统计」带，
-     字号提升到 13px 保证辅助文本可读性 */
-  @apply flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-[0.8125rem] text-muted-foreground;
-}
-
-/* 域名分类筛选（T-P2-01 / T-P2-05，挂载于 InputPanel，索引不可用时整体隐藏） */
-.category-filter {
-  @apply flex flex-wrap items-center gap-2 mb-4;
-}
-
-.category-chip {
-  @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-[0.75rem] text-foreground transition-colors;
-}
-
-.category-chip:hover {
-  @apply border-primary/50;
-}
-
-.category-chip.active {
-  @apply border-primary bg-primary/10 text-primary;
-}
-
-.category-chip.clear {
-  @apply border-dashed text-muted-foreground;
-}
-
-.category-chip-count {
-  @apply rounded-full bg-muted px-1.5 text-[0.65rem] text-muted-foreground;
-}
-
-.category-chip.active .category-chip-count {
-  @apply bg-primary/15 text-primary;
-}
-
-/* v3.17.1：取消胶囊形轮廓（圆角 / 内边距 / 灰底），改纯文本；
-   与输入区统计条「色点 + 纯文本」的轻量视觉保持一致 */
-.preview-stat {
-  @apply inline-flex items-center gap-1.5;
-}
-
-.preview-stat-value {
-  @apply font-semibold text-foreground tabular-nums;
 }
 
 /* ============================================

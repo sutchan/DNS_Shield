@@ -1,36 +1,9 @@
-/* src/styles/stats.css v3.23.14 — 统计条与 Worker 进度条（原 globals.css Stats 段） */
+/* src/styles/stats.css v3.23.24 — 输入区统计读数与 Worker 进度条
+   口径：数值用等宽数字（tabular-nums），语义色点改为 6px 方形「信号格」，
+   与圆形按钮/胶囊形成区分；辅助标签保持 ≥12px。 */
 
-/* ============================================
-   Stats
-   ============================================ */
-.stats-grid {
-  @apply grid grid-cols-5 gap-2 mb-5;
-}
-
-/* v3.16.1：统计项由胶囊底 Badge 简化为「色点 + 纯文本」，加大水平间距替代胶囊分隔 */
 .stats-compact {
-  @apply flex flex-wrap gap-x-5 gap-y-2 mb-5;
-}
-
-/* Worker 处理进度条：仅大文本解析/排序/去重进行时出现 */
-.process-progress {
-  @apply flex items-center gap-3 mb-3;
-}
-
-.process-progress-track {
-  @apply relative flex-1 h-1.5 rounded-full bg-muted overflow-hidden;
-}
-
-.process-progress-bar {
-  @apply h-full rounded-full bg-primary transition-[width] duration-200;
-}
-
-.process-progress-text {
-  @apply text-xs text-muted-foreground tabular-nums whitespace-nowrap;
-}
-
-.stat-item {
-  @apply flex flex-col items-center gap-0.5 px-2 py-2.5 rounded-xl bg-muted/60 text-center;
+  @apply flex flex-wrap items-center gap-x-4 gap-y-2 mb-4;
 }
 
 .stat-badge {
@@ -38,12 +11,16 @@
 }
 
 .stat-value {
-  @apply text-sm font-semibold leading-none tracking-tight;
+  @apply text-sm font-semibold leading-none;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: hsl(var(--foreground));
 }
 
-/* v3.23.14：首屏加载态 —— 占位符弱化 + 加载提示，避免数字先 0 后跳变 */
+/* 首屏加载态 —— 占位符弱化 + 加载提示，避免数字先 0 后跳变 */
 .stats-compact.is-loading .stat-value {
-  @apply text-muted-foreground;
+  color: hsl(var(--muted-foreground));
 }
 
 .stats-loading {
@@ -51,13 +28,44 @@
 }
 
 .stat-label {
-  @apply inline-flex items-center gap-1 text-[0.75rem] text-muted-foreground leading-none;
+  @apply inline-flex items-center text-xs leading-none text-muted-foreground;
 }
 
-/* 统计圆点 —— 对齐原型 .input-panel 的 .stat-dot（black/allow/dns 三类语义色） */
+/* 统计信号格：6px 方形，block 红 / allow 绿 / dns 钴蓝 */
 .stat-dot {
-  @apply inline-block w-1.5 h-1.5 rounded-full flex-shrink-0;
+  @apply inline-block flex-shrink-0;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 1px;
 }
-.stat-dot.block { @apply bg-destructive; }
-.stat-dot.allow { @apply bg-green-500; }
-.stat-dot.dns { @apply bg-primary; }
+
+.stat-dot.block {
+  background-color: hsl(var(--destructive));
+}
+
+.stat-dot.allow {
+  background-color: hsl(var(--success));
+}
+
+.stat-dot.dns {
+  background-color: hsl(var(--primary));
+}
+
+/* Worker 处理进度条：仅大文本解析/排序/去重进行时出现 */
+.process-progress {
+  @apply flex items-center gap-3 mb-4;
+}
+
+.process-progress-track {
+  @apply relative flex-1 h-1 rounded-sm bg-muted overflow-hidden;
+}
+
+.process-progress-bar {
+  @apply h-full rounded-sm bg-primary transition-[width] duration-200;
+}
+
+.process-progress-text {
+  @apply text-xs text-muted-foreground whitespace-nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
