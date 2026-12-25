@@ -5,7 +5,21 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.24 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.25 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.25] - 2026-12-25
+
+### Added
+- 新增 `e2e/visual.spec.ts` 视觉回归契约门禁（随 `npm run check:a11y` 执行）：以计算样式断言锁定浅色/深色令牌、Hero 深墨顶罩与主 CTA、输出面板钴蓝顶线、代码纸编辑器、4 格等宽读数带、主操作位置、页脚版本号格式与完整对比度、窄屏工具栏同排及 `/about/` 排版
+
+### Changed
+- 窄屏（≤768px）输出工具栏优化：格式下拉与两个图标按钮保持同一行（触发器可收缩），不再换到第三行；同步 `docs/SPEC.md` §4.4 与目录说明
+
+### Removed
+- 清理未引用的历史样式类：`loading-overlay/spinner/text/content`、`logo-shield`、`url-panel`、`container-main`、`panel-body`、`section-header`（含对应 `@keyframes spin`）
+
+### Docs
+- 同步 `docs/SPEC.md` 目录说明与 §4.4、`docs/tasks.md` 实时指标与当前状态速览；升级至 v3.23.25 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.24] - 2026-12-25
 
