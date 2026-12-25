@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.23.15 -->
+<!-- PROMPT.md v3.23.19 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -79,6 +79,7 @@ npm run check:a11y
 - `check:api-contract` 默认 3100 端口常被占用，可改用 3101 做等价冒烟。
 - Playwright 缺 bundled chromium 且 CLI 不支持 `--channel`，用 `.tmp/` 临时配置指定系统 Chrome channel，用完即删。
 - `check:doc-facts` 在无 `.tmp/vitest.json` 时会现场采集 vitest 用例数，须先完成 `npm ci`。
+- 可选线上巡检（需联网，不在默认 CI）：`npm run check:online` 比对线上首页版本、`/domains.txt`、`/category-index.txt`、`/adguard.txt` 与仓库一致性，支持 `--url=` 与 `--allow-lag`。
 - Windows 本机 Vitest 默认 `forks` worker 会报 `TypeError: Cannot read properties of undefined (reading 'config')` / `Failed to start forks worker`：一条 `npm run verify:local` 即可完成 vmForks 覆盖测试、`.tmp/vitest.json` 预生成、`check:doc-facts`、lint 与 tsc（内部清空 `NODE_OPTIONS` 绕开 safe-delete 护栏）；追加 `--full` 可再串联构建、API 契约冒烟与系统 Chrome a11y 门禁（临时配置用完即删），实现见 `scripts/checks/verify-local.mjs`。
 - Windows 大小写不敏感文件系统上若 `docs/tasks.md` 被写成 `docs/TASKS.md`，`check:task-drift` 会误报 30+ 处「第二份任务清单」；用 Node 两步重命名（`docs/TASKS.md` → 临时名 → `docs/tasks.md`）恢复规范大小写后复验。
 - 若 `tsc` / `lint` / `vitest` 报 `Cannot find module vitest` / `lucide-react`，说明本机 `node_modules` 受损：请在自己的终端执行 `npm ci` 恢复，不要在 IDE 沙箱内反复重试重装。

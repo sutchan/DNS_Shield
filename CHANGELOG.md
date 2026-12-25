@@ -5,7 +5,20 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.18 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.19 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.19] - 2026-12-25
+
+### Fixed
+- `public/service-worker.js`：数据文件（`.txt`/`.conf`/`.yaml`/`.db`）与页面导航改为 network-first（在线取最新并回填缓存，离线回退缓存），静态资源保持 cache-first；缓存名升至 `dns-shield-cache-v4` 并在激活阶段清理旧缓存，修复回访用户命中旧版本页面 / 旧分类索引（644 行）的问题
+
+### Added
+- `src/app/__tests__/service-worker.test.ts`：vm 沙箱执行的 Service Worker 缓存策略契约测试（7 用例）
+- `scripts/checks/check-online-consistency.mjs` 与 `npm run check:online`：可选线上一致性巡检（首页版本 / `domains.txt` / `category-index.txt` / `adguard.txt`，支持 `--url=` 与 `--allow-lag`）
+
+### Docs
+- 同步 `docs/SPEC.md` §7.2 / §11 / §12.2、`PROMPT.md`、`README.md`、`README.en.md`；全量测试 67 套件 / 433 用例
+- 升级至 v3.23.19 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.18] - 2026-12-25
 
