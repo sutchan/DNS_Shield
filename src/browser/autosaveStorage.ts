@@ -1,7 +1,8 @@
-// src/hooks/autosaveStorage.ts v3.23.3
+// src/hooks/autosaveStorage.ts v3.23.31
 // 自动保存存储层：以 IndexedDB 为主（突破 LocalStorage 5MB 上限，支撑超长规则列表），
 // 不可用时（SSR / 隐私模式 / 配额超限）自动降级 localStorage，保证功能不中断。
 // 读取时若 IndexedDB 尚无数据而 localStorage 存有旧草稿，会一次性迁移到 IndexedDB。
+// v3.23.31：迁移标记仅在正文写入成功后打上（失败可重试）；写入前校验 50M 上限避免无谓搬运。
 
 import { idbGet, idbSet, idbDelete, STORE_KV } from './idb';
 
@@ -77,8 +78,9 @@ export const readAutosave = async (): Promise<string | null> => {
 
   const migrated = await idbGet<boolean>(STORE_KV, MIGRATED_KEY);
   if (!migrated) {
-    await idbSet(STORE_KV, AUTOSAVE_KEY, legacy);
-    await idbSet(STORE_KV, MIGRATED_KEY, true);
+    // 仅正文写入成功才打迁移标记；失败时下次挂载仍会重试，避免草稿长期滞留在 localStorage
+    const stored = await idbSet(STORE_KV, AUTOSAVE_KEY, legacy);
+    if (stored) await idbSet(STORE_KV, MIGRATED_KEY, true);
   }
   return legacy;
 };
@@ -108,6 +110,8 @@ export interface AutosaveWriteResult {
  * 任一路径失败都返回结果而非 void，由调用方弹出用户可见告警。
  */
 export const writeAutosave = async (text: string): Promise<AutosaveWriteResult> => {
+  // 超过 IndexedDB 通道上限直接拒绝：既不会在主路径成功，也无法降级到 5MB 通道
+  if (text.length > AUTOSAVE_MAX_LENGTH) return { ok: false, reason: 'oversize' };
   const now = Date.now().toString();
   const stored = await idbSet(STORE_KV, AUTOSAVE_KEY, text);
   if (stored) {

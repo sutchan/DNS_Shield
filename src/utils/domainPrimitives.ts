@@ -1,9 +1,16 @@
-// src/utils/domainPrimitives.ts v3.23.26
+// src/utils/domainPrimitives.ts v3.23.31
 // 域名/IP 校验与规范化原始能力，供 domainValidator 编排及各格式解析器复用。
 // 解析结果类型 ParseResult/ParseStats 统一在 types/formats.ts 定义，此处仅做类型引用。
+// v3.23.31：补强域名校验——拒绝超长标签（>63）、超长域名（>253）、
+// 纯数字 TLD 与 IP 字面量（如 1.2.3.4 / 192.168.1.1 不再误判为合法域名）。
 
 // 域名正则表达式（允许可选通配符前缀 *.，供 RPZ 等格式保留子域通配语义）
 const DOMAIN_REGEX = /^(?:\*\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
+
+/** DNS 单标签上限（RFC 1035） */
+const MAX_LABEL_LENGTH = 63;
+/** 域名总长上限（RFC 1035，不含末尾点） */
+const MAX_DOMAIN_LENGTH = 253;
 
 // IP 地址校验（IPv4 / IPv6）
 const IPV4_REGEX = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
@@ -37,6 +44,13 @@ const isValidIpv6 = (ip: string): boolean => {
 
 // 验证域名格式
 export const isValidDomain = (domain: string): boolean => {
+  if (!domain) return false;
+  const bare = domain.startsWith('*.') ? domain.slice(2) : domain;
+  if (bare.length > MAX_DOMAIN_LENGTH) return false;
+  const labels = bare.split('.');
+  if (labels.some((label) => label.length > MAX_LABEL_LENGTH)) return false;
+  // 纯数字 TLD 不是合法域名（同时拒绝 1.2.3.4 / 192.168.1.1 等 IP 字面量）
+  if (/^\d+$/.test(labels[labels.length - 1])) return false;
   return DOMAIN_REGEX.test(domain);
 };
 

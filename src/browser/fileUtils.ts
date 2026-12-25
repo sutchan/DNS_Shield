@@ -1,6 +1,7 @@
-// src/browser/fileUtils.ts v3.23.26
+// src/browser/fileUtils.ts v3.23.31
 import { logger } from '../utils/logger';
-import { isSameOriginPath, parseContentLength, exceedsSizeLimit } from '../utils/fetchGuards';
+import { isSameOriginPath } from '../utils/fetchGuards';
+import { MAX_RESPONSE_SIZE, readBodyWithSizeLimit } from './bodyReader';
 
 const MAX_URL_LENGTH = 2048;
 const MAX_FILENAME_LENGTH = 255;

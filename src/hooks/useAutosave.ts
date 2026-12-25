@@ -1,6 +1,7 @@
-// src/hooks/useAutosave.ts v3.22.0
+// src/hooks/useAutosave.ts v3.23.31
 // 自动保存编排：挂载时恢复本地草稿（IndexedDB 优先，localStorage 降级），
 // 并按固定间隔持久化当前输入。存储读写细节见 autosaveStorage / utils/idb。
+// v3.23.31：pagehide / visibilitychange(hidden) 时立即落盘，避免关闭页面丢失一个间隔内的编辑。
 
 'use client';
 import { useEffect, type MutableRefObject, type RefObject } from 'react';
@@ -62,19 +63,37 @@ export const useAutosave = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 定时持久化：仅创建一次，通过 ref 读取最新输入
+  // 定时持久化 + 页面隐藏时立即落盘：仅创建一次，通过 ref 读取最新输入
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const timer = setInterval(() => {
-      if (!sourceInputRef.current.trim()) return;
-      // 写入失败必须让用户知道：>5MB 且 IndexedDB 不可用时草稿会丢失（T-AUD-H04）
-      void writeAutosave(sourceInputRef.current).then((result) => {
-        if (!result.ok) {
-          logger.warn('Autosave failed:', result.reason);
-          showToastRef.current('autosaveFailed');
-        }
-      });
-    }, AUTOSAVE_INTERVAL_MS);
-    return () => clearInterval(timer);
+    let writing = false;
+    // notifyFailure：定时保存失败必须让用户知道（>5MB 且 IndexedDB 不可用时草稿会丢失，T-AUD-H04）；
+    // 页面隐藏期间不弹 toast（用户已离开当前视图），只记录日志
+    const persist = (notifyFailure: boolean) => {
+      if (writing || !sourceInputRef.current.trim()) return;
+      writing = true;
+      void writeAutosave(sourceInputRef.current)
+        .then((result) => {
+          if (!result.ok) {
+            logger.warn('Autosave failed:', result.reason);
+            if (notifyFailure) showToastRef.current('autosaveFailed');
+          }
+        })
+        .finally(() => {
+          writing = false;
+        });
+    };
+    const timer = setInterval(() => persist(true), AUTOSAVE_INTERVAL_MS);
+    const onPageHide = () => persist(false);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') persist(false);
+    };
+    window.addEventListener('pagehide', onPageHide);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('pagehide', onPageHide);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
   }, [sourceInputRef, showToastRef]);
 };

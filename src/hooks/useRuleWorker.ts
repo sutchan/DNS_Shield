@@ -1,39 +1,23 @@
-// src/hooks/useRuleWorker.ts v3.22.4
+// src/hooks/useRuleWorker.ts v3.23.31
 // 规则处理 Worker 的主线程控制器：负责 Worker 生命周期、请求/响应配对、
 // 进度回调与耗时统计。不支持 Worker 的环境（SSR / 老旧浏览器）返回 null，
 // 由调用方回退主线程同步处理，保证功能不中断。
 // v3.16.0：parse 任务行数达到 PARALLEL_PARSE_THRESHOLD 时改走分片 Worker 池
 // 多核并行求值（useWorkerPool），失败自动落回单 Worker 串行路径。
+// v3.23.31：类型与阈值拆至 useRuleWorker.types.ts（re-export 保持 API 稳定）；
+// 卸载后 disposedRef 阻止在途异步分支重新创建 Worker。
 
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { logger } from '../utils/logger';
 import { countLines } from '../utils/lineCount';
-import type { ParsedData } from '../types';
-import type { ParseStats } from '../types/formats';
 import type { RuleWorkerResponse, RuleWorkerTask } from '../workers/ruleProcessor.worker';
 import { useWorkerPool } from './useWorkerPool';
 import { runParallelParse, shouldUseParallelParse } from '../workers/ruleWorkerParallel';
+import { WORKER_LINE_THRESHOLD, type PendingTask, type RuleProgress, type RuleWorkerResult } from './useRuleWorker.types';
 
-/** 超过该行数才移交 Worker：低于此规模同步解析更快，避免 Worker 启动开销 */
-export const WORKER_LINE_THRESHOLD = 5000;
-
-export type RuleWorkerResult =
-  | { kind: 'parsed'; data: ParsedData; stats: ParseStats; elapsed: number }
-  | { kind: 'text'; text: string; removedCount?: number; elapsed: number };
-
-export interface RuleProgress {
-  processed: number;
-  total: number;
-  /** 处理耗时（毫秒）；任务进行中为 null，完成后写入 */
-  elapsed: number | null;
-}
-
-interface PendingTask {
-  // 允许 null：表示任务已过期被作废（调用方按序号守卫丢弃，不触发主线程兜底重解析）
-  resolve: (value: RuleWorkerResult | null) => void;
-  onProgress?: (progress: { processed: number; total: number }) => void;
-}
+export { WORKER_LINE_THRESHOLD } from './useRuleWorker.types';
+export type { RuleProgress, RuleWorkerResult } from './useRuleWorker.types';
 
 export const useRuleWorker = () => {
   const workerRef = useRef<Worker | null>(null);
@@ -45,6 +29,8 @@ export const useRuleWorker = () => {
   // 投递速度时，文本副本会在 Worker 侧堆积，内存随投递次数线性放大直至 OOM
   const inflightRef = useRef<{ key: string; id: number; promise: Promise<RuleWorkerResult | null> } | null>(null);
   const seqRef = useRef(0);
+  // 卸载标记：卸载后仍在等待并行分支的 run 不得再创建 Worker（防泄漏）
+  const disposedRef = useRef(false);
   const [isSupported] = useState(
     () => typeof window !== 'undefined' && typeof Worker !== 'undefined'
   );
@@ -53,7 +39,7 @@ export const useRuleWorker = () => {
 
   // 惰性创建并复用 Worker；创建失败返回 null，调用方回退同步路径
   const ensureWorker = useCallback((): Worker | null => {
-    if (!isSupported) return null;
+    if (!isSupported || disposedRef.current) return null;
     if (workerRef.current) return workerRef.current;
     try {
       const worker = new Worker(new URL('../workers/ruleProcessor.worker.ts', import.meta.url));
@@ -99,10 +85,12 @@ export const useRuleWorker = () => {
 
   // 卸载时释放 Worker 与挂起任务
   useEffect(() => {
+    disposedRef.current = false; // StrictMode 二次挂载时恢复可用
     // 在 effect 体内取出挂起表引用：cleanup 阶段直接用 ref.current 会被
     // react-hooks/exhaustive-deps 判定为「清理时可能已变化」的值
     const pendingTasks = pendingRef.current;
     return () => {
+      disposedRef.current = true;
       workerRef.current?.terminate();
       workerRef.current = null;
       // 释放挂起任务：必须 resolve，否则调用方的 await 永挂、进度条永久卡死（T-P1-14）
