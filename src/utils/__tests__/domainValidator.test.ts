@@ -1,11 +1,6 @@
 // src/utils/__tests__/domainValidator.test.ts v3.23.30
 import { describe, it, expect } from 'vitest';
-import {
-  isValidDomain,
-  isValidIp,
-  normalizeDomain,
-  parseDomainLine,
-} from '../domainValidator';
+import { isValidDomain, isValidIp, normalizeDomain, parseDomainLine } from '../domainValidator';
 
 describe('isValidDomain', () => {
   it('接受常规域名', () => {
