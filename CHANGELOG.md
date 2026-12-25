@@ -5,7 +5,14 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.16 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.17 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.17] - 2026-12-25
+
+### Docs
+- `docs/tasks-done.md` 补录第四十至四十七轮（v3.23.6～v3.23.16）归档条目（新增 §二十三），同步头部同步时间戳与最后审查行
+- 活跃文档头部 `最后审查` 与 `文档集版本` 统一校准至 2026-12-25 / v3.23.17（`docs/README.md`、`01-overview.md`、`03-modules.md`、`04-api.md`、`05-*`、`06-faq-troubleshooting.md`、`07-improvements.md`、`TEMP-FILES.md`、`SPEC.md`、`CHECKLIST.md`、`openapi.yaml`、`config.yaml`、`README.md`、`README.en.md`、`DEPLOYMENT.md`）
+- 升级至 v3.23.17 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.16] - 2026-12-25
 
