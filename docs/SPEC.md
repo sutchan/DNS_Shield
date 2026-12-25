@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-25（与 package.json v3.23.21 对齐） · 文档集版本：v3.23.17
+> 最后审查：2026-12-25（与 package.json v3.23.22 对齐） · 文档集版本：v3.23.17
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源（历史 fork 托管） | https://github.com/sutchan/DNS_Shield（raw 预设源，见 §9.3，勿改） |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.21 |
+| 当前版本 | v3.23.22 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -361,7 +361,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.21 |
+| 版本号 | 3.23.22 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -489,7 +489,7 @@ dns-shield/
 
 ### 7.1 分支保留策略（2026-11-21 起）
 
-- **仅保留 `main`（主干）与 `dev`（备份）两个分支**，本地与远程均不保留其它长期分支；历史 `fix/*` / `rebuild` 与全部 `dependabot/*` 分支已清理。
+- **仅保留 `main`（主干）与 `dev`（备份）两个分支**，本地与远程均不保留其它长期分支；历史 `fix/*` / `rebuild` 与全部 `dependabot/*` 分支已清理。2026-12-25 起 `.github/dependabot.yml` 已删除（dependabot 关闭），依赖与 Action 升级改为人工发起 PR 审核。
 - 依赖升级（尤其 Next / TypeScript / Tailwind / ESLint 等破坏性大版本）**不在 `dev` 之外单独建长期分支**；如需评估，从 `dev` 切临时分支逐个验证后合入，验证完即删。
 - `auto/aggregate-upstream` 是自动化域名聚合分支：其提交只改 `public/domains.txt`，由 `aggregate.yml` 创建；合并后应删除远程分支（2026-11-21 已合并至 `main` 并删除）。
 - 分支合并前须区分「真更新」与「回退」：`ahead>0` 不等于可合并——`rebuild` 分支虽 ahead=1 但把版本回退到 v3.9.10 并引入已废弃的 `edgeone.json`，禁止直接合入 `main`。

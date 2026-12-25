@@ -5,7 +5,17 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.21 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.22 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.22] - 2026-12-25
+
+### Removed
+- 删除 `.github/dependabot.yml`（关闭 dependabot）；此前已清理远端全部分支，仅保留 `main` 与 `dev`
+- 依赖与 Action 升级改为人工发起 PR 审核（`docs/config.yaml` 与 `docs/SPEC.md` §7.1 同步）
+
+### Docs
+- 同步 `docs/SPEC.md` §7.1、`docs/config.yaml`、`.github/CONTRIBUTING.md` 的 dependabot 表述
+- 升级至 v3.23.22 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.21] - 2026-12-25
 
