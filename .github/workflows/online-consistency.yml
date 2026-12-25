@@ -1,0 +1,59 @@
+﻿# .github/workflows/online-consistency.yml
+# ---------------------------------------------------------------------------
+# Online Consistency —— 定时巡检线上站点与仓库当前版本 / 数据的一致性
+#
+# 触发时机：
+#   - 每日 01:23 UTC（北京时间 09:23）定时运行，避开整点高峰
+#   - 手动触发（workflow_dispatch，可勾选「允许线上滞后」）
+#
+# 特点：
+#   - 可选门禁，不阻断 PR / push；只做线上与 main 的漂移告警
+#   - 无需安装依赖：check-online-consistency.mjs 仅用 Node 内置 fetch 与仓库文件
+#   - 检查：首页页脚版本、/domains.txt 内容一致、/category-index.txt 覆盖线上
+#     黑名单、/adguard.txt 条目计数与线上黑白名单自洽
+# ---------------------------------------------------------------------------
+name: Online Consistency Check
+
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+    inputs:
+      allow-lag:
+        description: '允许线上版本 / 数据滞后于仓库 main（只校验线上自洽）'
+        type: boolean
+        default: false
+
+# 同一时刻只跑一轮，避免定时与手动触发重叠
+concurrency:
+  group: online-consistency
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NO_COLOR: '1'
+  FORCE_COLOR: '0'
+  CI: 'true'
+
+jobs:
+  online-consistency:
+    name: Online Data Consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: ./.github/actions/setup
+        with:
+          install: 'false'
+
+      - name: Check online consistency
+        shell: bash
+        run: |
+          if [ "${{ github.event.inputs.allow-lag }}" = "true" ]; then
+            node scripts/checks/check-online-consistency.mjs --allow-lag | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            node scripts/checks/check-online-consistency.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

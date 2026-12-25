@@ -5,7 +5,16 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.20 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.21 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.21] - 2026-12-25
+
+### Added
+- `.github/workflows/online-consistency.yml`：线上一致性巡检接入定时 CI（每日 01:23 UTC + `workflow_dispatch` 可勾选 `allow-lag`），不阻断 PR；运行 `scripts/checks/check-online-consistency.mjs` 并将结果写入 job summary
+
+### Docs
+- 同步 `docs/SPEC.md` §7.2、`PROMPT.md` 对线上巡检定时任务的说明
+- 升级至 v3.23.21 并同步文档版本展示位与 12 格式产物头
 
 ## [3.23.20] - 2026-12-25
 

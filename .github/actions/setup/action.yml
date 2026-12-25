@@ -1,6 +1,6 @@
 ﻿# .github/actions/setup/action.yml
 # ---------------------------------------------------------------------------
-# 复合动作（composite action）：统一 CI / Deploy / Release 四个工作流的运行时准备。
+# 复合动作（composite action）：统一 CI / Deploy / Release / Aggregate / Online 等工作流的运行时准备。
 #
 # 关键点（踩坑记录，勿随意改动顺序）：
 #   1. 本项目使用 npm（v3.22.0 起移除 pnpm 依赖）：锁文件为 package-lock.json，
