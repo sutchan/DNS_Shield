@@ -33,7 +33,7 @@ npm run check:task-drift               # 任务型表述 / 第二份任务清单
 node scripts/checks/check-openapi.mjs         # OpenAPI 7 路径
 node scripts/checks/check-security-headers.mjs # next.config.js 与 edgeone.json 安全头一致
 npm run check:api-contract             # 端点契约冒烟
-npm run check:a11y                     # axe 无障碍扫描（CI build job）
+npm run check:a11y                     # axe 无障碍扫描 + 视觉契约回归（CI build job）
 npm run lint && npx tsc --noEmit && npm run test
 ```
 
