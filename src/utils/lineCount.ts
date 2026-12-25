@@ -1,4 +1,4 @@
-// src/utils/lineCount.ts v3.22.3
+// src/utils/lineCount.ts v3.23.28
 // 统一的行数统计工具：在 countIterableLines 的共享实现上叠加单槽记忆化。
 //
 // 背景：同一「文本行数」逻辑此前散落三处（useAsyncRuleProcessing /
@@ -14,7 +14,12 @@ let lastText: string | null = null;
 let lastCount = 0;
 
 export const countLines = (text: string): number => {
-  if (!text) return 0;
+  if (!text) {
+    // 释放对上一段大文本的引用，避免清空输入后内存无法回收
+    lastText = null;
+    lastCount = 0;
+    return 0;
+  }
   // 引用相等即同一文本（调用方传递的是同一个 state 值），复用上次结果
   if (text === lastText) return lastCount;
   lastText = text;

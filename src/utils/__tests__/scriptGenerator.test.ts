@@ -1,6 +1,6 @@
-// src/utils/__tests__/scriptGenerator.test.ts v3.23.6
+// src/utils/__tests__/scriptGenerator.test.ts v3.23.28
 import { describe, it, expect } from 'vitest';
-import { generateRouterScript } from '../scriptGenerator';
+import { defaultRuleUrlForTarget, generateRouterScript } from '../scriptGenerator';
 
 describe('scriptGenerator', () => {
   const testUrl = 'https://example.com/dnsmasq.conf';
@@ -39,6 +39,22 @@ describe('scriptGenerator', () => {
   });
 
   // T-AUD-H03：脚本以 root 覆盖 dnsmasq 配置，任何 TLS 校验降级都属高危回归
+  it('默认按目标选择对应格式产物，且 URL 参数以 -- 分隔防选项注入', () => {
+    expect(defaultRuleUrlForTarget('smartdns')).toMatch(/\/smartdns\.conf$/);
+    expect(defaultRuleUrlForTarget('pihole')).toMatch(/\/pihole\.txt$/);
+    expect(generateRouterScript({ ruleUrl: '', target: 'pihole' })).toContain('/pihole.txt');
+    for (const target of ['openwrt', 'merlin', 'padavan', 'smartdns', 'pihole'] as const) {
+      const script = generateRouterScript({ ruleUrl: testUrl, target });
+      expect(script, target).toContain('-- "$URL"');
+      expect(script, target).toContain('trap ');
+    }
+  });
+
+  it('拒绝非 https 或畸形规则源 URL', () => {
+    expect(() => generateRouterScript({ ruleUrl: '--config=/etc/passwd', target: 'openwrt' })).toThrow();
+    expect(() => generateRouterScript({ ruleUrl: 'http://example.com/a', target: 'openwrt' })).toThrow(/https/);
+  });
+
   it('never disables TLS certificate verification (T-AUD-H03)', () => {
     const targets = ['openwrt', 'merlin', 'padavan', 'smartdns', 'pihole'] as const;
     for (const target of targets) {

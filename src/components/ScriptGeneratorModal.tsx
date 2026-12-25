@@ -1,4 +1,4 @@
-// src/components/ScriptGeneratorModal.tsx v3.23.2
+// src/components/ScriptGeneratorModal.tsx v3.23.28
 // 路由器与 DNS 守护进程同步脚本生成弹窗
 'use client';
 import * as React from 'react';
@@ -7,7 +7,7 @@ import { useT } from '../context/AppContext';
 import { Button } from './ui/Button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select';
 import { copyToClipboard } from '../browser/fileUtils';
-import { generateRouterScript, RouterScriptTarget } from '../utils/scriptGenerator';
+import { defaultRuleUrlForTarget, generateRouterScript, RouterScriptTarget } from '../utils/scriptGenerator';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { useModalExitMount } from '../hooks/useModalExitMount';
 
@@ -28,7 +28,7 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
 
   const scriptContent = React.useMemo(() => {
     return generateRouterScript({
-      ruleUrl: 'https://raw.githubusercontent.com/sutchan/DNS_Shield/main/public/dnsmasq.conf',
+      ruleUrl: defaultRuleUrlForTarget(target),
       target,
     });
   }, [target]);
@@ -39,6 +39,8 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
       setCopied(true);
       showToast('routerScriptCopied');
       setTimeout(() => setCopied(false), 2000);
+    } else {
+      showToast('copyFailed');
     }
   };
 

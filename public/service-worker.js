@@ -1,4 +1,4 @@
-// public/service-worker.js v3.23.19
+// public/service-worker.js v3.23.28
 // PWA 服务 worker 实现 - 安全加固版
 // v3.23.19：数据文件（.txt/.conf/.yaml/.db）与页面导航改为 network-first（在线取最新，离线回退缓存），
 // 避免旧 SW 缓存把旧版本页面 / 旧分类索引 / 旧黑名单长期返回给回访用户；静态资源仍 cache-first。
@@ -55,6 +55,11 @@ const networkFirst = async (request) => {
   const cache = await caches.open(CACHE_NAME);
   try {
     const response = await fetch(request);
+    // 服务端 5xx 等非 ok 响应也应回退缓存，避免在线但上游故障时展示错误页
+    if (!response.ok) {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+    }
     await cachePutSafe(cache, request, response);
     return response;
   } catch {

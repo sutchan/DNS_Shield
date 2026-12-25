@@ -1,4 +1,4 @@
-// src/utils/parseLine.ts v3.15.0
+// src/utils/parseLine.ts v3.23.28
 // 单行域名解析：支持 12 种过滤格式的入站解析（hosts/dnsmasq/AdGuard/Pi-hole/Bind RPZ/
 // SmartDNS/Unbound/纯域名/白名单），实现「粘贴任意格式 → 统一结构」。
 // 校验原语（isValidDomain/isValidIp/normalizeDomain）复用 domainPrimitives，避免重复定义；
@@ -7,6 +7,7 @@
 import { type ParseResult } from '../types/formats';
 import { isValidDomain, isValidIp, normalizeDomain } from './domainPrimitives';
 import { parseRegexRule } from './regexRules';
+import { isUnsupportedExtendedRule, findInlineCommentIndex } from './parseLine.comments';
 
 // 解析单行域名
 export const parseDomainLine = (line: string): ParseResult => {
@@ -14,11 +15,6 @@ export const parseDomainLine = (line: string): ParseResult => {
 
   if (!trimmed) {
     return { type: 'empty', originalLine: line };
-  }
-
-  const hashIndex = trimmed.indexOf('#');
-  if (hashIndex === 0) {
-    return { type: 'comment', originalLine: line };
   }
 
   // 正则规则：必须在剥离内联注释之前识别——AdGuard 正则本体可能包含 '#'
@@ -35,6 +31,13 @@ export const parseDomainLine = (line: string): ParseResult => {
     };
   }
 
+  if (isUnsupportedExtendedRule(trimmed)) {
+    return { type: 'comment', originalLine: line };
+  }
+  if (trimmed.startsWith('#')) {
+    return { type: 'comment', originalLine: line };
+  }
+  const hashIndex = findInlineCommentIndex(trimmed);
   const content = hashIndex >= 0 ? trimmed.substring(0, hashIndex).trim() : trimmed;
 
   if (!content) {

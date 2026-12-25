@@ -1,4 +1,4 @@
-// src/components/InputPanel.tsx v3.23.24
+// src/components/InputPanel.tsx v3.23.28
 'use client';
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -120,7 +120,7 @@ const InputPanel: React.FC<InputPanelProps> = ({
         {STAT_ITEMS.map(({ key, labelKey, dot }) => (
           <span key={key} className="stat-badge">
             {dot && <span className={`stat-dot ${dot}`} aria-hidden="true" />}
-            <span className="stat-value" id={key} aria-label={String(t[labelKey])}>{isLoading ? '—' : stats[key]}</span>
+            <span className="stat-value" id={key}>{isLoading ? '—' : stats[key]}</span>
             <span className="stat-label">{String(t[labelKey])}</span>
           </span>
         ))}

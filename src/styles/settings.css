@@ -67,7 +67,7 @@
   @apply border-primary/40 bg-accent/40;
 }
 
-.opt-card:has(input[data-state="checked"]) {
+.opt-card:has([data-state="checked"]) {
   @apply border-primary;
   background: hsl(var(--primary) / 0.08);
 }

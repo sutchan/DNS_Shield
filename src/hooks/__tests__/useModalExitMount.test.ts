@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useModalExitMount.test.ts v3.23.6
+// src/hooks/__tests__/useModalExitMount.test.ts v3.23.28
 // @vitest-environment jsdom
 // 弹窗退出动画延迟卸载契约：打开立即挂载、关闭延迟卸载、重开取消卸载。
 import { createElement } from 'react';
@@ -49,6 +49,13 @@ describe('useModalExitMount', () => {
   it('open 为 false 时保持卸载', () => {
     const h = setup(false);
     expect(h.mounted).toBe(false);
+    h.unmount();
+  });
+
+  it('open 由 false→true 的首帧即挂载，确保 useModalA11y 能聚焦关闭按钮', () => {
+    const h = setup(false);
+    h.setOpen(true);
+    expect(h.mounted).toBe(true);
     h.unmount();
   });
 

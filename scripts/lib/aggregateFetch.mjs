@@ -1,4 +1,4 @@
-// scripts/lib/aggregateFetch.mjs v3.22.4
+// scripts/lib/aggregateFetch.mjs v3.23.28
 // 从 aggregate-upstream.mjs 拆出的上游抓取与域名提取（T-REFACTOR-01）。
 // 纯函数 + IO 编排分离；出站护栏复用 src/utils/fetchGuards.ts，杜绝两份实现漂移。
 import {
@@ -27,14 +27,17 @@ export async function fetchTextGuarded(url, allowedHosts, timeoutMs) {
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
     if (!isAllowedFetchUrl(current, allowedHosts)) throw new Error(`出站 URL 不合法: ${current}`);
     const controller = new AbortController();
+    // 超时覆盖到响应体读完：避免上游只发响应头后卡死导致聚合任务永久挂起
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     let res;
     try {
       res = await fetch(current, { signal: controller.signal, redirect: 'manual' });
-    } finally {
+    } catch (err) {
       clearTimeout(timer);
+      throw err;
     }
     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+      clearTimeout(timer);
       const location = new URL(res.headers.get('location'), current).toString();
       if (!isAllowedRedirect(hop, location, allowedHosts)) throw new Error(`重定向被拒绝: ${location}`);
       current = location;
@@ -49,7 +52,11 @@ export async function fetchTextGuarded(url, allowedHosts, timeoutMs) {
     if (exceedsSizeLimit(declared, 0)) {
       throw new Error(`响应体超过 ${MAX_FETCH_BYTES} 字节上限（Content-Length=${declared}）`);
     }
-    if (!res.body) return await res.text();
+    if (!res.body) {
+      const text = await res.text();
+      clearTimeout(timer);
+      return text;
+    }
     const reader = res.body.getReader();
     const chunks = [];
     let total = 0;
@@ -65,6 +72,7 @@ export async function fetchTextGuarded(url, allowedHosts, timeoutMs) {
         chunks.push(value);
       }
     } finally {
+      clearTimeout(timer);
       reader.releaseLock();
     }
     return Buffer.concat(chunks).toString('utf8');

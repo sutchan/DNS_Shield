@@ -1,4 +1,4 @@
-// src/utils/__tests__/fetchGuards.test.ts v3.23.6
+// src/utils/__tests__/fetchGuards.test.ts v3.23.28
 // 出站 fetch 护栏纯函数回归（T-AUD-L02 / T-AUD-M02）。
 import { describe, it, expect } from 'vitest';
 import {
@@ -15,6 +15,9 @@ describe('isSameOriginPath', () => {
     expect(isSameOriginPath('//evil.example.com/domains.txt')).toBe(false);
     expect(isSameOriginPath('https://example.com/domains.txt')).toBe(false);
     expect(isSameOriginPath('domains.txt')).toBe(false);
+    // WHATWG URL 会把反斜杠当斜杠，必须拒绝以阻断 /\evil.com 同源绕过
+    expect(isSameOriginPath('/\\evil.example.com/x')).toBe(false);
+    expect(isSameOriginPath('/\tdomains.txt')).toBe(false);
   });
 });
 
@@ -41,6 +44,10 @@ describe('parseContentLength', () => {
     expect(parseContentLength(null)).toBeNull();
     expect(parseContentLength('abc')).toBeNull();
     expect(parseContentLength('-1')).toBeNull();
+    expect(parseContentLength(' ')).toBeNull();
+    expect(parseContentLength('1e3')).toBeNull();
+    expect(parseContentLength('0x10')).toBeNull();
+    expect(parseContentLength('9007199254740992')).toBeNull();
   });
 });
 

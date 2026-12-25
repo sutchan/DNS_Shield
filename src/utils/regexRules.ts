@@ -1,10 +1,12 @@
-// src/utils/regexRules.ts v3.11.0
+// src/utils/regexRules.ts v3.23.28
 // 正则规则的双向语法转换。
 // 技术事实（避免生成无法生效的规则）：
 //   - AdGuard 以 /pattern/ 表达正则过滤，@@/pattern/ 为例外（白名单）；
 //   - Pi-hole FTL（v5.7+）以 regex:pattern 表达正则阻断；
 //   - dnsmasq 本身不支持正则过滤（仅精确 / 后缀 / 通配），
 //     故不提供 dnsmasq 正则输出，避免生成无法生效的配置。
+
+import { forEachLine } from './iterateLines';
 
 /** 正则规则的源语法 */
 export type RegexSource = 'adguard' | 'pihole';
@@ -64,11 +66,11 @@ export const convertRegexRule = (rule: RegexRule, target: RegexSource): string =
 /** 提取文本中全部正则规则（跳过注释与空行） */
 export const extractRegexRules = (text: string): RegexRule[] => {
   const rules: RegexRule[] = [];
-  for (const line of text.split('\n')) {
+  forEachLine(text, (line) => {
     const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('!')) continue;
+    if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('!')) return;
     const rule = parseRegexRule(trimmed);
     if (rule) rules.push(rule);
-  }
+  });
   return rules;
 };

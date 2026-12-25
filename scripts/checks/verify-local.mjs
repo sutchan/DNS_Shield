@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/checks/verify-local.mjs v3.23.11
+// scripts/checks/verify-local.mjs v3.23.28
 // 本机等价复验一键入口：绕开 Windows forks worker 异常与 IDE safe-delete 护栏，
 // 串联覆盖率测试、Vitest JSON 报告预生成、文档事实门禁、lint、类型检查；
 // --full 追加生产构建、API 契约冒烟与系统 Chrome a11y 门禁。
@@ -49,10 +49,12 @@ try {
     const result = spawnSync(cmd, args, { stdio: 'inherit', env });
     if (result.status !== 0) {
       console.error(`verify:local 失败于 ${name}（退出码 ${result.status ?? 'signal'}）`);
-      process.exit(result.status || 1);
+      process.exitCode = result.status || 1;
+      break;
     }
   }
 } finally {
   if (full) rmSync(chromeConfig, { force: true });
 }
+if (process.exitCode) process.exit(process.exitCode);
 console.log(`\nverify:local${full ? ' --full' : ''} 全通过`);

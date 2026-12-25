@@ -1,4 +1,4 @@
-// src/utils/domainFetch.ts v3.23.23
+// src/utils/domainFetch.ts v3.23.28
 // 从指定 URL 拉取域名文本，带 10s 超时（AbortController）与体积安全上限。
 // 流式读取并按累计字节数强制截断（不信任 content-length 头，防 DoS）。
 // 支持 ETag 条件请求（If-None-Match）：命中 304 时返回 notModified，由调用方复用缓存正文。
@@ -70,6 +70,9 @@ export const fetchDomainsText = async (
     // 优先用 content-length 头快速拒绝超大响应（解析口径与聚合脚本一致）
     const contentLength = parseContentLength(response.headers.get('content-length'));
     if (exceedsSizeLimit(contentLength, 0, MAX_BYTES)) {
+      // 提前返回前取消响应体，避免浏览器继续后台下载超限内容
+      void response.body?.cancel().catch(() => {});
+      controller.abort();
       return { ok: false, error: 'too_large' };
     }
 

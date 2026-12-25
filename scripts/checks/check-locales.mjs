@@ -109,8 +109,8 @@ const baseKeys = Object.keys(flatten(JSON.parse(readFileSync(join(localesDir, ba
 const baseSet = new Set(baseKeys);
 
 // ---- 独立基线校验（T-P0-02a 核心）----
-// 首次运行无清单时自动引导生成，避免阻塞；其余情况用已提交的清单比对。
-const baselineSet = readBaselineKeys(true);
+// 基线清单必须入库；缺失时失败（仅 --update-baseline 显式刷新），防止集体缺键绕过门禁。
+const baselineSet = readBaselineKeys(false);
 const baselineMissing = [...baselineSet].filter((k) => !baseSet.has(k)); // 基线有、zh-cn 无 → 集体缺键
 const baselineExtra = [...baseSet].filter((k) => !baselineSet.has(k));   // zh-cn 有、基线无 → 新增键未同步清单
 

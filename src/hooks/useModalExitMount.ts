@@ -1,4 +1,4 @@
-// src/hooks/useModalExitMount.ts v3.23.2
+// src/hooks/useModalExitMount.ts v3.23.28
 // 弹窗退出动画延迟卸载：open 为 true 立即挂载，变 false 后保留 delay 毫秒再卸载。
 // 从 GuideModal / RuleTesterModal / ScriptGeneratorModal 三处相同实现抽离。
 import * as React from 'react';
@@ -18,5 +18,7 @@ export function useModalExitMount(open: boolean, delay = 200): boolean {
     return () => clearTimeout(timer);
   }, [open, delay]);
 
-  return mounted;
+  // open 由 false→true 的首帧 mounted 仍为 false，但 DOM 必须立即挂载，
+  // 否则 useModalA11y 的 effect 早于 closeBtnRef 就绪，初始焦点与焦点陷阱均失效。
+  return mounted || open;
 }

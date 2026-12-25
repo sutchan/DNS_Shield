@@ -1,4 +1,4 @@
-// src/components/RuleTesterModal.tsx v3.23.2
+// src/components/RuleTesterModal.tsx v3.23.28
 // 域名拦截匹配独立测试弹窗：支持实时输入任意域名或 URL 进行规则匹配分析
 'use client';
 import * as React from 'react';
@@ -82,6 +82,7 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
               placeholder={t.ruleTesterInputPlaceholder}
               className="flex-1"
               id="rule-tester-input"
+              aria-label={t.ruleTesterInputPlaceholder}
               autoFocus
             />
             <Button type="submit" variant="default" id="rule-tester-submit-btn">

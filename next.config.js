@@ -107,7 +107,7 @@ const nextConfig = {
   },
   env: {
     version: appVersion,
-    NEXT_PUBLIC_BUILD_ID: buildTimeId()
+    NEXT_PUBLIC_BUILD_ID: process.env.NEXT_PUBLIC_BUILD_ID || buildTimeId()
   },
   devIndicators: {
     buildActivity: false

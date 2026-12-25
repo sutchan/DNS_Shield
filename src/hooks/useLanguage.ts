@@ -1,4 +1,4 @@
-// src/hooks/useLanguage.ts v3.20.1
+// src/hooks/useLanguage.ts v3.23.28
 import { useState, useEffect, useRef } from 'react';
 import { supportedLanguages, getTranslation, loadTranslation, isLanguageLoaded } from '../utils/i18n';
 import { Translation } from '../types';
@@ -55,7 +55,10 @@ export const useLanguage = () => {
       setCurrentLang(landed);
       setT(loaded as Translation);
       if (typeof window !== 'undefined') {
-        try { localStorage.setItem('lang', landed); } catch { /* 隐私模式不可用 */ }
+        // 仅当目标语言包真正加载成功才持久化，避免弱网一次失败覆盖用户原偏好
+        if (isLanguageLoaded(safeLang)) {
+          try { localStorage.setItem('lang', landed); } catch { /* 隐私模式不可用 */ }
+        }
         applyDocumentLocale(landed);
       }
     });

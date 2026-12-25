@@ -1,4 +1,4 @@
-// src/app/__tests__/service-worker.test.ts v3.23.19
+// src/app/__tests__/service-worker.test.ts v3.23.28
 // Service Worker 缓存策略契约测试（vm 沙箱执行 public/service-worker.js）：
 // 数据文件（.txt/.conf/.yaml/.db）与页面导航必须 network-first（修复旧缓存返回旧版本/旧分类计数），
 // 离线时回退缓存；静态资源保持 cache-first；缓存名升级后激活阶段清理旧缓存。
@@ -133,6 +133,14 @@ describe('Service Worker 缓存策略', () => {
     const sw = createHarness(async () => {
       throw new Error('offline');
     });
+    sw.seed('dns-shield-cache-v4', '/domains.txt', makeBasicResponse('cached-domains'));
+    const res = await sw.dispatchFetch({ url: `${ORIGIN}/domains.txt`, method: 'GET', mode: 'cors' });
+    expect(res!.status).toBe(200);
+    expect(await res!.text()).toBe('cached-domains');
+  });
+
+  it('数据文件上游返回 5xx 时回退缓存而非直接展示错误响应', async () => {
+    const sw = createHarness(async () => makeBasicResponse('gateway error', 503));
     sw.seed('dns-shield-cache-v4', '/domains.txt', makeBasicResponse('cached-domains'));
     const res = await sw.dispatchFetch({ url: `${ORIGIN}/domains.txt`, method: 'GET', mode: 'cors' });
     expect(res!.status).toBe(200);

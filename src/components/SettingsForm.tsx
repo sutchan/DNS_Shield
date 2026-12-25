@@ -1,4 +1,4 @@
-// src/components/SettingsForm.tsx v3.22.1
+// src/components/SettingsForm.tsx v3.23.28
 // 设置面板内部的表单内容（项目信息 / 生成选项 / 输出格式开关 / 语言 / 外观主题）。
 // 从 SettingsPanel 抽离以保持主文件 ≤200 行，公开渲染契约不变。
 // v3.16.1：修正重复的「输出规则类型」空分组（仅剩真实标题一处）、
@@ -12,8 +12,8 @@ import { Input } from './ui/Input';
 import { Label } from './ui/Label';
 import { Checkbox } from './ui/Checkbox';
 import SettingsLanguage from './SettingsLanguage';
-import { Language, Settings as SettingsType, FormatType } from '../types';
-import { ALL_FORMATS } from '../types/formats';
+import SettingsFormatToggles from './SettingsFormatToggles';
+import { Language, Settings as SettingsType } from '../types';
 import type { Translation } from '../types/translation';
 
 interface SettingsFormProps {
@@ -135,28 +135,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
           />
           <span className="opt-card-label">{t.showAllFormats}</span>
         </label>
-        <div className="fmt-grid" id="settings-format-toggles">
-          {ALL_FORMATS.map((fmt: FormatType) => {
-            const active = settings.visibleFormats.length === 0 || settings.visibleFormats.includes(fmt);
-            return (
-              <button
-                type="button"
-                key={fmt}
-                className={`fmt-box ${active ? 'on' : ''}`}
-                id={`settings-fmt-toggle-${fmt}`}
-                aria-pressed={active}
-                onClick={() => setSettings((prev) => {
-                  const set = new Set(prev.visibleFormats);
-                  if (set.has(fmt)) set.delete(fmt);
-                  else set.add(fmt);
-                  return { ...prev, visibleFormats: Array.from(set) };
-                })}
-              >
-                <span className="fmt-box-label">{t[`${fmt}Format` as keyof typeof t] as string}</span>
-              </button>
-            );
-          })}
-        </div>
+        <SettingsFormatToggles visibleFormats={settings.visibleFormats} setSettings={setSettings} t={t} />
       </div>
 
       {/* 语言分组（v3.22.1 由顶栏迁入；明暗切换已在下方外观分组内，顶栏不再重复） */}

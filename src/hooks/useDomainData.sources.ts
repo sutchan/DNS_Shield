@@ -1,4 +1,4 @@
-// src/hooks/useDomainData.sources.ts v3.23.23
+// src/hooks/useDomainData.sources.ts v3.23.28
 // 从 useDomainData.ts 拆出的数据源加载编排（T-REFACTOR-01）。
 // 默认直接加载站点自带内置数据 public/domains.txt（同源 /domains.txt），
 // 仅在 NEXT_PUBLIC_DOMAINS_URL 覆写为外部源时保留「外部源优先、同源兜底」行为。
@@ -16,8 +16,8 @@ interface DomainSourceArgs {
   setSourceInput: React.Dispatch<React.SetStateAction<string>>;
   parseSourceData: (text?: string) => void;
   lineNumbersRef: React.RefObject<HTMLDivElement | null>;
-  sourceInputRef: React.MutableRefObject<string>;
   autosaveRestoredRef: React.MutableRefObject<boolean>;
+  userEditedRef: React.MutableRefObject<boolean>;
   showToastRef: React.MutableRefObject<ShowToast>;
 }
 
@@ -25,8 +25,8 @@ export const useDomainSources = ({
   setSourceInput,
   parseSourceData,
   lineNumbersRef,
-  sourceInputRef,
   autosaveRestoredRef,
+  userEditedRef,
   showToastRef,
 }: DomainSourceArgs) => {
   // 首次渲染即为加载中：首屏先渲染加载态，避免统计与编辑器先显示 0 / 空再跳变（v3.23.14）
@@ -49,18 +49,21 @@ export const useDomainSources = ({
       // 内置数据默认即同源 /domains.txt（对应 public/domains.txt）；
       // 环境变量覆写为外部源时，失败/空白再回退同源兜底，避免对同一地址重复拉取。
       const primary = await fetchWithCache(config.domainsUrl);
-      if (autosaveRestoredRef.current && sourceInputRef.current.trim()) return;
+      // 每次 await 后都需复核：草稿恢复或用户真实编辑/清空优先于远端结果
+      if (autosaveRestoredRef.current || userEditedRef.current) return;
       if (primary && primary.trim()) {
         await loadLocalDomains(primary);
         return;
       }
       if (config.domainsUrl !== SAME_ORIGIN_DOMAINS_URL) {
         const local = await fetchWithCache(SAME_ORIGIN_DOMAINS_URL);
+        if (userEditedRef.current) return;
         if (local && local.trim()) {
           await loadLocalDomains(local);
           return;
         }
       }
+      if (userEditedRef.current) return;
       logger.warn('Could not load any domains source (remote and local both empty).');
       showToastRef.current('domainsLoadFailed');
     } catch (error) {
@@ -69,7 +72,7 @@ export const useDomainSources = ({
     } finally {
       setIsLoading(false);
     }
-  }, [loadLocalDomains, autosaveRestoredRef, sourceInputRef, showToastRef]);
+  }, [loadLocalDomains, autosaveRestoredRef, userEditedRef, showToastRef]);
 
   useEffect(() => {
     // 异步数据获取：loadDomainData 内所有 setState 都发生在 await 之后，

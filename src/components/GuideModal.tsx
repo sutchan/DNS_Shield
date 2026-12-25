@@ -1,4 +1,4 @@
-// src/components/GuideModal.tsx v3.23.2
+// src/components/GuideModal.tsx v3.23.28
 // 使用指南独立弹窗（对齐原型 #guide-modal52：页脚 linkGuide 触发）
 'use client';
 import * as React from 'react';
@@ -37,7 +37,7 @@ const GuideModal: React.FC<GuideModalProps> = ({ open, onClose }) => {
       aria-labelledby="guide-modal-title"
       onClick={onClose}
     >
-      <div className="guide-modal" id="guide-modal-card" role="document" ref={dialogRef} onClick={(e) => e.stopPropagation()}>
+      <div className="guide-modal max-w-md" id="guide-modal-card" role="document" ref={dialogRef} onClick={(e) => e.stopPropagation()}>
         <div className="guide-modal-header" id="guide-modal-header">
           <h2 className="guide-modal-title" id="guide-modal-title">{t.guideTitle}</h2>
           <Button

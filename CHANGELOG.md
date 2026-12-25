@@ -5,7 +5,27 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.27 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.28 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.28] - 2026-12-25
+
+### Fixed
+- 同源路径护栏：`isSameOriginPath` 显式拒绝反斜杠与控制字符，阻断 `/\\evil.example/x` 被 WHATWG URL 解析为外网主机的绕过；`parseContentLength` 仅接受 RFC 十进制整数（拒 `1e3` / `0x10` / 空白）
+- 入站解析：AdGuard / EasyList 的 `##` / `#@#` / `#?#` / `#$#` 元素隐藏与扩展规则整行跳过，不再截断为整域黑名单；行内注释仅识别空白前的 `#`
+- 路由器同步脚本：按目标选择对应格式产物（SmartDNS → `smartdns.conf`、Pi-hole → `pihole.txt`），强制 https + `--` 分隔 URL 参数防选项注入，改用 `mktemp` + `trap` 清理临时文件；复制失败补可见 toast
+- 设置表单：`visibleFormats` 为空（全部显示）时首次点击先物化全集再关闭当前项，避免其余 11 种格式突然消失
+- 弹窗焦点：`useModalExitMount` 在 open 由 false→true 首帧即挂载，修复 `useModalA11y` 首帧拿不到关闭按钮、初始焦点与焦点陷阱失效
+- 数据编排：加载期间用户真实编辑/清空不再被远端结果覆盖；分类筛选只过滤黑名单、白名单与自定义 DNS 原样保留；清空/排序/去重同步刷新输入行号；筛选后无数据时回写全零生效统计；语言包加载失败时保留原 localStorage 偏好
+- 样式与配置：`tailwind.config.js` 补齐 `success` / `warning` / `info` 色彩；`.opt-card:has([data-state="checked"])` 匹配 Radix Checkbox 真实 DOM；`.guide-modal` 不再以 `max-w-md` 覆盖 `max-w-lg`/`max-w-xl`；`next.config.js` 尊重外部 `NEXT_PUBLIC_BUILD_ID` 覆盖（对齐 SPEC §8.1）；RuleTester 输入框补可访问名称
+- Service Worker：network-first 上游非 ok（如 5xx）时回退缓存；JSON-LD 序列化对 `undefined` 兜底；移除统计数值上会遮蔽读数的 `aria-label`
+
+### Changed
+- 性能：`domainFetch` 在 Content-Length 预检超限时取消 body 流；`lineCount` 空输入释放大文本缓存；`extractRegexRules` 改用 `forEachLine` 避免全量 `split('\n')`
+- 聚合与门禁：`aggregate-upstream.mjs` 保留现有 `+`/ `@` 白名单与改道行、全上游失败时拒绝写空分类索引；`aggregateFetch.mjs` 超时覆盖响应体读取；`check-locales.mjs` 基线缺失改失败关闭；`verify-local.mjs` 失败时仍清理临时 Chrome 配置；`check-prototype-ids.mjs` 支持未引号属性与引号内 `>`
+- 全量测试扩充至 **74 套件 / 458 用例**（新增 6 个回归测试文件）
+
+### Docs
+- 同步 `CHANGELOG.md`、`docs/tasks.md` 实时指标与当前状态速览、各文档测试计数，升级至 v3.23.28 并同步 12 处版本展示位与 12 格式产物头
 
 ## [3.23.27] - 2026-12-25
 

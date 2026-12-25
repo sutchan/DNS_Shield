@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/checks/check-prototype-ids.mjs v3.23.27 — 原型语义化 id 只读校验门禁
+// scripts/checks/check-prototype-ids.mjs v3.23.28 — 原型语义化 id 只读校验门禁
 //
 // 约定：docs/SPEC.md §4.4「语义化 DOM id」与全局用户规则第 3 条：
 //   1) 原型中的 id 不得重复；
@@ -43,16 +43,17 @@ const refs = [];
 /** 行号（基于原文，1 起） */
 const lineAt = (index) => html.slice(0, index).split('\n').length;
 
-const tagRe = /<[a-zA-Z][^>]*>/g;
+// 标签扫描容忍引号属性值中的 '>'；同时支持带引号与不带引号的 id/for/aria 属性
+const tagRe = /<[a-zA-Z](?:[^>"']|"[^"]*"|'[^']*')*>/g;
 let tagMatch;
 while ((tagMatch = tagRe.exec(html))) {
   const tag = tagMatch[0];
   const line = lineAt(tagMatch.index);
-  const attrRe = /\s(id|for|aria-controls|aria-labelledby|aria-describedby)\s*=\s*("([^"]*)"|'([^']*)')/gi;
+  const attrRe = /\s(id|for|aria-controls|aria-labelledby|aria-describedby)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
   let attrMatch;
   while ((attrMatch = attrRe.exec(tag))) {
     const attr = attrMatch[1].toLowerCase();
-    const value = (attrMatch[3] ?? attrMatch[4] ?? '').trim();
+    const value = (attrMatch[2] ?? attrMatch[3] ?? attrMatch[4] ?? '').trim();
     if (attr === 'id') {
       if (!value) {
         badNames.push({ line, id: '(空 id)' });

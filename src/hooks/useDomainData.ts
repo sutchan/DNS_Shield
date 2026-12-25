@@ -1,4 +1,4 @@
-// src/hooks/useDomainData.ts v3.22.4
+// src/hooks/useDomainData.ts v3.23.28
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { generateLineNumbers } from './useLineNumbers';
 import { ParsedData, Stats } from '../types';
@@ -71,8 +71,8 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
     setSourceInput,
     parseSourceData,
     lineNumbersRef,
-    sourceInputRef,
     autosaveRestoredRef,
+    userEditedRef,
     showToastRef,
   });
 
@@ -101,7 +101,10 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
   }, [sourceInput, parseSourceData]);
 
   const clearAll = useCallback(() => {
+    // 显式清空也属于用户编辑：阻止仍在加载中的远端/草稿回写复活旧内容
+    userEditedRef.current = true;
     setSourceInput('');
+    generateLineNumbers('', lineNumbersRef);
     setParsedData({ domains: [], whitelist: [], customDns: [], regexRules: [] });
     setStats({ domainCount: 0, validCount: 0, commentCount: 0, blacklistCount: 0, whitelistCount: 0, customDnsCount: 0, totalLines: 0, invalidCount: 0 });
     // 同步清除本地自动保存与时间戳，避免清空后加载/刷新时旧内容复现
@@ -116,6 +119,7 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
       // 处理期间用户继续输入时，不得用「点击瞬间」的旧文本覆盖新内容（T-P1-15）
       if (sourceInputRef.current !== snapshot) return;
       setSourceInput(sorted);
+      generateLineNumbers(sorted, lineNumbersRef);
       parseSourceData(sorted);
       showToastRef.current('domainsSorted');
     }).catch((error) => logger.error('Error sorting domains:', error));
@@ -128,6 +132,7 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
       // 同上：用户已修改输入则放弃本次去重结果
       if (sourceInputRef.current !== snapshot) return;
       setSourceInput(result.content);
+      generateLineNumbers(result.content, lineNumbersRef);
       parseSourceData(result.content);
       showToastRef.current('duplicatesRemoved', { count: result.removedCount });
     }).catch((error) => logger.error('Error deduping domains:', error));

@@ -1,4 +1,4 @@
-// src/hooks/useRules.ts v3.23.0
+// src/hooks/useRules.ts v3.23.28
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { computeEffectiveStats } from '../utils/rulesGenerator';
 import { generateSingleFormat } from '../utils/formatGenerators.single';
@@ -60,9 +60,8 @@ export const useRules = (
   // 同步「生效后的实际统计」到 UI：与本次派生的变换（去通配/去重/白名单剔除）完全一致，
   // 修复统计数字与实际导出结果不符的问题（#2）。放在提交阶段回调上层，避免渲染期副作用。
   useEffect(() => {
-    if (hasRenderableData(parsedData)) {
-      onEffectiveStats?.(computeEffectiveStats(parsedData, settings));
-    }
+    // 即便筛选后无数据，也必须回写全零统计，避免 UI 停留在上一轮的旧计数
+    onEffectiveStats?.(computeEffectiveStats(parsedData, settings));
   }, [parsedData, settings, onEffectiveStats]);
 
   // 生成规则（按钮触发）：输出已由 useMemo 保持最新，这里只负责用户可见反馈
