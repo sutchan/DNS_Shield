@@ -1,4 +1,4 @@
-// src/hooks/useHomeController.ts v3.23.14
+// src/hooks/useHomeController.ts v3.23.32
 // Home 页面的状态编排钩子：聚合所有领域钩子（主题/语言/域名数据/规则/URL/设置）
 // 与稳定交互回调，保持 Home.tsx 仅负责渲染。本地 UI 状态已抽离至 useHomeUiState，
 // 返回契约类型见 useHomeController.types.ts，公开渲染契约不变（Home.tsx 直接解构）。
@@ -54,6 +54,7 @@ export function useHomeController(): UseHomeControllerReturn {
     dedupeDomains,
     handleSourceInput,
     setSourceInput,
+    applyRemoteSourceInput,
     parseSourceData,
     progress,
     isProcessing,
@@ -111,7 +112,8 @@ export function useHomeController(): UseHomeControllerReturn {
     sortUrls,
     fetchAllUrls,
     setUrls,
-  } = useUrlManager(setSourceInput, parseSourceData, showToast, lineNumbersRef);
+  // 预设/URL 导入走 applyRemoteSourceInput：清单不算用户草稿，不写入自动保存（v3.23.32）
+  } = useUrlManager(applyRemoteSourceInput, parseSourceData, showToast, lineNumbersRef);
 
   // 本地 UI 状态编排（区域折叠 / 弹窗 / 滚动同步 / 焦点）
   const {

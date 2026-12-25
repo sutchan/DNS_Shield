@@ -1,4 +1,4 @@
-// src/hooks/useDomainData.ts v3.23.28
+// src/hooks/useDomainData.ts v3.23.32
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { generateLineNumbers } from './useLineNumbers';
 import { ParsedData, Stats } from '../types';
@@ -112,12 +112,20 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
     showToastRef.current('cleared');
   }, []);
 
+  // 预设/URL 等远程来源写入：重置「用户真实编辑」标记，远程清单不进入自动保存草稿（v3.23.32）
+  const applyRemoteSourceInput = useCallback((value: string) => {
+    userEditedRef.current = false;
+    setSourceInput(value);
+  }, []);
+
   const sortDomains = useCallback(() => {
     const snapshot = sourceInputRef.current;
     void processSort(snapshot).then((sorted) => {
       if (sorted === null) return;
       // 处理期间用户继续输入时，不得用「点击瞬间」的旧文本覆盖新内容（T-P1-15）
       if (sourceInputRef.current !== snapshot) return;
+      // 排序是用户主动编辑，结果应允许进入自动保存草稿
+      userEditedRef.current = true;
       setSourceInput(sorted);
       generateLineNumbers(sorted, lineNumbersRef);
       parseSourceData(sorted);
@@ -131,6 +139,7 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
       if (!result) return;
       // 同上：用户已修改输入则放弃本次去重结果
       if (sourceInputRef.current !== snapshot) return;
+      userEditedRef.current = true;
       setSourceInput(result.content);
       generateLineNumbers(result.content, lineNumbersRef);
       parseSourceData(result.content);
@@ -175,6 +184,7 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
     saveDomains,
     handleSourceInput,
     setSourceInput,
+    applyRemoteSourceInput,
     // Worker 处理状态：供 UI 展示进度条与耗时
     progress,
     isProcessing

@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useDomainData.autosave.priority.test.ts v3.23.6
+// src/hooks/__tests__/useDomainData.autosave.priority.test.ts v3.23.32
 // @vitest-environment jsdom
 // 自动保存编排契约（B）：草稿/远端优先级与手动保存结果反馈。
 // （T-REFACTOR-01：从 useDomainData.autosave.test.ts 按关注点拆出）
@@ -100,6 +100,46 @@ describe('自动保存：草稿优先与手动保存', () => {
     const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
     await advance(0);
     act(() => { result.current.saveDomains(); });
+    await flush();
+    expect(writeAutosaveMock).not.toHaveBeenCalled();
+    unmount();
+  });
+});
+
+describe('自动保存：仅用户真实编辑才落草稿（v3.23.32）', () => {
+  type InputEvent = Parameters<ReturnType<typeof useDomainData>['handleSourceInput']>[0];
+  const changeEvent = (value: string): InputEvent =>
+    ({ target: { value } }) as unknown as InputEvent;
+
+  it('内置源载入（未真实编辑）时定时器不写入草稿', async () => {
+    fetchWithCacheMock.mockResolvedValue('builtin.example.com');
+    const { unmount } = renderHook(() => useDomainData(vi.fn()));
+    await advance(0);
+    await flush();
+    await advance(30000);
+    await flush();
+    expect(writeAutosaveMock).not.toHaveBeenCalled();
+    unmount();
+  });
+
+  it('用户真实编辑后定时器持久化当前输入', async () => {
+    const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
+    await advance(0);
+    act(() => { result.current.handleSourceInput(changeEvent('edited.example.com')); });
+    await advance(0);
+    await advance(30000);
+    await flush();
+    expect(writeAutosaveMock).toHaveBeenCalledWith('edited.example.com');
+    unmount();
+  });
+
+  it('预设/URL 导入重置编辑标记，即使此前编辑过也不写草稿', async () => {
+    const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
+    await advance(0);
+    act(() => { result.current.handleSourceInput(changeEvent('user.example.com')); });
+    act(() => { result.current.applyRemoteSourceInput('preset.example.com'); });
+    await advance(0);
+    await advance(30000);
     await flush();
     expect(writeAutosaveMock).not.toHaveBeenCalled();
     unmount();

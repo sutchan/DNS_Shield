@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-25（与 package.json v3.23.31 对齐） · 文档集版本：v3.23.17
+> 最后审查：2026-12-25（与 package.json v3.23.32 对齐） · 文档集版本：v3.23.17
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.31 |
+| 当前版本 | v3.23.32 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -344,8 +344,8 @@ dns-shield/
 | 本地加载 | 自动加载 domains.txt 文件 |
 | 多格式解析 | 输入支持 hosts / dnsmasq / AdGuard / 纯域名混合，`parseDomainLine` 逐行识别格式并提取域名、白名单(`+domain`)、自定义 DNS(`@domain=ip`)、注释(`#`) |
 | 格式转换 | 粘贴任意格式清单，自动解析为统一域名条目结构后再输出为目标格式，实现不同格式互转 |
-| 自动保存 | 每 30 秒自动保存到 localStorage |
-| 自动恢复 | 页面加载时恢复未保存内容；**草稿优先契约**：本地草稿始终优先于内置/远端预设清单——草稿无条件恢复，数据源加载完成后若检测到草稿已恢复即放弃该内容（两种网络/存储时序下用户编辑都不得被内置清单覆盖，见 T-P1-11） |
+| 自动保存 | 每 30 秒与页面隐藏（pagehide / visibilitychange hidden）时自动保存到 IndexedDB（降级 localStorage）；**仅保存用户真实编辑过的内容**，预设/URL 导入的清单不写草稿（v3.23.32），避免刷新后被当成草稿恢复 |
+| 自动恢复 | 页面加载时恢复未保存内容；**草稿优先契约**：本地草稿始终优先于内置/远端预设清单——草稿无条件恢复，数据源加载完成后若检测到草稿已恢复即放弃该内容（两种网络/存储时序下用户编辑都不得被内置清单覆盖，见 T-P1-11）；草稿仅含用户真实编辑，预设/URL 清单不会落入草稿（v3.23.32） |
 | 隐私统计 | 可选接入 Google Analytics 4（衡量 ID 仅从环境变量 `NEXT_PUBLIC_GA_MEASUREMENT_ID` 注入，源码不硬编码；须形如 `G-XXXXXXXXXX`，留空或格式非法则不注入统计脚本并输出开发期诊断日志；CSP 已放通 gtag 域名） |
 
 ### 4.2 输出功能
@@ -369,7 +369,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.31 |
+| 版本号 | 3.23.32 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |

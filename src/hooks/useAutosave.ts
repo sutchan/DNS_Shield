@@ -1,7 +1,9 @@
-// src/hooks/useAutosave.ts v3.23.31
+// src/hooks/useAutosave.ts v3.23.32
 // 自动保存编排：挂载时恢复本地草稿（IndexedDB 优先，localStorage 降级），
 // 并按固定间隔持久化当前输入。存储读写细节见 autosaveStorage / utils/idb。
 // v3.23.31：pagehide / visibilitychange(hidden) 时立即落盘，避免关闭页面丢失一个间隔内的编辑。
+// v3.23.32：仅持久化用户真实编辑过的内容；预设/URL 等远程拉取的清单不写草稿，
+//            避免下次打开时草稿覆盖内置 /domains.txt（表现为「内置数据」却显示上游大列表）。
 
 'use client';
 import { useEffect, type MutableRefObject, type RefObject } from 'react';
@@ -70,7 +72,9 @@ export const useAutosave = ({
     // notifyFailure：定时保存失败必须让用户知道（>5MB 且 IndexedDB 不可用时草稿会丢失，T-AUD-H04）；
     // 页面隐藏期间不弹 toast（用户已离开当前视图），只记录日志
     const persist = (notifyFailure: boolean) => {
-      if (writing || !sourceInputRef.current.trim()) return;
+      // userEditedRef 为真实编辑标记：仅用户手动输入/改动的草稿才持久化，
+      // 预设/URL 拉取的清单不落草稿，避免刷新后被当成草稿优先恢复
+      if (writing || !userEditedRef.current || !sourceInputRef.current.trim()) return;
       writing = true;
       void writeAutosave(sourceInputRef.current)
         .then((result) => {
@@ -95,5 +99,5 @@ export const useAutosave = ({
       window.removeEventListener('pagehide', onPageHide);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [sourceInputRef, showToastRef]);
+  }, [sourceInputRef, showToastRef, userEditedRef]);
 };

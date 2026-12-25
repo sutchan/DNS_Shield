@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useAutosave.test.ts v3.23.31
+// src/hooks/__tests__/useAutosave.test.ts v3.23.32
 // @vitest-environment jsdom
 // v3.23.31：pagehide / visibilitychange(hidden) 立即落盘（不弹失败提示），卸载后移除监听。
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -25,7 +25,7 @@ const flush = async () => {
   await Promise.resolve();
 };
 
-const makeParams = (text = 'a.example.com') => {
+const makeParams = (text = 'a.example.com', userEdited = true) => {
   const showToast = vi.fn();
   return {
     params: {
@@ -35,7 +35,7 @@ const makeParams = (text = 'a.example.com') => {
       lineNumbersRef: { current: null },
       showToastRef: { current: showToast },
       restoredRef: { current: false },
-      userEditedRef: { current: false },
+      userEditedRef: { current: userEdited },
     },
     showToast,
   };
@@ -129,6 +129,24 @@ describe('useAutosave · 页面隐藏立即落盘', () => {
 
     act(() => {
       window.dispatchEvent(new Event('pagehide'));
+    });
+
+    expect(mocks.writeAutosave).not.toHaveBeenCalled();
+    unmount();
+  });
+
+  it('未真实编辑（预设/URL 拉取的清单）时，pagehide 与定时器均不写入草稿', async () => {
+    const { params } = makeParams('preset.example.com', false);
+    const { unmount } = renderHook(() => useAutosave(params));
+
+    act(() => {
+      window.dispatchEvent(new Event('pagehide'));
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(30000);
+      await flush();
     });
 
     expect(mocks.writeAutosave).not.toHaveBeenCalled();

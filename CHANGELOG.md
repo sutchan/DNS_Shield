@@ -5,7 +5,17 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.31 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-25（与 package.json v3.23.32 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.32] - 2026-12-25
+
+### Fixed
+- 自动保存不再把预设/URL 导入的清单当作草稿：`useAutosave` 仅在 `userEditedRef`（用户真实编辑）为真时持久化，避免刷新后恢复 20 万行上游预设覆盖内置 `/domains.txt`（`public/domains.txt` 911 行）
+- 新增 `applyRemoteSourceInput` 供预设/URL 导入使用，写入内容时重置编辑标记；排序/去重作为用户操作仍进入草稿
+- 测试：`useAutosave.test.ts` 新增未编辑不落盘用例，`useDomainData.autosave.priority.test.ts` 新增编辑落盘与远程导入重置 3 用例；全量测试 **80 套件 / 494 用例**
+
+### Docs
+- 同步 `docs/SPEC.md` 自动保存/自动恢复口径、`docs/tasks.md` 第六十三轮与实时指标，升级至 v3.23.32 并同步版本展示位与 12 格式产物头（说明：既有用户浏览器中已写入的旧草稿需在页面点一次「清空」或清除站点数据）
 
 ## [3.23.31] - 2026-12-25
 
