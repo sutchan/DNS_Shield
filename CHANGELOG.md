@@ -5,7 +5,26 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-25（与 package.json v3.23.32 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-26（与 package.json v3.23.33 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.33] - 2026-12-26
+
+### Fixed
+- 聚合脚本 `extractDomain` 拒绝 AdGuard/uBlock 元素隐藏与脚本类扩展规则（`##` / `#@#` / `#?#` / `#$#` / `#%#`），避免 `example.com##.ad` 的宿主域经 `split('#')` 被误提取为黑名单；`fetchTextGuarded` 的失败分支补 `clearTimeout`，无流回退按实际 UTF-8 字节校验 32MB 上限
+- `aggregate-upstream.mjs` 写回 `domains.txt` 时保留文件顶部说明/统计注释；分类索引对无上游命中的既有域名输出 `curated` 行（与 `gen-format-files.mjs` 索引口径一致）
+- 请求取消不再弹失败提示：`useUrlManager` 在 `fetchWithCache` / `fetchFromUrls` 返回后检查 `AbortSignal` 并以 `AbortError` 上报，`useLoading` 对取消错误静默丢弃（不记录错误、不弹 `fetchFailed` / `invalidUrlsFiltered` 等 toast）
+- 设置项单行净化：新增 `src/utils/sanitizeText.ts`，`generateHeader` 净化 `projectName` / `version`，`ruleLines` 净化 `ipv4` / `ipv6` 与自定义 DNS IP，防止换行注入额外注释行或规则列
+- 路由器脚本默认规则源由 GitHub raw 改为站点同源 `SITE_URL` 产物（`https://dns.appti.cn/dnsmasq.conf` 等，可由 `NEXT_PUBLIC_SITE_URL` 覆盖）
+
+### Changed
+- 收紧 CSP：`next.config.js` 与 `edgeone.json` 移除已不使用的 `https://fonts.googleapis.com`（style-src）与 `https://fonts.gstatic.com`（font-src），`docs/SPEC.md` 安全头表格同步
+- 清理冗余：移除 `Toast.tsx` 未使用的 `toast` 转出口与 `i18n.ts` 的不可达数组分支；`public/domains.txt` 头部移除过时的「645 / 232 / 13 个分类」统计注释；`validateOpenApi.mjs` 示例域名白名单由 `dns.ewuse.com` 更新为 `dns.appti.cn`
+
+### Tests
+- 新增 `aggregateFetch.test.ts`（4 用例）与 `sanitizeText.test.ts`（4 用例）；`scriptGenerator.test.ts` 增加同源默认 URL 断言，`useUrlManager.batch.test.ts` 增加取消后静默断言；全量测试 **82 套件 / 504 用例**
+
+### Docs
+- 同步 `docs/tasks.md` 第六十四轮与实时指标，升级至 v3.23.33 并同步 12 处版本展示位与 12 格式产物头
 
 ## [3.23.32] - 2026-12-25
 

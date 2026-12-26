@@ -129,7 +129,7 @@ npm install          # 安装依赖
 npm run dev              # 开发模式（http://localhost:3000）
 npm run build            # 生产构建（standalone 输出）
 npm run lint             # ESLint 检查（ESLint 9 flat config，`eslint .`）
-npm run test             # Vitest 单元测试（80 套件 / 494 用例）
+npm run test             # Vitest 单元测试（82 套件 / 504 用例）
 npm run test:coverage    # 覆盖率报告（门槛 80/75/85/80）
 ```
 
