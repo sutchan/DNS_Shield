@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useDomainData.autosave.priority.test.ts v3.23.32
+// src/hooks/__tests__/useDomainData.autosave.priority.test.ts v3.23.34
 // @vitest-environment jsdom
 // 自动保存编排契约（B）：草稿/远端优先级与手动保存结果反馈。
 // （T-REFACTOR-01：从 useDomainData.autosave.test.ts 按关注点拆出）
@@ -10,6 +10,7 @@ import {
   fetchWithCacheMock,
   readAutosaveMock,
   writeAutosaveMock,
+  clearAutosaveMock,
   resetDomainDataMocks,
   advance,
   flush,
@@ -133,7 +134,7 @@ describe('自动保存：仅用户真实编辑才落草稿（v3.23.32）', () =>
     unmount();
   });
 
-  it('预设/URL 导入重置编辑标记，即使此前编辑过也不写草稿', async () => {
+  it('预设/URL 导入重置编辑标记并清除旧草稿，即使此前编辑过也不写草稿', async () => {
     const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
     await advance(0);
     act(() => { result.current.handleSourceInput(changeEvent('user.example.com')); });
@@ -141,7 +142,36 @@ describe('自动保存：仅用户真实编辑才落草稿（v3.23.32）', () =>
     await advance(0);
     await advance(30000);
     await flush();
+    expect(clearAutosaveMock).toHaveBeenCalled();
     expect(writeAutosaveMock).not.toHaveBeenCalled();
+    unmount();
+  });
+
+  it('预设导入后延迟返回的内置源不覆盖已导入内容', async () => {
+    const remote = deferred<string | null>();
+    fetchWithCacheMock.mockReturnValue(remote.promise);
+    const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
+    await advance(0);
+    act(() => { result.current.applyRemoteSourceInput('preset.example.com'); });
+    remote.resolve('builtin.example.com');
+    await flush();
+    await advance(0);
+    expect(result.current.sourceInput).toBe('preset.example.com');
+    unmount();
+  });
+
+  it('预设导入后延迟返回的旧草稿恢复不覆盖已导入内容', async () => {
+    const draft = deferred<string | null>();
+    fetchWithCacheMock.mockResolvedValue('builtin.example.com');
+    readAutosaveMock.mockReturnValue(draft.promise);
+    const { result, unmount } = renderHook(() => useDomainData(vi.fn()));
+    await advance(0);
+    await flush();
+    act(() => { result.current.applyRemoteSourceInput('preset.example.com'); });
+    draft.resolve('draft.example.com');
+    await flush();
+    await advance(0);
+    expect(result.current.sourceInput).toBe('preset.example.com');
     unmount();
   });
 });

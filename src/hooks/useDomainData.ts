@@ -1,4 +1,4 @@
-// src/hooks/useDomainData.ts v3.23.32
+// src/hooks/useDomainData.ts v3.23.34
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { generateLineNumbers } from './useLineNumbers';
 import { ParsedData, Stats } from '../types';
@@ -48,6 +48,8 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
   // T-AUD-L05：标记「用户真实编辑」而非被动填充（远端加载也走 setSourceInput，
   // 不能用 sourceInputRef 是否非空判断，否则远端先落地时草稿无法优先恢复）。
   const userEditedRef = useRef(false);
+  // v3.23.34：预设/URL 导入已接管编辑器，阻止在途内置源/草稿恢复回写覆盖
+  const sourceReplacedRef = useRef(false);
 
   // 大文本经 Web Worker 解析，小文本走主线程同步路径（阈值见 useAsyncRuleProcessing）
   const parseSourceData = useCallback((text?: string) => {
@@ -73,6 +75,7 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
     lineNumbersRef,
     autosaveRestoredRef,
     userEditedRef,
+    sourceReplacedRef,
     showToastRef,
   });
 
@@ -85,6 +88,7 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
     showToastRef,
     restoredRef: autosaveRestoredRef,
     userEditedRef,
+    sourceReplacedRef,
   });
 
   // 防抖解析：小文本（低于 Worker 阈值）立即解析以保持预览实时性；
@@ -112,9 +116,12 @@ export const useDomainData = (showToast: (key: string, params?: { [key: string]:
     showToastRef.current('cleared');
   }, []);
 
-  // 预设/URL 等远程来源写入：重置「用户真实编辑」标记，远程清单不进入自动保存草稿（v3.23.32）
+  // 预设/URL 等远程来源写入：重置「用户真实编辑」标记并清除已有草稿，
+  // 远程清单不进入自动保存草稿，下次打开页面正常加载内置数据（v3.23.34）
   const applyRemoteSourceInput = useCallback((value: string) => {
+    sourceReplacedRef.current = true;
     userEditedRef.current = false;
+    void clearAutosave();
     setSourceInput(value);
   }, []);
 

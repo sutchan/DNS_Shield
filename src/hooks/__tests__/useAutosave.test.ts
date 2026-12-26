@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useAutosave.test.ts v3.23.32
+// src/hooks/__tests__/useAutosave.test.ts v3.23.34
 // @vitest-environment jsdom
 // v3.23.31：pagehide / visibilitychange(hidden) 立即落盘（不弹失败提示），卸载后移除监听。
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -36,6 +36,7 @@ const makeParams = (text = 'a.example.com', userEdited = true) => {
       showToastRef: { current: showToast },
       restoredRef: { current: false },
       userEditedRef: { current: userEdited },
+      sourceReplacedRef: { current: false },
     },
     showToast,
   };
@@ -150,6 +151,17 @@ describe('useAutosave · 页面隐藏立即落盘', () => {
     });
 
     expect(mocks.writeAutosave).not.toHaveBeenCalled();
+    unmount();
+  });
+
+  it('预设/URL 导入已接管编辑器时放弃在途草稿恢复（v3.23.34）', async () => {
+    mocks.readAutosave.mockResolvedValue('draft.example.com');
+    const { params } = makeParams('preset.example.com', false);
+    params.sourceReplacedRef.current = true;
+    const { unmount } = renderHook(() => useAutosave(params));
+    await act(async () => { await flush(); });
+    expect(params.setSourceInput).not.toHaveBeenCalled();
+    expect(params.parseSourceData).not.toHaveBeenCalled();
     unmount();
   });
 });

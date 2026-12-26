@@ -1,8 +1,10 @@
-// src/hooks/autosaveStorage.ts v3.23.31
+// src/browser/autosaveStorage.ts v3.23.34
 // 自动保存存储层：以 IndexedDB 为主（突破 LocalStorage 5MB 上限，支撑超长规则列表），
 // 不可用时（SSR / 隐私模式 / 配额超限）自动降级 localStorage，保证功能不中断。
-// 读取时若 IndexedDB 尚无数据而 localStorage 存有旧草稿，会一次性迁移到 IndexedDB。
+// 读取时若 IndexedDB 尚无数据而 localStorage 存有同一新键草稿，会一次性迁移到 IndexedDB。
 // v3.23.31：迁移标记仅在正文写入成功后打上（失败可重试）；写入前校验 50M 上限避免无谓搬运。
+// v3.23.34：草稿改存用户编辑专用键 AUTOSAVE_KEY；旧版键 LEGACY_AUTOSAVE_KEY 无编辑标记，
+//            可能夹带上游预设清单，读取时不再恢复并自动清理，避免打开页面覆盖内置数据。
 
 import { idbGet, idbSet, idbDelete, STORE_KV } from './idb';
 
@@ -11,7 +13,10 @@ export const AUTOSAVE_MAX_LENGTH = 50_000_000;
 /** 旧版 localStorage 通道上限，用于降级写入与旧数据迁移校验 */
 export const LEGACY_MAX_LENGTH = 5_000_000;
 
-export const AUTOSAVE_KEY = 'dnsShield_autosave';
+/** 用户编辑草稿键：仅经 useAutosave 真实编辑或 saveDomains 写入 */
+export const AUTOSAVE_KEY = 'dnsShield_autosave_user';
+/** 旧版草稿键（v3.23.33 及之前，预设/URL 清单也会落盘）：仅用于读取时识别与清理 */
+export const LEGACY_AUTOSAVE_KEY = 'dnsShield_autosave';
 export const AUTOSAVE_TIME_KEY = 'dnsShield_autosave_time';
 /** 迁移标记：确保旧 localStorage 草稿只迁移一次，避免每次挂载重复搬运 */
 const MIGRATED_KEY = 'dnsShield_autosave_migrated';
@@ -61,9 +66,20 @@ const parseTime = (raw: string | null): number | null => {
   return null;
 };
 
+/** 清理旧版无编辑标记草稿：可能为上游预设大清单，禁止恢复覆盖内置数据 */
+const clearLegacyDraft = async (): Promise<void> => {
+  const legacyIdb = await idbGet<string>(STORE_KV, LEGACY_AUTOSAVE_KEY);
+  const legacyLs = lsGet(LEGACY_AUTOSAVE_KEY);
+  if (!legacyIdb && !legacyLs) return;
+  await idbDelete(STORE_KV, LEGACY_AUTOSAVE_KEY);
+  await idbDelete(STORE_KV, AUTOSAVE_TIME_KEY);
+  lsDel(LEGACY_AUTOSAVE_KEY);
+  lsDel(AUTOSAVE_TIME_KEY);
+};
+
 /**
- * 读取自动保存正文：IndexedDB 优先；miss 时回退 localStorage，
- * 并在首次遇到旧草稿时将其迁移进 IndexedDB。
+ * 读取用户编辑草稿：IndexedDB 优先；miss 时回退 localStorage 的新键草稿，
+ * 并在首次遇到时迁移进 IndexedDB。旧版无标记草稿不恢复并自动清理。
  */
 export const readAutosave = async (): Promise<string | null> => {
   const fromIdb = await idbGet<string>(STORE_KV, AUTOSAVE_KEY);
@@ -72,17 +88,18 @@ export const readAutosave = async (): Promise<string | null> => {
   }
 
   const legacy = lsGet(AUTOSAVE_KEY);
-  if (!isLegacyValid(legacy)) {
-    return null;
+  if (isLegacyValid(legacy)) {
+    const migrated = await idbGet<boolean>(STORE_KV, MIGRATED_KEY);
+    if (!migrated) {
+      // 仅正文写入成功才打迁移标记；失败时下次挂载仍会重试，避免草稿长期滞留在 localStorage
+      const stored = await idbSet(STORE_KV, AUTOSAVE_KEY, legacy);
+      if (stored) await idbSet(STORE_KV, MIGRATED_KEY, true);
+    }
+    return legacy;
   }
 
-  const migrated = await idbGet<boolean>(STORE_KV, MIGRATED_KEY);
-  if (!migrated) {
-    // 仅正文写入成功才打迁移标记；失败时下次挂载仍会重试，避免草稿长期滞留在 localStorage
-    const stored = await idbSet(STORE_KV, AUTOSAVE_KEY, legacy);
-    if (stored) await idbSet(STORE_KV, MIGRATED_KEY, true);
-  }
-  return legacy;
+  await clearLegacyDraft();
+  return null;
 };
 
 /** 读取并校验自动保存时间戳（IndexedDB 优先，旧值顺带回填） */
@@ -115,6 +132,9 @@ export const writeAutosave = async (text: string): Promise<AutosaveWriteResult> 
   const now = Date.now().toString();
   const stored = await idbSet(STORE_KV, AUTOSAVE_KEY, text);
   if (stored) {
+    // 新键草稿落盘后清理旧版无标记草稿，释放配额并防止后续误读
+    await idbDelete(STORE_KV, LEGACY_AUTOSAVE_KEY);
+    lsDel(LEGACY_AUTOSAVE_KEY);
     // 时间戳写入失败不应否定正文已保存，但也不能让旧时间戳留在原处：
     // 读取侧优先取 IndexedDB，若旧值仍在会显示错误的时间。失败时用 localStorage 覆盖兜底。
     const timeStored = await idbSet(STORE_KV, AUTOSAVE_TIME_KEY, now);
@@ -125,14 +145,17 @@ export const writeAutosave = async (text: string): Promise<AutosaveWriteResult> 
   if (!isLegacyValid(text)) return { ok: false, reason: 'oversize' };
   const written = lsSet(AUTOSAVE_KEY, text);
   if (!written) return { ok: false, reason: 'unavailable' };
+  lsDel(LEGACY_AUTOSAVE_KEY);
   lsSet(AUTOSAVE_TIME_KEY, now);
   return { ok: true };
 };
 
-/** 清除自动保存正文与时间戳（两处存储同时清理，避免旧内容复现） */
+/** 清除自动保存正文与时间戳（两处存储同时清理，含旧版键，避免旧内容复现） */
 export const clearAutosave = async (): Promise<void> => {
   await idbDelete(STORE_KV, AUTOSAVE_KEY);
+  await idbDelete(STORE_KV, LEGACY_AUTOSAVE_KEY);
   await idbDelete(STORE_KV, AUTOSAVE_TIME_KEY);
   lsDel(AUTOSAVE_KEY);
+  lsDel(LEGACY_AUTOSAVE_KEY);
   lsDel(AUTOSAVE_TIME_KEY);
 };

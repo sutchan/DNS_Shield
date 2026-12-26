@@ -1,9 +1,10 @@
-// src/hooks/useAutosave.ts v3.23.32
+// src/hooks/useAutosave.ts v3.23.34
 // 自动保存编排：挂载时恢复本地草稿（IndexedDB 优先，localStorage 降级），
 // 并按固定间隔持久化当前输入。存储读写细节见 autosaveStorage / utils/idb。
 // v3.23.31：pagehide / visibilitychange(hidden) 时立即落盘，避免关闭页面丢失一个间隔内的编辑。
 // v3.23.32：仅持久化用户真实编辑过的内容；预设/URL 等远程拉取的清单不写草稿，
 //            避免下次打开时草稿覆盖内置 /domains.txt（表现为「内置数据」却显示上游大列表）。
+// v3.23.34：预设/URL 导入已接管编辑器（sourceReplacedRef）时放弃在途草稿恢复。
 
 'use client';
 import { useEffect, type MutableRefObject, type RefObject } from 'react';
@@ -25,6 +26,8 @@ interface UseAutosaveParams {
   restoredRef: MutableRefObject<boolean>;
   /** 用户真实编辑标记（远端自动填充也走 setSourceInput，不能据 ref 内容判占用） */
   userEditedRef: MutableRefObject<boolean>;
+  /** 预设/URL 导入已接管编辑器（在途草稿恢复须放弃，避免覆盖刚导入的内容） */
+  sourceReplacedRef: MutableRefObject<boolean>;
 }
 
 export const useAutosave = ({
@@ -35,6 +38,7 @@ export const useAutosave = ({
   showToastRef,
   restoredRef,
   userEditedRef,
+  sourceReplacedRef,
 }: UseAutosaveParams) => {
   // 恢复自动保存内容：仅在挂载时执行一次，避免清空后又被覆盖
   useEffect(() => {
@@ -46,7 +50,7 @@ export const useAutosave = ({
       // T-AUD-L05：await readAutosave() 期间用户可能已开始输入。二次检查仅看
       // userEditedRef（真实编辑），不能用 sourceInputRef 内容——远端先落地也会
       // 填充它，那样会破坏「草稿优先于远端」（T-P1-11）契约。
-      if (restoredRef.current || userEditedRef.current) return;
+      if (restoredRef.current || userEditedRef.current || sourceReplacedRef.current) return;
       // 草稿优先：本地自动保存始终优先于远端默认清单。
       // 旧逻辑在「远端先落地」时直接放弃草稿，会造成用户编辑丢失；
       // 现改为无条件恢复草稿，远端加载完成后再由 restoredRef 判定放弃远端内容。
