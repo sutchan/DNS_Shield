@@ -3,9 +3,17 @@
 // 仅覆盖「黑名单 / 自定义 DNS」这两类两侧语义完全一致的行；白名单因发布产物
 // 兼容历史格式（pihole/bind 等带注释）仍由各侧保留适配层，避免改变既有产物字节。
 // v3.23.30：AdGuard 下自定义 DNS 无法表达「指向指定 IP」，改为注释说明而非 ||domain^ 阻断。
-// v3.23.33：ipv4 / ipv6 / 自定义 DNS IP 先经 sanitizeRuleToken 净化，防换行或空白拆出额外规则列。
+// v3.23.33：设置项单行净化（stripControlChars / sanitizeRuleToken）内聚于此以保证
+//   Node 构建脚本可直接加载本模块（脚本侧以 .ts 路径加载，模块内不得再引其它 TS 模块）。
 import type { FormatType } from '../types';
-import { sanitizeRuleToken } from './sanitizeText';
+
+/** 去除 CR/LF 与控制字符（头部注释字段用，允许保留普通空格） */
+export const stripControlChars = (value: string): string =>
+  value.replace(/[\r\n\u0000-\u001f\u007f]+/g, '');
+
+/** 净化规则中的单 token 字段（IP 等）：去控制字符并压缩空白，避免拆出额外规则列 */
+export const sanitizeRuleToken = (value: string): string =>
+  stripControlChars(value).replace(/\s+/g, '');
 
 export interface RuleLineSettings {
   ipv4: string;

@@ -13,7 +13,7 @@
 - 聚合脚本 `extractDomain` 拒绝 AdGuard/uBlock 元素隐藏与脚本类扩展规则（`##` / `#@#` / `#?#` / `#$#` / `#%#`），避免 `example.com##.ad` 的宿主域经 `split('#')` 被误提取为黑名单；`fetchTextGuarded` 的失败分支补 `clearTimeout`，无流回退按实际 UTF-8 字节校验 32MB 上限
 - `aggregate-upstream.mjs` 写回 `domains.txt` 时保留文件顶部说明/统计注释；分类索引对无上游命中的既有域名输出 `curated` 行（与 `gen-format-files.mjs` 索引口径一致）
 - 请求取消不再弹失败提示：`useUrlManager` 在 `fetchWithCache` / `fetchFromUrls` 返回后检查 `AbortSignal` 并以 `AbortError` 上报，`useLoading` 对取消错误静默丢弃（不记录错误、不弹 `fetchFailed` / `invalidUrlsFiltered` 等 toast）
-- 设置项单行净化：新增 `src/utils/sanitizeText.ts`，`generateHeader` 净化 `projectName` / `version`，`ruleLines` 净化 `ipv4` / `ipv6` 与自定义 DNS IP，防止换行注入额外注释行或规则列
+- 设置项单行净化：`ruleLines` 导出 `stripControlChars` / `sanitizeRuleToken`，`generateHeader` 净化 `projectName` / `version`，规则行生成净化 `ipv4` / `ipv6` 与自定义 DNS IP，防止换行注入额外注释行或规则列
 - 路由器脚本默认规则源由 GitHub raw 改为站点同源 `SITE_URL` 产物（`https://dns.appti.cn/dnsmasq.conf` 等，可由 `NEXT_PUBLIC_SITE_URL` 覆盖）
 
 ### Changed

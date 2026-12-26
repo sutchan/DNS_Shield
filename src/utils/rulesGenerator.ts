@@ -10,7 +10,7 @@ import { CustomDnsEntry, Settings, OutputContent, Translation, FormatType, Parse
 import { HEADER_CONFIGS } from './headerConfigs';
 import { buildDomainSet, isCoveredByWhitelist } from './domainMatch';
 import { SITE_URL } from '../config/site';
-import { stripControlChars } from './sanitizeText';
+import { stripControlChars } from './ruleLines';
 import { buildBlockedRules, buildCustomDnsRules, buildWhitelistRules, buildRegexRules, buildHeaders, mergeContents } from './formatGenerators';
 
 // 生成头部
