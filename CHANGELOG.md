@@ -7,6 +7,19 @@
 
 > 最后审查：2026-12-26（与 package.json v3.23.33 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
 
+## [3.23.34] - 2026-12-26
+
+### Fixed
+- 页面打开时内置 `/domains.txt` 被旧自动保存草稿覆盖：草稿改存用户编辑专用键 `dnsShield_autosave_user`，旧版无编辑标记的 `dnsShield_autosave` 草稿（可能夹带上游预设大清单）读取时不再恢复并自动清理（IndexedDB / localStorage 与旧时间戳一并删除）
+- 预设/URL 导入（`applyRemoteSourceInput`）同步清除已有草稿并标记已接管编辑器，避免刷新后旧草稿复活覆盖内置数据，也避免在途内置源/草稿恢复回写覆盖刚导入的预设
+- 写入新键草稿时顺带清理旧键，降级 localStorage 写入同样只写新键；`clearAutosave` 同步清理新旧键与时间戳
+
+### Tests
+- 新增 `autosaveLegacyDraft.test.ts`（6 用例）覆盖旧键草稿不恢复与自动清理、新键读写、降级写入与清除；`useAutosave.test.ts` 增加预设接管放弃恢复用例，`useDomainData.autosave.priority.test.ts` 增加清除草稿与延迟源/草稿不覆盖预设 2 用例；全量测试 **83 套件 / 513 用例**
+
+### Docs
+- 同步 `docs/SPEC.md` 自动保存/自动恢复口径、`docs/tasks.md` 第六十五轮与实时指标，升级至 v3.23.34 并同步 12 处版本展示位与 12 格式产物头
+
 ## [3.23.33] - 2026-12-26
 
 ### Fixed
