@@ -1,6 +1,9 @@
-// scripts/lib/aggregateFetch.mjs v3.23.28
+// scripts/lib/aggregateFetch.mjs v3.23.33
 // 从 aggregate-upstream.mjs 拆出的上游抓取与域名提取（T-REFACTOR-01）。
 // 纯函数 + IO 编排分离；出站护栏复用 src/utils/fetchGuards.ts，杜绝两份实现漂移。
+// v3.23.33：extractDomain 拒绝 AdGuard/uBlock 元素隐藏等扩展规则（## / #@# / #?# / #$# / #%#），
+//   避免 `example.com##.ad` 经 split('#') 误提取宿主域；fetchTextGuarded 各失败分支补 clearTimeout、
+//   无流回退按实际 UTF-8 字节校验体积上限。
 import {
   MAX_FETCH_BYTES, MAX_REDIRECTS, isAllowedFetchUrl, parseContentLength, exceedsSizeLimit, isAllowedRedirect,
 } from '../../src/utils/fetchGuards.ts';
@@ -10,6 +13,10 @@ export function extractDomain(line) {
   const raw = line.trim();
   if (!raw || raw.startsWith('#') || raw.startsWith('!') || raw.startsWith('//')) return null;
   if (raw.startsWith('@@')) return null;
+  // 元素隐藏 / 脚本注入等扩展规则（example.com##.ad、example.com#@#.ad、#$#、#?#、#%#）
+  // 不是域名规则：须在 split('#') 之前整行拒绝，否则宿主选择器会被误截为黑名单域名
+  const ruleToken = raw.split(/\s+/)[0] ?? '';
+  if (/#(?:#|@#|\?#|\$#|%#)/.test(ruleToken)) return null;
   let candidate = raw;
   const abMatch = candidate.match(/\|\|([a-z0-9-*_.-]+)\^/i);
   if (abMatch) candidate = abMatch[1];
@@ -44,17 +51,22 @@ export async function fetchTextGuarded(url, allowedHosts, timeoutMs) {
       continue;
     }
     if (!res.ok) {
+      clearTimeout(timer);
       const err = new Error(`HTTP ${res.status}`);
       err.status = res.status;
       throw err;
     }
     const declared = parseContentLength(res.headers.get('content-length'));
     if (exceedsSizeLimit(declared, 0)) {
+      clearTimeout(timer);
       throw new Error(`响应体超过 ${MAX_FETCH_BYTES} 字节上限（Content-Length=${declared}）`);
     }
     if (!res.body) {
       const text = await res.text();
       clearTimeout(timer);
+      if (exceedsSizeLimit(null, Buffer.byteLength(text, 'utf8'))) {
+        throw new Error(`响应体超过 ${MAX_FETCH_BYTES} 字节上限（无流回退实际字节）`);
+      }
       return text;
     }
     const reader = res.body.getReader();

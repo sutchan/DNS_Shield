@@ -1,4 +1,4 @@
-// scripts/lib/validateOpenApi.mjs v3.22.4
+// scripts/lib/validateOpenApi.mjs v3.23.33
 // OpenAPI 3.1 纯文本语义校验（T-DOC-04）：无第三方依赖，供 CLI 与单测共用。
 export function validateOpenApiText(text, version) {
   const normalized = text.replace(/\r\n/g, '\n');
@@ -40,7 +40,7 @@ export function validateOpenApiText(text, version) {
 
   // 示例域名必须来自 servers 声明（docs/04-api.md 与 openapi.yaml 共用）
   for (const m of normalized.matchAll(/\bexample:\s*(\S+)/g)) {
-    if (/^https?:\/\//.test(m[1]) && !/^https?:\/\/(dns\.ewuse\.com|localhost:3000)(\/|$)/.test(m[1])) {
+    if (/^https?:\/\//.test(m[1]) && !/^https?:\/\/(dns\.appti\.cn|localhost:3000)(\/|$)/.test(m[1])) {
       errors.push(`示例域名未在 servers 声明：${m[1]}`);
     }
   }

@@ -1,9 +1,23 @@
-// src/hooks/useLoading.ts v3.20.1
+// src/hooks/useLoading.ts v3.23.33
 // 加载状态管理 hook —— 从 useUrlManager 拆分
 // v3.20.1：加请求序号守卫，避免多个加载操作并发时旧响应覆盖新输入、
 //   以及先完成的请求提前把 isLoading 置 false（诊断 P1-3）。
+// v3.23.33：用户取消（AbortError）的请求静默丢弃，不记录错误也不弹失败 toast。
 import { useState, useCallback, useRef } from 'react';
 import { logger } from '../utils/logger';
+
+/** 主动取消（AbortController.abort）统一按 name 判定，跨运行时兼容 DOMException 与普通 Error */
+const isAbortError = (error: unknown): boolean =>
+  typeof error === 'object' && error !== null && 'name' in error &&
+  (error as { name?: string }).name === 'AbortError';
+
+/** 取消信号已触发则抛出 AbortError：withLoading 将其静默丢弃，避免取消后弹失败 toast */
+export const throwIfAborted = (signal: AbortSignal): void => {
+  if (!signal.aborted) return;
+  const error = new Error('请求已取消');
+  error.name = 'AbortError';
+  throw error;
+};
 
 interface LoadConfig<T> {
   fetchFn: () => Promise<T>;
@@ -58,8 +72,9 @@ export const useLoading = (
         showToast(successToast.key, successToast.params);
       }
     } catch (error) {
-      // 过期请求的错误也不落地（否则旧请求失败会弹错误 toast 覆盖当前成功态）
-      if (seq !== seqRef.current) return;
+      // 过期请求的错误也不落地（否则旧请求失败会弹错误 toast 覆盖当前成功态）；
+      // 已取消的请求（新请求接管或卸载）同样静默，不弹 fetchFailed 等失败提示
+      if (seq !== seqRef.current || isAbortError(error)) return;
       const context = errorContext || 'Loading operation';
       logger.error(`[${context}] Error:`, error);
 

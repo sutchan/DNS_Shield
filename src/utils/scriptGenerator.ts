@@ -1,8 +1,10 @@
-// src/utils/scriptGenerator.ts v3.23.28
+// src/utils/scriptGenerator.ts v3.23.33
 // 路由器与 DNS 守护进程一键同步脚本生成器：
 // 支持针对 AsusWRT-Merlin / OpenWrt / SmartDNS / Pi-hole 生成自动拉取、备份与重启的 Shell 脚本。
 // v3.22.0：移除 curl -k / wget --no-check-certificate 降级（T-AUD-H03），脚本以 root 覆盖
 // dnsmasq 配置，必须校验服务端证书；OpenWrt 需预装 ca-bundle 才能拉取 HTTPS 规则源。
+// v3.23.33：默认规则源改由 SITE_URL 同源产物派生（与内置数据默认同源口径一致）。
+import { SITE_URL } from '../config/site';
 
 export type RouterScriptTarget = 'openwrt' | 'merlin' | 'padavan' | 'smartdns' | 'pihole';
 
@@ -28,7 +30,8 @@ const TARGET_RULE_FILES: Record<RouterScriptTarget, string> = {
   smartdns: 'smartdns.conf',
   pihole: 'pihole.txt',
 };
-const DEFAULT_RULE_BASE = 'https://raw.githubusercontent.com/sutchan/DNS_Shield/main/public';
+// 默认规则源为站点同源产物（public/ 下同名文件由 gen-format-files.mjs 生成），可经 SITE_URL 覆盖
+const DEFAULT_RULE_BASE = SITE_URL;
 
 /** 目标环境对应的默认规则产物 URL（供弹窗与生成器共用，避免两处口径漂移） */
 export const defaultRuleUrlForTarget = (target: RouterScriptTarget): string =>

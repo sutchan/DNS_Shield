@@ -1,4 +1,4 @@
-// scripts/generators/aggregate-upstream.mjs v3.23.28
+// scripts/generators/aggregate-upstream.mjs v3.23.33
 // 定时聚合上游广告/追踪拦截规则源，提取域名并与 public/domains.txt 合并去重。
 // 设计原则：
 //   - 多源容错：任一源失败不影响整体（跳过并继续）。
@@ -41,10 +41,21 @@ async function main() {
   // 保留现有白名单(+)/自定义 DNS(@) 等非黑名单行；extractDomain 只提取黑名单域名，
   // 若直接重写 sorted 会静默删光 domains.txt 中全部 232 条白名单。
   const preservedLines = [];
+  // 保留文件顶部连续注释（来源说明 / 语法 / 统计口径），避免每次聚合重写丢掉数据源头注释
+  const headerComments = [];
+  let inHeader = true;
 
   // 保留现有域名（优先，避免误删人工精选条目）
   if (existsSync(DOMAINS_FILE)) {
     for (const line of readFileSync(DOMAINS_FILE, 'utf8').split('\n')) {
+      if (inHeader) {
+        if (line.startsWith('#')) {
+          headerComments.push(line);
+          continue;
+        }
+        if (line.trim() === '') continue;
+        inHeader = false;
+      }
       const d = extractDomain(line);
       if (d) merged.add(d);
       else if (/^[+@]\S/.test(line)) preservedLines.push(line);
@@ -83,7 +94,9 @@ async function main() {
   const added = after - before;
 
   if (added > 0) {
-    writeFileSync(DOMAINS_FILE, [...preservedLines, ...sorted].join('\n') + '\n', 'utf8');
+    // 顶部注释 + 空行 + 白名单/改道行 + 字典序黑名单
+    const parts = [...headerComments, ...(headerComments.length > 0 ? [''] : []), ...preservedLines, ...sorted];
+    writeFileSync(DOMAINS_FILE, parts.join('\n') + '\n', 'utf8');
     console.log(`合并完成：原 ${before} → 现 ${after}（新增 ${added}，保留 ${preservedLines.length} 条白名单/改道行）`);
     process.stdout.write(`ADDED=${added}\n`);
   } else {
@@ -96,7 +109,12 @@ async function main() {
   const indexLines = [];
   for (const domain of sorted) {
     const hits = categoryIndex.get(domain);
-    if (!hits) continue;
+    // 无上游命中的既有精选域名记为 curated（与 gen-format-files.mjs 的索引口径一致），
+    // 否则单独运行本脚本后索引会缺失 curated 行，check:category-index 失败
+    if (!hits) {
+      indexLines.push(`curated ${domain}`);
+      continue;
+    }
     for (const key of SOURCE_ORDER) {
       if (hits.has(key)) indexLines.push(`${key} ${domain}`);
     }

@@ -1,4 +1,4 @@
-// src/utils/i18n.ts v3.20.1
+// src/utils/i18n.ts v3.23.33
 // 国际化翻译加载与语言清单。
 // v3.19.1：15 个非基准语言改为显式动态 import()，首屏包仅含 zh-cn（约 12KB，
 //   原全量静态 import 约 191KB）；getTranslation 保持同步签名（未加载回退基准），
@@ -57,10 +57,8 @@ export const supportedLanguages: Language[] = [
 
 // 深合并：以 zh-cn 为基准，叠加目标语言，确保嵌套键（header/toast/whitelist）始终存在，
 // 避免某个 locale 缺键时 t.header.dnsmasqTitle 等访问抛 undefined 崩溃。
+// 仅在双方均为普通对象时递归（数组值直接由 override 替换），base 必为对象。
 const deepMerge = <T>(base: T, override: Partial<T>): T => {
-  if (Array.isArray(base)) {
-    return [...(base as unknown as unknown[])] as unknown as T;
-  }
   const result: Record<string, unknown> = { ...(base as unknown as Record<string, unknown>) };
   for (const key of Object.keys(override) as (keyof T)[]) {
     const ov = override[key] as unknown;

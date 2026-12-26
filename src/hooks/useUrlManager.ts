@@ -1,4 +1,4 @@
-// src/hooks/useUrlManager.ts v3.23.31
+// src/hooks/useUrlManager.ts v3.23.33
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { fetchFromUrls, type FetchUrlsResult } from '../browser/fileUtils';
 import { fetchWithCache } from '../utils/cachedFetch';
@@ -6,7 +6,7 @@ import { generateLineNumbers } from './useLineNumbers';
 import { config, presetMirrors, type PresetName } from '../config/index';
 import { ALLOWED_FETCH_HOSTS } from '../config/fetchHosts';
 import { isAllowedFetchUrl, isSameOriginPath } from '../utils/fetchGuards';
-import { useLoading } from './useLoading';
+import { useLoading, throwIfAborted } from './useLoading';
 
 // 客户端可请求的 URL：同源相对路径（内置 /domains.txt）或 https host 白名单
 const isAllowedClientUrl = (url: string): boolean =>
@@ -64,6 +64,7 @@ export const useUrlManager = (
         // 依次尝试各镜像（带 ETag 增量缓存与离线兜底），返回第一个成功获取的文本内容
         for (const url of mirrors) {
           const text = await fetchWithCache(url, { signal });
+          throwIfAborted(signal);
           if (text && text.trim()) {
             return text;
           }
@@ -98,6 +99,7 @@ export const useUrlManager = (
         const signal = beginRequest();
         // 走 ETag 增量缓存：内容未变时复用本地缓存，离线时亦可加载
         const text = await fetchWithCache(url, { signal });
+        throwIfAborted(signal);
         if (!text || !text.trim()) {
           throw new Error('Empty response');
         }
@@ -152,6 +154,8 @@ export const useUrlManager = (
       fetchFn: async () => {
         const signal = beginRequest();
         const result = await fetchFromUrls(validUrls, 10000, signal);
+        // 已取消（被新请求接管或卸载）：不再弹部分失败/全部失败提示
+        throwIfAborted(signal);
         if (result.failedUrls.length > 0) {
           const failedCount = result.failedUrls.length;
           showToast('invalidUrlsFiltered', { count: failedCount });

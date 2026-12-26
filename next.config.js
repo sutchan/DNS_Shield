@@ -47,8 +47,9 @@ const securityHeaders = [
       "default-src 'self'",
       `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://www.google-analytics.com`,
       "img-src 'self' data: https: blob: https://www.google-analytics.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com",
+      // v3.23.33：字体改为系统字体栈（不再请求 Google Fonts），移除失效的字体 host
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self'",
       `connect-src ${connectSrc}`,
       "frame-src 'none'",
       "frame-ancestors 'none'",

@@ -1,4 +1,5 @@
-// src/components/ui/Toast.tsx v3.9.0
+// src/components/ui/Toast.tsx v3.23.33
+// 全局 Toaster 挂载组件；调用方统一直接从 'sonner' 导入 toast（不再重复转出）。
 'use client';
 
 import { Toaster } from 'sonner';
@@ -28,5 +29,3 @@ export function ToastProvider({ children }: ToastProviderProps = {}) {
     </>
   );
 }
-
-export { toast } from 'sonner';

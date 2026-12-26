@@ -1,6 +1,7 @@
-// src/utils/__tests__/scriptGenerator.test.ts v3.23.28
+// src/utils/__tests__/scriptGenerator.test.ts v3.23.33
 import { describe, it, expect } from 'vitest';
 import { defaultRuleUrlForTarget, generateRouterScript } from '../scriptGenerator';
+import { SITE_URL } from '../../config/site';
 
 describe('scriptGenerator', () => {
   const testUrl = 'https://example.com/dnsmasq.conf';
@@ -48,6 +49,14 @@ describe('scriptGenerator', () => {
       expect(script, target).toContain('-- "$URL"');
       expect(script, target).toContain('trap ');
     }
+  });
+
+  it('默认规则源改由站点同源 SITE_URL 派生（v3.23.33）', () => {
+    expect(defaultRuleUrlForTarget('openwrt')).toBe(`${SITE_URL}/dnsmasq.conf`);
+    expect(defaultRuleUrlForTarget('merlin')).toBe(`${SITE_URL}/dnsmasq.conf`);
+    expect(defaultRuleUrlForTarget('padavan')).toBe(`${SITE_URL}/dnsmasq.conf`);
+    expect(defaultRuleUrlForTarget('smartdns')).toBe(`${SITE_URL}/smartdns.conf`);
+    expect(defaultRuleUrlForTarget('pihole')).toBe(`${SITE_URL}/pihole.txt`);
   });
 
   it('拒绝非 https 或畸形规则源 URL', () => {

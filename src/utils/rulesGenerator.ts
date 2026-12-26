@@ -1,14 +1,16 @@
-// src/utils/rulesGenerator.ts v3.23.30
+// src/utils/rulesGenerator.ts v3.23.33
 // 规则生成核心：将解析后的域名数据转换为 Dnsmasq / Hosts / AdGuard / 白名单 /
 // Unbound / Pi-hole / 纯域名 / Bind RPZ / SmartDNS 12 种格式。纯函数、可单测。
 // 头部注释配置（HEADER_CONFIGS）已拆分至 headerConfigs.ts。
 // v3.23.0：白名单剔除改为「全等 + 子域继承」，与 ruleMatcher 共用 domainMatch 的单一实现。
 // v3.23.13：头部「演示」地址改由 SITE_URL 派生，不再硬编码旧域名。
 // v3.23.30：白名单最高优先——自定义 DNS 同样按同域 + 子域继承豁免剔除。
+// v3.23.33：头部 projectName / version 先净化控制字符，防止用户设置注入额外注释行。
 import { CustomDnsEntry, Settings, OutputContent, Translation, FormatType, ParsedData, Stats, RegexRule } from '../types';
 import { HEADER_CONFIGS } from './headerConfigs';
 import { buildDomainSet, isCoveredByWhitelist } from './domainMatch';
 import { SITE_URL } from '../config/site';
+import { stripControlChars } from './sanitizeText';
 import { buildBlockedRules, buildCustomDnsRules, buildWhitelistRules, buildRegexRules, buildHeaders, mergeContents } from './formatGenerators';
 
 // 生成头部
@@ -32,6 +34,9 @@ export const generateHeader = (
 
   const commentChar = cfg.commentChar;
   const separator = cfg.separator;
+  // 用户可编辑字段净化：CR/LF 会让后续文本脱离注释符成为非法指令行
+  const projectName = stripControlChars(settings.projectName).trim();
+  const versionText = stripControlChars(settings.version).trim();
   const title = resolve(cfg.title);
   const description = resolve(cfg.description);
   // 顶层 format 的用法说明聚合了 merlin/openwrt 等；其它格式按 cfg.usage 路径解析；
@@ -48,9 +53,9 @@ export const generateHeader = (
   // 紧凑头部：保留 i18n 信息（title/description/usage/project/demo），
   // 对齐 prototype.html 的精简风格——去除冗余分隔线与空行。
   lines.push(`${commentChar} ${separator}`);
-  lines.push(`${commentChar} ${settings.projectName} - ${title}`);
+  lines.push(`${commentChar} ${projectName} - ${title}`);
   lines.push(`${commentChar} ${description}`);
-  lines.push(`${commentChar} ${t.header.version}: ${settings.version}  ${t.header.update}: ${dateStr}`);
+  lines.push(`${commentChar} ${t.header.version}: ${versionText}  ${t.header.update}: ${dateStr}`);
   lines.push(`${commentChar} ${t.header.domains}: ${totalDomains} ${t.header.uniqueDomains}`);
   if (whitelistCount > 0) {
     lines.push(`${commentChar} ${t.header.whitelist}: ${whitelistCount} ${t.header.domainsCount}`);

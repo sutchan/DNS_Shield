@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useUrlManager.batch.test.ts v3.23.31
+// src/hooks/__tests__/useUrlManager.batch.test.ts v3.23.33
 // @vitest-environment jsdom
 // 批量抓取契约（无效项过滤、失败保护与提示）
 // （原 useUrlManager.test.ts 按关注点拆分，本文件承接其中一个分组）
@@ -143,6 +143,38 @@ describe('useUrlManager · 批量抓取', () => {
 
     // 响应正文末尾自带换行，故行号槽位为 3 行（空末行也计一行，与编辑器一致）
     expect(el.textContent).toBe('1\n2\n3');
+    unmount();
+  });
+
+  it('批量抓取被新请求取消后静默丢弃，不弹失败或过滤提示（v3.23.33）', async () => {
+    let resolveFetch!: (v: { content: string; failedUrls: { url: string; error: string }[] }) => void;
+    mocks.fetchFromUrls.mockImplementation(() => new Promise((res) => { resolveFetch = res; }));
+    const { result, showToast, unmount } = setup();
+    act(() => {
+      result.current.setUrls(['https://raw.githubusercontent.com/a.txt']);
+    });
+    let pending!: Promise<void>;
+    act(() => {
+      pending = result.current.fetchAllUrls();
+    });
+
+    // 发起新请求接管并 abort 在途的批量抓取
+    mocks.fetchWithCache.mockResolvedValue('preset.example.com');
+    await act(async () => {
+      await result.current.loadPreset('builtin');
+    });
+    // 旧请求返回「部分失败」结果：已取消不应再弹 invalidUrlsFiltered / fetchFailed
+    await act(async () => {
+      resolveFetch({
+        content: '',
+        failedUrls: [{ url: 'https://raw.githubusercontent.com/a.txt', error: '请求已取消' }]
+      });
+      await pending;
+    });
+
+    expect(showToast).not.toHaveBeenCalledWith('invalidUrlsFiltered', { count: 1 });
+    expect(showToast).not.toHaveBeenCalledWith('fetchFailed', undefined);
+    expect(result.current.isLoading).toBe(false);
     unmount();
   });
 });
